@@ -1,0 +1,11 @@
+{
+ "inputs": {
+  "deliveries": "D:/ops-share/hudhud/exports/deliveries_2026-10-12.parquet",
+  "customers": "inputs/customers_2026-10-12.parquet",
+  "route_plans": "../../shared/route_plans_2026-10-12.parquet"
+ },
+ "outputs": {
+  "chart": "charts/weekly_late.png",
+  "headline": "headline.json"
+ }
+}

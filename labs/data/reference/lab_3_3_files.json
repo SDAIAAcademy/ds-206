@@ -1,0 +1,10 @@
+{
+ "paths": [
+  "deliveries: absolute path D:/ops-share/hudhud/exports/deliveries_2026-10-12.parquet",
+  "route_plans: leaves the package: ../../shared/route_plans_2026-10-12.parquet"
+ ],
+ "gaps": [
+  "deliveries.promised_by: no unit",
+  "route_plans.planned_stops: no entry"
+ ]
+}

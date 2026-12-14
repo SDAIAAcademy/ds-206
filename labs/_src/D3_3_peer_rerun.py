@@ -5,15 +5,17 @@
 #
 # You are the peer analyst. The operations analyst's package on Dammam claims four headline numbers. You rerun every
 # logged step on your own copy of the data, compare with the claims, and trace each number to the step
-# that produced it. Two numbers match. One drifted. One has no step at all.
+# that produced it. Two numbers match. One drifted from the README. One has no step at all. Then you read
+# the two files a rerun on another computer depends on: the paths of the inputs and the data dictionary.
 #
 # **AI policy for this lab:** AI-off. A rerun follows the log; nothing is asked of an assistant.
 #
 # **Tasks**
-# - [ ] 1 · Read the package's README and its log (4 min)
-# - [ ] 2 · Rerun every logged step on your data (8 min)
-# - [ ] 3 · Compare with the claimed numbers and trace each one (9 min)
-# - [ ] 4 · Write the rerun log as the note (4 min)
+# - [ ] 1 · Read the package's README and its log (3 min)
+# - [ ] 2 · Rerun every logged step on your data (6 min)
+# - [ ] 3 · Compare with the claimed numbers and trace each one (7 min)
+# - [ ] 4 · Check the paths and the data dictionary (5 min)
+# - [ ] 5 · Write the rerun log as the note (4 min)
 # - [ ] ✱ Stretch · Write the missing step and log it so the package passes
 
 # %%
@@ -42,7 +44,8 @@ con = U.con()  # the first call builds the synthetic tables, once (about 20 seco
 # ## 1 · Read the package's README and its log
 #
 # The package is in `data/packages/dammam_q3/`: a README with the headline numbers, `run_log.jsonl`,
-# `headline.json` (each number with the step and key it claims to come from) and `notes.md`.
+# `headline.json` (each number with the step and key it claims to come from), `notes.md`, `config.json`
+# (where the inputs are) and `data_dictionary.json` (what each column means).
 
 # %%
 print(U.load("packages/dammam_q3/README.md"))
@@ -127,7 +130,75 @@ print(f"\ndrift: the README says {drift.claimed:.4f}, the logged step gives {dri
 # even be right (Lab 2.3 found 144 a month). A peer cannot know, and that is the finding.
 
 # %% [markdown]
-# ## 4 · Write the rerun log as the note
+# ## 4 · Check the paths and the data dictionary
+#
+# Your rerun used the course's tables, so it never opened the files the package names. A peer on another
+# computer would. And a peer can only judge "on time" if the columns behind it are defined.
+#
+# ✏️ **Exercise** · `path_problems(config)` returns one line per input whose path will fail on another
+# computer: an absolute path (a drive letter such as `D:/`, or a leading `/` or `~`), or a path that climbs
+# out of the package (a `..` part). Paths must be relative to the package's folder and stay inside it.
+#
+# ✏️ **Exercise** · `dictionary_gaps(dictionary, used)` returns one line per column in `used` (the columns
+# the logged code reads) that has no entry in the dictionary, or whose entry has an empty `unit`.
+
+# %%
+import json, re
+from pathlib import PurePosixPath
+
+config = U.load("packages/dammam_q3/config.json")
+dictionary = U.load("packages/dammam_q3/data_dictionary.json")
+ALIAS = {"d": "deliveries", "c": "customers", "p": "route_plans"}
+used = sorted({f"{ALIAS[a]}.{col}" for rec in log for a, col in re.findall(r"\b([dcp])\.([a-z_]+)", rec["code"])})
+print(json.dumps(config["inputs"], indent=1))
+print(f"\nThe logged code reads {len(used)} columns; the dictionary has {len(dictionary)} entries.")
+
+
+def path_problems(config: dict) -> list[str]:
+    # BEGIN SOLUTION
+    out = []
+    for table, path in config["inputs"].items():
+        if re.match(r"^([A-Za-z]:[\\/]|/|~)", path):
+            out.append(f"{table}: absolute path {path}")
+        elif ".." in PurePosixPath(path.replace("\\", "/")).parts:
+            out.append(f"{table}: leaves the package: {path}")
+    return out
+    # END SOLUTION
+
+
+def dictionary_gaps(dictionary: list[dict], used: list[str]) -> list[str]:
+    # BEGIN SOLUTION
+    entries = {e["column"]: e for e in dictionary}
+    out = []
+    for col in used:
+        if col not in entries:
+            out.append(f"{col}: no entry")
+        elif not entries[col].get("unit"):
+            out.append(f"{col}: no unit")
+    return out
+    # END SOLUTION
+
+# %%
+# Check, with a safety net
+try:
+    paths = path_problems(config)
+    gaps = dictionary_gaps(dictionary, used)
+except NotImplementedError:
+    ref = U.load("reference/lab_3_3_files.json")
+    paths, gaps = ref["paths"], ref["gaps"]
+U.keep("lab_3_3_files.json", {"paths": paths, "gaps": gaps})
+print("paths:", *paths, sep="\n  ")
+print("dictionary:", *gaps, sep="\n  ")
+U.check([p.split(":")[0] for p in paths] == ["deliveries", "route_plans"], "two inputs will not open on a peer's computer")
+U.check(gaps == ["deliveries.promised_by: no unit", "route_plans.planned_stops: no entry"], "two columns the code reads are not defined")
+
+# %% [markdown]
+# **Look at** the two columns. `promised_by` without a unit is the question of Lab 2.1: local time or UTC?
+# `planned_stops` decides what a "long route" is (more than 60), and no file says so. Both numbers that rest
+# on them could be right; a peer cannot tell from the package.
+
+# %% [markdown]
+# ## 5 · Write the rerun log as the note
 #
 # The peer's rerun log is a verification note about a package. The capstone requires one from your peer.
 #
@@ -140,7 +211,9 @@ def my_note():
         produced=f"A package with three logged steps and four headline numbers in its README; I reran it as the peer on tables with matching fingerprints.",
         checked="Ran the code of every log line, compared each rerun headline with the logged one, then traced each README number to its step and key.",
         wrong=(f"All three steps rerun. Two README numbers match. The long-route rate drifted: README {drift.claimed:.4f}, log {drift['rerun']:.4f}. "
-               "The complaints number has no logged step. One step, weekly_chart, has no verification recorded. Not reproduced until those are fixed."),
+               "The complaints number has no logged step. One step, weekly_chart, has no verification recorded. "
+               f"config.json names {len(paths)} inputs that will not open elsewhere; the dictionary lacks {len(gaps)} columns the code reads. "
+               "Not reproduced until those are fixed."),
     )
     # END SOLUTION
 
@@ -165,6 +238,7 @@ out_dir.mkdir(parents=True, exist_ok=True)
 # 1. Every logged step reran to its logged headline. Why is the package still not reproduced?
 # 2. The fourth number is probably right. Why does the peer still fail it?
 # 3. What did the fingerprints add to this rerun?
+# 4. The rerun gave the logged numbers on your computer. Why is `D:/ops-share/...` still a finding?
 #
 # <details><summary>Answers</summary>
 #
@@ -174,6 +248,8 @@ out_dir.mkdir(parents=True, exist_ok=True)
 #    is what a package exists to replace.
 # 3. They showed the rerun used the same data. Without them, a different result could not be told apart
 #    from different data.
+# 4. Your rerun read the course's tables, not the package's files. On any other computer the first input
+#    fails to open: the path names a drive on the author's machine.
 #
 # </details>
 #

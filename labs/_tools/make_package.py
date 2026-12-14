@@ -4,7 +4,9 @@
 
 The log is written from real runs on the synthetic data, so its fingerprints and headline numbers are
 the ones a participant's rerun produces. Two things are planted in the README on purpose:
-one number that drifted from its logged step, and one number that no logged step produces.
+one number that drifted from its logged step, and one number that no logged step produces. Two more are
+planted in the files a rerun reads: config.json names one input by a path on the author's computer and one
+outside the package, and data_dictionary.json gives no unit for promised_by and no entry for planned_stops.
 """
 
 from __future__ import annotations
@@ -63,10 +65,13 @@ Analyst: the operations analyst, Hudhud Parcel. Reviewed by: nobody yet. Rerun b
 - `run_log.jsonl`: one line per assisted step: request, model, settings, code, data fingerprints, headline, how it was verified.
 - `headline.json`: the numbers above, each with the logged step and key it comes from.
 - `notes.md`: the verification notes.
+- `config.json`: where the inputs and outputs of the steps are.
+- `data_dictionary.json`: the meaning and unit of each column the logged code reads.
 
 ## How to rerun
 
-Run each line of `run_log.jsonl` against the tables and compare with `headline.json`. Lab 3.3 does this.
+Run each line of `run_log.jsonl` against the tables named in `config.json` and compare with `headline.json`.
+Lab 3.3 does this.
 
 All data is synthetic.
 """
@@ -92,6 +97,29 @@ All data is synthetic.
 **What was wrong.** Unknown.
 """
     (OUT / "notes.md").write_text(notes, encoding="utf-8", newline="\n")
+    config = {"inputs": {"deliveries": "D:/ops-share/hudhud/exports/deliveries_2026-10-12.parquet",
+                         "customers": "inputs/customers_2026-10-12.parquet",
+                         "route_plans": "../../shared/route_plans_2026-10-12.parquet"},
+              "outputs": {"chart": "charts/weekly_late.png", "headline": "headline.json"}}
+    (OUT / "config.json").write_text(json.dumps(config, indent=1) + "\n", encoding="utf-8", newline="\n")
+    dictionary = [
+        {"column": "deliveries.customer_id", "meaning": "The customer who sent the parcel; joins to customers", "unit": "id, C followed by five digits"},
+        {"column": "deliveries.city", "meaning": "City of the hub that delivers the parcel", "unit": "Riyadh, Jeddah, Dammam, Madinah"},
+        {"column": "deliveries.status", "meaning": "Last status of the parcel", "unit": "delivered, failed, returned, cancelled"},
+        {"column": "deliveries.created_at", "meaning": "When the order was created", "unit": "local time (UTC+3)"},
+        {"column": "deliveries.promised_by", "meaning": "The delivery time promised to the customer", "unit": ""},
+        {"column": "deliveries.delivered_at", "meaning": "When the parcel was handed over; empty if never delivered", "unit": "local time (UTC+3)"},
+        {"column": "deliveries.hub_id", "meaning": "The hub that delivers the parcel", "unit": "id"},
+        {"column": "deliveries.route_id", "meaning": "The route the parcel was loaded on", "unit": "id"},
+        {"column": "deliveries.route_date", "meaning": "The day of the route", "unit": "date"},
+        {"column": "customers.customer_id", "meaning": "One customer", "unit": "id, C followed by five digits"},
+        {"column": "customers.segment", "meaning": "Customer segment; TEST marks test shipments, excluded from every rate", "unit": "marketplace, sme, individual, TEST"},
+        {"column": "route_plans.hub_id", "meaning": "The hub of the plan", "unit": "id"},
+        {"column": "route_plans.plan_date", "meaning": "The day the plan is for", "unit": "date"},
+        {"column": "route_plans.route_id", "meaning": "One route of the plan", "unit": "id"},
+    ]
+    (OUT / "data_dictionary.json").write_text("[\n" + ",\n".join(" " + json.dumps(e, ensure_ascii=False) for e in dictionary) + "\n]\n",
+                                             encoding="utf-8", newline="\n")
     print("package written:", [p.name for p in sorted(OUT.iterdir())], h)
 
 
