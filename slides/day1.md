@@ -130,7 +130,7 @@ Lab 1.1 · 25 min
 
 Give an assistant a one-line request; list every assumption it made, then test three of them with one query each.
 
-[D1_1_one_line_request.ipynb](https://sdaiaacademy.github.io/ds-206/labs/D1_1_one_line_request.ipynb)
+[D1_1_one_line_request.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_1_one_line_request.ipynb)
 
 - [ ] Send the one-line request and run the reply (5 min)
 - [ ] List every assumption in the reply's code (8 min)
@@ -251,7 +251,7 @@ Lab 1.2 · 25 min
 
 Sort a ten-step plan into delegate, assist or keep, with reasons, and score the marks against the reference.
 
-[D1_2_delegate_assist_keep.ipynb](https://sdaiaacademy.github.io/ds-206/labs/D1_2_delegate_assist_keep.ipynb)
+[D1_2_delegate_assist_keep.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_2_delegate_assist_keep.ipynb)
 
 - [ ] Read the plan and the three questions (5 min)
 - [ ] Mark the ten steps, with a reason each (9 min)
@@ -372,7 +372,7 @@ Lab 1.3 · 25 min
 
 Write a brief with acceptance checks for three steps and run it: one check fails, one follow-up fixes it.
 
-[D1_3_delegation_brief.ipynb](https://sdaiaacademy.github.io/ds-206/labs/D1_3_delegation_brief.ipynb)
+[D1_3_delegation_brief.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_3_delegation_brief.ipynb)
 
 - [ ] Complete the brief until it has no gaps (8 min)
 - [ ] Write three acceptance checks as functions (8 min)
@@ -487,7 +487,7 @@ Lab 1.4 · 25 min
 
 Add a project context file, rerun a brief and compare the outputs on code, numbers and acceptance checks.
 
-[D1_4_context_file.ipynb](https://sdaiaacademy.github.io/ds-206/labs/D1_4_context_file.ipynb)
+[D1_4_context_file.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_4_context_file.ipynb)
 
 - [ ] Read the starting context file and find its gaps (4 min)
 - [ ] Write the three missing sections (8 min)

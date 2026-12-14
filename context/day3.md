@@ -223,7 +223,7 @@ Lab 3.1 · 25 min
 
 Decide which tables a local or a hosted assistant may process, prove one decision on the data and enforce all of them in code.
 
-[D3_1_which_data_where.ipynb](https://sdaiaacademy.github.io/ds-206/labs/D3_1_which_data_where.ipynb)
+[D3_1_which_data_where.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb)
 
 - [ ] Read the assistant policy and the table catalogue (5 min)
 - [ ] Classify each table and choose its destination (8 min)
@@ -353,7 +353,7 @@ Lab 3.2 · 25 min
 
 Log prompts, model settings and outputs for one analysis, with a fingerprint of the data it ran on.
 
-[D3_2_run_log.ipynb](https://sdaiaacademy.github.io/ds-206/labs/D3_2_run_log.ipynb)
+[D3_2_run_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb)
 
 - [ ] Read an incomplete log and list what a rerun lacks (5 min)
 - [ ] Write the log record and the data fingerprint (9 min)
@@ -480,7 +480,7 @@ Lab 3.3 · 25 min
 
 Rerun a supplied package from its logs and check that the numbers match its README.
 
-[D3_3_peer_rerun.ipynb](https://sdaiaacademy.github.io/ds-206/labs/D3_3_peer_rerun.ipynb)
+[D3_3_peer_rerun.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb)
 
 - [ ] Read the package's README and its log (4 min)
 - [ ] Rerun every logged step on your data (8 min)
@@ -603,7 +603,7 @@ Lab 3.4 · 25 min
 
 Write the method and disclosure paragraph from the log, test it against the log, and choose the capstone question.
 
-[D3_4_disclosure.ipynb](https://sdaiaacademy.github.io/ds-206/labs/D3_4_disclosure.ipynb)
+[D3_4_disclosure.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb)
 
 - [ ] List the assisted steps from the log (5 min)
 - [ ] Write the method and disclosure paragraph (8 min)
