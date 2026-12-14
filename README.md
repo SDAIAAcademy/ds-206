@@ -51,18 +51,18 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | One line in, six assumptions out | [`D1_1_one_line_request.ipynb`](labs/D1_1_one_line_request.ipynb) |
-| 1.2 | Day 1 · Session 2 | Delegate, assist or keep | [`D1_2_delegate_assist_keep.ipynb`](labs/D1_2_delegate_assist_keep.ipynb) |
-| 1.3 | Day 1 · Session 3 | A brief with acceptance checks | [`D1_3_delegation_brief.ipynb`](labs/D1_3_delegation_brief.ipynb) |
-| 1.4 | Day 1 · Session 4 | A project context file | [`D1_4_context_file.ipynb`](labs/D1_4_context_file.ipynb) |
-| 2.1 | Day 2 · Session 1 | Recompute and reconcile | [`D2_1_recompute_in_sql.ipynb`](labs/D2_1_recompute_in_sql.ipynb) |
-| 2.2 | Day 2 · Session 2 | Four seeded errors | [`D2_2_joins_filters.ipynb`](labs/D2_2_joins_filters.ipynb) |
-| 2.3 | Day 2 · Session 3 | A chart and a summary against the data | [`D2_3_charts_and_words.ipynb`](labs/D2_3_charts_and_words.ipynb) |
-| 2.4 | Day 2 · Session 4 | Five runs of one request | [`D2_4_ask_it_twice.ipynb`](labs/D2_4_ask_it_twice.ipynb) |
-| 3.1 | Day 3 · Session 1 | Hosted, local or neither | [`D3_1_which_data_where.ipynb`](labs/D3_1_which_data_where.ipynb) |
-| 3.2 | Day 3 · Session 2 | A run log | [`D3_2_run_log.ipynb`](labs/D3_2_run_log.ipynb) |
-| 3.3 | Day 3 · Session 3 | Rerun a supplied package | [`D3_3_peer_rerun.ipynb`](labs/D3_3_peer_rerun.ipynb) |
-| 3.4 | Day 3 · Session 4 | Method, disclosure and the capstone question | [`D3_4_disclosure.ipynb`](labs/D3_4_disclosure.ipynb) |
+| 1.1 | Day 1 · Session 1 | One line in, six assumptions out | [`D1_1_one_line_request.ipynb`](labs/D1_1_one_line_request.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_1_one_line_request.ipynb) |
+| 1.2 | Day 1 · Session 2 | Delegate, assist or keep | [`D1_2_delegate_assist_keep.ipynb`](labs/D1_2_delegate_assist_keep.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_2_delegate_assist_keep.ipynb) |
+| 1.3 | Day 1 · Session 3 | A brief with acceptance checks | [`D1_3_delegation_brief.ipynb`](labs/D1_3_delegation_brief.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_3_delegation_brief.ipynb) |
+| 1.4 | Day 1 · Session 4 | A project context file | [`D1_4_context_file.ipynb`](labs/D1_4_context_file.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_4_context_file.ipynb) |
+| 2.1 | Day 2 · Session 1 | Recompute and reconcile | [`D2_1_recompute_in_sql.ipynb`](labs/D2_1_recompute_in_sql.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb) |
+| 2.2 | Day 2 · Session 2 | Four seeded errors | [`D2_2_joins_filters.ipynb`](labs/D2_2_joins_filters.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_2_joins_filters.ipynb) |
+| 2.3 | Day 2 · Session 3 | A chart and a summary against the data | [`D2_3_charts_and_words.ipynb`](labs/D2_3_charts_and_words.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_3_charts_and_words.ipynb) |
+| 2.4 | Day 2 · Session 4 | Five runs of one request | [`D2_4_ask_it_twice.ipynb`](labs/D2_4_ask_it_twice.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_4_ask_it_twice.ipynb) |
+| 3.1 | Day 3 · Session 1 | Hosted, local or neither | [`D3_1_which_data_where.ipynb`](labs/D3_1_which_data_where.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb) |
+| 3.2 | Day 3 · Session 2 | A run log | [`D3_2_run_log.ipynb`](labs/D3_2_run_log.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb) |
+| 3.3 | Day 3 · Session 3 | Rerun a supplied package | [`D3_3_peer_rerun.ipynb`](labs/D3_3_peer_rerun.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb) |
+| 3.4 | Day 3 · Session 4 | Method, disclosure and the capstone question | [`D3_4_disclosure.ipynb`](labs/D3_4_disclosure.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
