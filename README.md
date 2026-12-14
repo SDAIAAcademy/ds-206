@@ -32,7 +32,7 @@ Participants analyse data with a coding assistant or agent in a notebook and sta
 |---|---|---|---|
 | Day 1 | Delegate with intent | What assistants get wrong in analysis; Delegate, assist or keep; The delegation brief; Context files for a project | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Verify | Recompute it another way; Joins, filters and denominators; Charts and words; Ask it twice | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Reproduce and disclose | Which data may go where; Logging assisted work; The peer rerun; Disclosing assistance | [`slides/day3.html`](slides/day3.html) |
+| Day 3 | Reproduce and disclose | Approved assistants for confidential data; Frozen inputs and run logs; The peer rerun; Disclosing assistance | [`slides/day3.html`](slides/day3.html) |
 | Capstone | Capstone: the assisted analysis package and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -59,8 +59,8 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 2.2 | Day 2 · Session 2 | Four seeded errors | [`D2_2_joins_filters.ipynb`](labs/D2_2_joins_filters.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_2_joins_filters.ipynb) |
 | 2.3 | Day 2 · Session 3 | A chart and a summary against the data | [`D2_3_charts_and_words.ipynb`](labs/D2_3_charts_and_words.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_3_charts_and_words.ipynb) |
 | 2.4 | Day 2 · Session 4 | Five runs of one request | [`D2_4_ask_it_twice.ipynb`](labs/D2_4_ask_it_twice.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_4_ask_it_twice.ipynb) |
-| 3.1 | Day 3 · Session 1 | Hosted, local or neither | [`D3_1_which_data_where.ipynb`](labs/D3_1_which_data_where.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb) |
-| 3.2 | Day 3 · Session 2 | A run log | [`D3_2_run_log.ipynb`](labs/D3_2_run_log.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb) |
+| 3.1 | Day 3 · Session 1 | Approved assistants, routed and guarded | [`D3_1_which_data_where.ipynb`](labs/D3_1_which_data_where.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb) |
+| 3.2 | Day 3 · Session 2 | Frozen inputs and a run log | [`D3_2_run_log.ipynb`](labs/D3_2_run_log.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb) |
 | 3.3 | Day 3 · Session 3 | Rerun a supplied package | [`D3_3_peer_rerun.ipynb`](labs/D3_3_peer_rerun.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb) |
 | 3.4 | Day 3 · Session 4 | Method, disclosure and the capstone question | [`D3_4_disclosure.ipynb`](labs/D3_4_disclosure.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb) |
 <!-- /academy:labs -->

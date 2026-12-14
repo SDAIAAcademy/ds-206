@@ -45,21 +45,30 @@
       <ul class="bullets small tight"><li>The same query, translated to another engine</li><li>The same joined table, aggregated differently</li><li>The assistant asked to "double-check" its own answer</li></ul></div>
   </div>
   <div class="callout tip mt"><b>Share the question and the data. Share nothing else.</b></div>
-  <aside class="notes"><p>The usual mistake is to take the assistant's query, fix what looks wrong and call the result a recomputation. That inherits every choice you did not notice. In the lab the instruction is literal: close the reply, open definitions.md, start from deliveries. A second engine helps only because it forces a rewrite; the same wrong join in pandas and in SQL agree perfectly.</p></aside>
+  <aside class="notes"><p>The usual mistake is to take the assistant's query, fix what looks wrong and call the result a recomputation. That inherits every choice you did not notice. In the lab the instruction is literal: close the reply, open definitions.md, start from deliveries. A second engine helps only because it forces a rewrite; the same wrong join in pandas and in SQL agree perfectly.</p><p>Five second paths, each catching something else: another starting table (deliveries only, no scans: fan-outs and dropped rows); another grain (daily counts summed to the quarter: period boundaries, averages of averages); another engine (type and time handling, silent NULL rules); another source (a finance or operations total: data missing upstream); twenty parcels judged by hand against the definition (a definition coded wrongly in both paths). Pick the one that shares least with the first path for the error you fear most. The stretch task of Lab 2.1 is the engine row.</p></aside>
 </section>
 
-<section class="slide" id="ways-to-recompute" data-lo="LO3" data-label="Other ways">
-  <div class="kicker">Choosing the second path</div>
-  <h2>Five ways to reach the same number differently</h2>
-  <table class="t small">
-    <tr><th>Another…</th><th>How</th><th>Catches</th></tr>
-    <tr><td><b>Starting table</b></td><td>From deliveries only, no scans</td><td>Fan-outs, dropped rows</td></tr>
-    <tr><td><b>Grain</b></td><td>Daily counts first, then sum to the quarter</td><td>Period boundaries, averaging of averages</td></tr>
-    <tr><td><b>Engine</b></td><td>SQL if the first was pandas, or the reverse</td><td>Type and time handling, silent NULL rules</td></tr>
-    <tr><td><b>Source</b></td><td>A total from finance or the operations system</td><td>Missing or duplicated data upstream</td></tr>
-    <tr><td><b>Sample by hand</b></td><td>Twenty parcels, judged against the definition by eye</td><td>A definition coded wrongly in both paths</td></tr>
-  </table>
-  <aside class="notes"><p>Nobody does all five. Pick the one that shares least with the first path for the error you fear most. The last row deserves a word: twenty parcels read by hand is the only check here that does not depend on writing the definition as code a second time, and it takes ten minutes. The stretch task of the lab is the engine row.</p></aside>
+<section class="slide" id="known-case-first" data-lo="LO3" data-label="A known case">
+  <div class="kicker">Lab 2.1, before the recomputation</div>
+  <h2>Run the assistant's code on a case whose answer you know</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Seven Dammam parcels, promised by <time>18:00</time></th><th>D-2</th></tr>
+      <tr><td>1 and 2: delivered at <time>17:00</time> and <time>18:00</time></td><td>on time</td></tr>
+      <tr><td>3 and 4: delivered two and five hours late</td><td>late</td></tr>
+      <tr><td>5: failed, never delivered</td><td>late</td></tr>
+      <tr><td>6: cancelled before dispatch</td><td>out</td></tr>
+      <tr><td>7: delivered in May</td><td>other quarter</td></tr>
+      <tr class="hl"><td>By hand: 2 of 5. The code returns 3 of 4</td><td>40% / 75%</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>Build the case before you read the code.</li>
+      <li>One row for each edge of the definition.</li>
+      <li>Parcel 3 looks on time in UTC. Parcel 5 left the denominator.</li>
+      <li>Keep the case. Rerun it whenever the code changes.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Two minutes. A known case is a test whose answer you worked out by hand, so it needs no second query and no trust in anything. It finds a wrong definition fast; it does not find a fan-out in the real joins, which is why the recomputation still follows. The national guidelines for the public advise verifying generated code before relying on it; this is the cheapest way to start. Sources: Generative AI Guidelines for the Public (SDAIA).</p></aside>
 </section>
 
 <section class="slide" id="reconcile-one-cause-per-row" data-lo="LO3" data-label="The bridge">
@@ -106,10 +115,10 @@
   <h2>The first recomputation is done without the assistant</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Independence</h4><p class="small mb0">A second query from the same assistant shares its reading of the columns and its habits.</p></div>
-    <div class="card c-cyan"><h4>Skill</h4><p class="small mb0">Reading code and finding what is wrong with it is the skill that erodes when it is never exercised.</p></div>
+    <div class="card c-cyan"><h4>Skill</h4><p class="small mb0">Finding what is wrong in code is the skill that erodes when unused.</p></div>
     <div class="card c-coral"><h4>Accountability</h4><p class="small mb0">In the defence you recompute one headline number live, with no assistant. Practise here.</p></div>
   </div>
-  <div class="callout note mt"><b>After the first recomputation</b> the assistant is welcome: to explain a gap you have measured, or to write the tedious rows of a bridge you designed.</div>
+  <div class="callout note mt"><b>After that</b> the assistant is welcome: to explain a measured gap, or to write the rows of a bridge you designed.</div>
   <aside class="notes"><p>State the rule for labs 2.1 to 2.3 plainly: the first recomputation in each is AI-off, as it is in the supervised check at the end of the course. This is not distrust of the tool. It is what makes the number the participant's own, which is the course's subject.</p></aside>
 </section>
 
@@ -143,7 +152,7 @@
     <div class="card c-navy tint"><h4>From SQL and Data Wrangling (FN-104)</h4>
       <ul class="bullets small tight"><li>Grain, keys and cardinality</li><li>Filters and NULL</li><li>Joins that do not double count</li><li>Testing queries</li></ul></div>
     <div class="card c-teal"><h4>What changes with an assistant</h4>
-      <ul class="bullets small tight"><li>The query arrives complete and fluent</li><li>You did not make its choices, so you do not remember them</li><li>It joins tables you would have left out</li><li>Its sentence describes the intent, not the code</li></ul></div>
+      <ul class="bullets small tight"><li>The query arrives complete and fluent</li><li>You did not make its choices</li><li>It joins tables you would have left out</li><li>Its sentence describes the intent, not the code</li></ul></div>
   </div>
   <aside class="notes"><p>One slide of recap, as a pointer: nothing of FN-104 is taught again. The shift is from prevention to audit. When you write a join you know the grain because you chose it. When you receive one, the only evidence is what you measure: rows before, rows after, rows missing.</p></aside>
 </section>
@@ -180,7 +189,7 @@ JOIN plan p
     <div class="stack">
       <div class="card c-purple flat"><h4>route_plans</h4><p class="small mb0">One row per version. A route replanned at midday has two or three.</p></div>
       <div class="card c-purple flat"><h4>driver_shifts</h4><p class="small mb0">One row per shift. A driver on a split shift has two that day.</p></div>
-      <div class="card c-teal flat"><h4>The question to ask of every join</h4><p class="small mb0">What is one row of the table on the right, and is the join key unique in it?</p></div>
+      <div class="card c-teal flat"><h4>Ask of every join</h4><p class="small mb0">What is one row on the right, and is the key unique there?</p></div>
     </div>
   </div>
   <aside class="notes"><p>The grain of both tables is written in definitions.md, which the assistant was not shown in this request. A context file line ("the plan in force is the highest version") would have lowered the chance of this error. The check finds it either way. QUALIFY is DuckDB's filter on a window function; in other engines the same is a subquery with ROW_NUMBER.</p></aside>
@@ -241,7 +250,7 @@ GROUP BY reason</code></pre>
       <tr><td>the plan in force</td><td>the highest version only</td></tr>
     </table>
   </div>
-  <div class="callout tip mt"><b>If you cannot say it in one sentence, the rate has no meaning yet.</b> The sentence also goes into the report, under the number.</div>
+  <div class="callout tip mt"><b>No sentence, no rate.</b> The sentence goes into the report, under the number.</div>
   <aside class="notes"><p>Each phrase of the sentence maps to one of the four seeded errors: delivered-only broke "dispatched", BETWEEN broke "the three months", the fan-out broke "counted once", and the unversioned join broke "the plan in force" together with the count. Have a participant say the denominator of the assisted query as it was actually coded. It takes four clauses and nobody would sign it.</p></aside>
 </section>
 
@@ -291,7 +300,7 @@ GROUP BY reason</code></pre>
     <div class="card c-cyan"><h4>The axis</h4><p class="small mb0">Where does it start? Is the scale the same for every series?</p></div>
     <div class="card c-purple"><h4>The window</h4><p class="small mb0">Which periods are shown, and is each one complete?</p></div>
   </div>
-  <div class="callout note mt"><b>Read the code, not the picture.</b> An assistant's chart comes with the table and the plot call that made it: the encodings are written there.</div>
+  <div class="callout note mt"><b>Read the code, not the picture:</b> the plot call states all three.</div>
   <aside class="notes"><p>With an assisted chart you have something a chart in a slide deck never gives you: the code. The y column, the axis limits and the date filter are three lines. In the lab the reply sets a small chart specification next to its table, and the helper draws exactly what it says.</p></aside>
 </section>
 
@@ -373,7 +382,7 @@ GROUP BY reason</code></pre>
     <div class="card c-coral"><h4>Madinah</h4><p class="small">Fewest complaints by count: 3,239. Most per 1,000 parcels: <b>60.3</b>, against 38 to 40 in the other three cities.</p><p class="small mb0">The summary: "needs the least attention".</p></div>
     <div class="card c-coral"><h4>Customers who write in Arabic</h4><p class="small">56% of all complaints. Late delivery is 40% of what they raise, against 32% for English.</p><p class="small mb0">The summary: "the same issues in the same proportions".</p></div>
   </div>
-  <div class="callout tip mt"><b>A check for every summary.</b> Break the claim down by city and by language before it leaves your notebook. A group missing from the sample is a group the summary speaks for without having heard.</div>
+  <div class="callout tip mt"><b>Break every claim down by city and by language</b> before it leaves your notebook.</div>
   <aside class="notes"><p>This is the course's responsible-use rule in practice: check that an assistant's summary does not misrepresent complaints from one city or one language group. Nothing malicious happened. An export order and a row limit decided whose complaints counted. The stretch task breaks complaints per 1,000 parcels down by city and language together.</p></aside>
 </section>
 
@@ -419,11 +428,11 @@ GROUP BY reason</code></pre>
   <div class="kicker">Sources of variation</div>
   <h2>Runs differ because the model samples and the request leaves room</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Sampling</h4><p class="small mb0">Each word is drawn from a distribution. Temperature widens or narrows it; few hosted models promise identical output even at zero.</p></div>
-    <div class="card c-cyan"><h4>Room in the request</h4><p class="small mb0">"Worst" and "got worse" each allow several measures and baselines. The model picks one per run.</p></div>
+    <div class="card c-teal"><h4>Sampling</h4><p class="small mb0">Each word is drawn at random. Temperature widens or narrows the draw; even zero rarely gives identical output.</p></div>
+    <div class="card c-cyan"><h4>Room in the request</h4><p class="small mb0">"Got worse" allows several measures and baselines. Each run picks one.</p></div>
     <div class="card c-purple"><h4>A moving service</h4><p class="small mb0">A hosted model can be updated behind the same name. Next month's run is another run.</p></div>
   </div>
-  <div class="callout tip mt"><b>You control the middle one.</b> A brief that fixes the measure and the baseline removes most of the spread in the table.</div>
+  <div class="callout tip mt"><b>You control the middle one.</b> A brief that fixes the measure and the baseline removes most of the spread.</div>
   <aside class="notes"><p>Whether a seed makes a hosted model repeatable depends on the provider and the model: participants check the documentation of the one they use, which is the lab's stretch task. The durable fact is that an analysis request is rarely specified tightly enough to have one answer, for a model or for a person.</p></aside>
 </section>
 
@@ -435,7 +444,7 @@ GROUP BY reason</code></pre>
     <div class="stat"><div class="big">20 and 9</div><div class="lbl">teams that found a significant effect, and teams that did not</div></div>
     <div class="stat"><div class="big">21</div><div class="lbl">different combinations of covariates among 29 analyses</div></div>
   </div>
-  <div class="callout note mt"><b>The difference with an assistant.</b> A human analyst makes one set of choices and can be asked why. The assistant makes a new set on every run, silently.</div>
+  <div class="callout note mt"><b>The difference:</b> an analyst can be asked why. The assistant makes new choices on every run, silently.</div>
   <aside class="notes"><p>Sixty-one analysts in 29 teams answered whether football referees give more red cards to players with darker skin, from the same data. Neither prior belief nor expertise explained the spread. The lesson the authors draw is that defensible analytic choices move results; the lesson for this course is that asking five times makes those choices visible in five minutes, where a crowd of analysts took months. Sources: Silberzahn et al., Many Analysts, One Data Set, 2018.</p></aside>
 </section>
 
@@ -482,7 +491,7 @@ GROUP BY reason</code></pre>
       <div class="card c-coral flat"><h4>What it cannot show</h4><p class="small mb0">An error every run shares: a column all five misread, a rule none was told.</p></div>
     </div>
     <div class="card c-teal"><h4>Record what was repeated</h4>
-      <ul class="bullets small tight"><li>The request and the context file, word for word</li><li>The model's name and version</li><li>Temperature, and a seed where the service supports one</li><li>The number of runs, and all of them, not the best one</li></ul></div>
+      <ul class="bullets small tight"><li>The request and context file, word for word</li><li>The model's name and version</li><li>Temperature, and a seed if supported</li><li>Every run, not the best one</li></ul></div>
   </div>
   <aside class="notes"><p>Stability and correctness are separate properties, and the course treats them with separate tools: this session for the first, the morning's three sessions for the second. The right-hand card is tomorrow's logging session in miniature. A variability table without the settings cannot be repeated, and a later, different result cannot be explained.</p></aside>
 </section>
@@ -513,15 +522,15 @@ GROUP BY reason</code></pre>
   <h2>A number is yours when a second path reaches it and the gap is explained</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li><b>Recompute</b> from the definitions and the base table, without the assistant, then <b>reconcile</b> one cause per row.</li>
-      <li><b>Count</b> rows and distinct keys after each join; <b>anti-join</b> the scope; <b>say</b> the denominator.</li>
+      <li><b>Test</b> on a known case, <b>recompute</b> without the assistant, <b>reconcile</b> one cause per row.</li>
+      <li><b>Count</b> rows after each join; <b>anti-join</b> the scope; <b>say</b> the denominator.</li>
     </ul>
     <ul class="bullets small">
-      <li><b>Charts:</b> the measure, the axis, the window. <b>Summaries:</b> one query per claim, by city and by language.</li>
-      <li><b>Ask five times:</b> report what held in every run, and trace what did not to a choice.</li>
+      <li><b>Charts:</b> measure, axis, window. <b>Summaries:</b> one query per claim.</li>
+      <li><b>Ask five times:</b> report only what held in every run.</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>What the director can now be told.</b> The April jump was the definition. Dammam fell 7.4 points from July, on long routes. Whether the optimiser caused it is yours to judge.</div>
+  <div class="callout tip mt"><b>For the director:</b> the April jump was the definition. Dammam fell 7.4 points from July, on long routes.</div>
   <aside class="notes"><p>Ask each table which check they will use first on Monday. Then point out what the four verification notes of today have in common: each names a number, a check and an error. Tomorrow turns those notes, the prompts and the settings into a package someone else can rerun.</p></aside>
 </section>
 
