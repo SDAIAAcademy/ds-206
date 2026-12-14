@@ -1,20 +1,21 @@
 # %% [markdown]
-# # Lab 3.2 · A run log
+# # Lab 3.2 · Frozen inputs and a run log
 #
-# Day 3 · Session 2 (Logging assisted work) · 25 min.
+# Day 3 · Session 2 (Frozen inputs and run logs) · 25 min.
 #
-# A colleague must be able to rerun your assisted step next month without asking you anything. You read
-# a log that cannot be rerun, write a log record that can, with a fingerprint of the data it ran on, and
-# prove it by rerunning your own step from the log alone.
+# A colleague must be able to rerun your assisted step next month without asking you anything, on the
+# data you used, not on whatever the database holds by then. You read a log that cannot be rerun, freeze
+# the step's inputs to files referenced by checksum, write a log record with the code, the parameters
+# and the metrics, and prove it by rerunning your own step from the log and the frozen files alone.
 #
 # **AI policy for this lab:** AI-full.
 #
 # **Tasks**
-# - [ ] 1 · Read an incomplete log and list what a rerun lacks (5 min)
-# - [ ] 2 · Write the log record and the data fingerprint (9 min)
-# - [ ] 3 · Run one analysis through the logger and check the log (7 min)
+# - [ ] 1 · Read an incomplete log and list what a rerun lacks (4 min)
+# - [ ] 2 · Freeze the inputs and write the log record (10 min)
+# - [ ] 3 · Run one analysis through the logger and rerun it from the frozen files (7 min)
 # - [ ] 4 · Write the verification note (4 min)
-# - [ ] ✱ Stretch · Change one row of a table and show that the fingerprint changes
+# - [ ] ✱ Stretch · Change one row of a frozen file and show that the rerun refuses to start
 
 # %%
 import os, sys, subprocess
@@ -58,85 +59,113 @@ print("\nrequest of step 2:", repr(old[1]["request"]), "| code of step 3:", repr
 # sense on the day. Neither can be rerun.
 
 # %% [markdown]
-# ## 2 · Write the log record and the data fingerprint
+# ## 2 · Freeze the inputs and write the log record
 #
-# A fingerprint answers "is this the data the step ran on?" without storing the data: the number of rows
-# and a hash of a few totals.
+# The tables of the course are views on a store that changes: parcels are corrected, scans arrive late.
+# A step that reads the live table today and next month reads two different inputs. So the step reads a
+# **frozen** copy, written once to a file, and the log names the file by a checksum of its bytes.
 #
-# ✏️ **Exercise** · `fingerprint(table)` returns `{"rows": ..., "sha": ...}` where `sha` is `U.sha` of a
-# list of strings: the row count, and for `deliveries` also the sum of `delivery_id` and the earliest and
-# latest `created_at`. For any other table, the row count is enough here.
+# ✏️ **Exercise** · `freeze(tables, folder)` writes each table, ordered by its first column, to
+# `folder / "inputs" / "<table>.parquet"` (`COPY (SELECT * FROM t ORDER BY 1) TO '...' (FORMAT parquet)`),
+# and returns, per table, `{"file": "inputs/<table>.parquet", "rows": ..., "sha256": ...}`: the path
+# **relative to the folder**, the row count, and the first 16 characters of the SHA-256 of the file's bytes
+# (`hashlib.sha256(path.read_bytes()).hexdigest()[:16]`).
 #
-# ✏️ **Exercise** · `log_record(step, reply, outcome, tables, verified_by)` returns a dict with the keys
-# `step`, `request`, `context_sha` (`U.sha` of the reply's context), `model`, `settings`, `code`, `data`
-# (table name to fingerprint), `headline` and `verified_by`.
+# ✏️ **Exercise** · `log_record(step, reply, outcome, inputs, verified_by)` returns a dict with the keys
+# `step`, `request`, `context_sha` (`U.sha` of the reply's context), `model`, `settings` (the parameters),
+# `code`, `data` (the frozen inputs), `headline` (the metrics) and `verified_by`.
 
 # %%
-def fingerprint(table: str) -> dict:
+import hashlib
+
+log_dir = U.ART / "lab_3_2"
+log_dir.mkdir(parents=True, exist_ok=True)
+
+
+def freeze(tables: list[str], folder) -> dict:
     # BEGIN SOLUTION
-    if table == "deliveries":
-        row = con.sql("SELECT COUNT(*), SUM(delivery_id), CAST(MIN(created_at) AS VARCHAR), CAST(MAX(created_at) AS VARCHAR) FROM deliveries").fetchall()[0]
-    else:
-        row = con.sql(f"SELECT COUNT(*) FROM {table}").fetchall()[0]
-    return {"rows": int(row[0]), "sha": U.sha([str(x) for x in row])}
+    (folder / "inputs").mkdir(parents=True, exist_ok=True)
+    out = {}
+    for t in tables:
+        path = folder / "inputs" / f"{t}.parquet"
+        con.sql(f"COPY (SELECT * FROM {t} ORDER BY 1) TO '{path.as_posix()}' (FORMAT parquet)")
+        rows = con.sql(f"SELECT COUNT(*) FROM read_parquet('{path.as_posix()}')").fetchall()[0][0]
+        out[t] = {"file": f"inputs/{t}.parquet", "rows": int(rows), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()[:16]}
+    return out
     # END SOLUTION
 
 
-def log_record(step: str, reply, outcome, tables: list[str], verified_by: str) -> dict:
+def log_record(step: str, reply, outcome, inputs: dict, verified_by: str) -> dict:
     # BEGIN SOLUTION
     return {"step": step, "request": reply.request, "context_sha": U.sha(reply.context), "model": reply.model,
-            "settings": reply.settings, "code": reply.code, "data": {t: fingerprint(t) for t in tables},
+            "settings": reply.settings, "code": reply.code, "data": inputs,
             "headline": outcome.headline, "verified_by": verified_by}
     # END SOLUTION
+
+
+def open_frozen(data: dict, folder):
+    """A connection whose tables are the frozen files of a log record. Refuses to start when a file's
+    checksum is not the one the log recorded: the rerun would run on other data."""
+    import duckdb
+    c = duckdb.connect()
+    for t, f in data.items():
+        path = folder / f["file"]
+        got = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+        if got != f["sha256"]:
+            raise ValueError(f"{f['file']}: checksum {got}, the log says {f['sha256']}: not the data the step ran on")
+        c.execute(f"CREATE VIEW {t} AS SELECT * FROM read_parquet('{path.as_posix()}')")
+    return c
 
 # %%
 # Check, with a safety net: the cells below still run when the exercise is not done yet
 try:
-    fp = fingerprint("deliveries")
+    inputs = freeze(["deliveries", "customers"], log_dir)
 except NotImplementedError:
-    fp = U.fingerprint(con, "deliveries")
-print("deliveries:", fp)
-U.check(fp["rows"] == U.reference("rows")["deliveries"] and len(fp["sha"]) == 12, "the fingerprint has the planted row count and a 12-character hash")
-again = con.sql("SELECT COUNT(*) FROM deliveries").fetchall()[0][0]
-U.check(again == fp["rows"], "computing it twice gives the same rows")
+    inputs = {}
+    for t in ["deliveries", "customers"]:
+        (log_dir / "inputs").mkdir(parents=True, exist_ok=True)
+        path = log_dir / "inputs" / f"{t}.parquet"
+        con.sql(f"COPY (SELECT * FROM {t} ORDER BY 1) TO '{path.as_posix()}' (FORMAT parquet)")
+        inputs[t] = {"file": f"inputs/{t}.parquet", "rows": int(con.sql(f"SELECT COUNT(*) FROM {t}").fetchall()[0][0]),
+                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest()[:16]}
+print(inputs)
+U.check(inputs["deliveries"]["rows"] == U.reference("rows")["deliveries"] and len(inputs["deliveries"]["sha256"]) == 16,
+        "the frozen deliveries file has the planted row count and a 16-character checksum")
+U.check(all(not f["file"].startswith(("/", "\\")) and ":" not in f["file"] for f in inputs.values()), "every file is named relative to the log's folder")
 
 # %% [markdown]
-# ## 3 · Run one analysis through the logger and check the log
+# ## 3 · Run one analysis through the logger and rerun it from the frozen files
 #
-# The step is the monthly on-time rate of Lab 1.3 (its second, corrected reply). It is run, checked with
-# the three acceptance checks, logged, and then rerun from the log line alone.
+# The step is the monthly on-time rate of Lab 1.3 (its second, corrected reply). It runs **on the frozen
+# files**, is checked with the three acceptance checks, logged, and then rerun from the log line alone.
 
 # %%
 reply = U.recorded("1.3", "brief_v2")
-out = U.run_reply(reply, con)
-passed = [U.reference_check(c, out.result, con)[0] for c in ("check_total", "check_months", "check_rates")]
+frozen = open_frozen(inputs, log_dir)
+out = U.run_reply(reply, frozen)
+passed = [U.reference_check(c, out.result, frozen)[0] for c in ("check_total", "check_months", "check_rates")]
 verified = f"three acceptance checks passed ({sum(passed)} of 3): total, months, rates"
 try:
-    record = log_record("monthly_rate", reply, out, ["deliveries", "customers"], verified)
+    record = log_record("monthly_rate", reply, out, inputs, verified)
 except NotImplementedError:
-    record = U.log_record("monthly_rate", reply, out, ["deliveries", "customers"], con, verified_by=verified)
+    record = {"step": "monthly_rate", "request": reply.request, "context_sha": U.sha(reply.context), "model": reply.model,
+              "settings": reply.settings, "code": reply.code, "data": inputs, "headline": out.headline, "verified_by": verified}
 
-log_dir = U.ART / "lab_3_2"
-log_dir.mkdir(parents=True, exist_ok=True)
 log_path = log_dir / "run_log.jsonl"
 log_path.write_text(json.dumps(record, ensure_ascii=False) + "\n", encoding="utf-8")
 print({k: (v if k != "code" else v[:60] + " ...") for k, v in record.items()})
 U.check(U.log_gaps(record) == [], "the record lacks nothing a rerun needs")
 
-# Rerun from the log alone: read the line back, run its code, compare
+# Rerun from the log alone: read the line back, open its frozen files (checksums first), run its code, compare
 line = json.loads(log_path.read_text(encoding="utf-8").splitlines()[0])
-rerun = U.run_reply(U.reply_from(line), con)
-U.check(rerun.headline == line["headline"], f"the rerun reaches the logged headline: {rerun.headline}")
-try:
-    same_data = all(fingerprint(t) == f for t, f in line["data"].items())
-except NotImplementedError:
-    same_data = all(U.fingerprint(con, t) == f for t, f in line["data"].items())
-U.check(same_data, "and the data has the fingerprint the log recorded")
+rerun = U.run_reply(U.reply_from(line), open_frozen(line["data"], log_dir))
+U.check(rerun.headline == line["headline"], f"the rerun on the frozen files reaches the logged metrics: {rerun.headline}")
 
 # %% [markdown]
 # **Look at** what the log line holds and what it does not. It holds the request, the model and its
-# settings, the code and a fingerprint. It holds no row of data and no key. A log is published with the
-# package: it must be safe to publish.
+# settings, the code, the metrics and a checksum per input. It holds no row of data and no key. A log is
+# published with the package: it must be safe to publish. The frozen files are not: Restricted data stays
+# where the policy keeps it, and the log names it by checksum.
 
 # %% [markdown]
 # ## 4 · Write the verification note
@@ -147,9 +176,9 @@ U.check(same_data, "and the data has the fingerprint the log recorded")
 def my_note():
     # BEGIN SOLUTION
     return dict(
-        produced=f"A log record for the monthly on-time step: request, model, settings, code, fingerprints of two tables and the headline {record['headline']}.",
-        checked="U.log_gaps on the record, then a rerun from the log line alone: same headline, same data fingerprint.",
-        wrong=f"Nothing in my record. The old log could not be rerun: its three records lacked {sum(len(U.log_gaps(r)) for r in old)} fields between them, among them settings, code and every data fingerprint.",
+        produced=f"A log record for the monthly on-time step: request, model, settings, code, two frozen inputs with their checksums and the metrics {record['headline']}.",
+        checked="U.log_gaps on the record, then a rerun from the log line and the frozen files alone, checksums first: same metrics.",
+        wrong=f"Nothing in my record. The old log could not be rerun: its three records lacked {sum(len(U.log_gaps(r)) for r in old)} fields between them, among them settings, code and any reference to the data.",
     )
     # END SOLUTION
 
@@ -163,26 +192,29 @@ note = U.note("3.2", **parts)
 # %% [markdown]
 # ## ✱ Stretch
 #
-# Register a copy of `hubs` with one capacity changed (`con.sql("CREATE TEMP TABLE hubs2 AS SELECT ...")`)
-# and fingerprint both with `U.fingerprint(con, "hubs")`, which hashes every column. Does a row count
-# alone notice the change?
+# Copy `inputs/customers.parquet` to a scratch folder, change one segment with DuckDB, write it back over the
+# frozen file, and call `open_frozen(line["data"], log_dir)`. What does a rerun do now, and why is that better
+# than a rerun that gives a slightly different number? Run `freeze` again afterwards to restore the file.
 #
 # ## Check yourself
 #
 # 1. Why does the log record the temperature when the code is logged anyway?
-# 2. What does a data fingerprint tell a peer who reruns your step and gets another number?
+# 2. What does the checksum of a frozen input tell a peer who reruns your step and gets another number?
 # 3. Name two things that must never be in a log that is published with a package.
+# 4. Why is each file named `inputs/deliveries.parquet` and not by its full path on your disk?
 #
 # <details><summary>Answers</summary>
 #
 # 1. The code is what one run produced. To repeat the variability measurement, or to explain why a later
 #    run wrote different code, a peer needs the model and its settings.
-# 2. Whether the data changed. Same fingerprint and another number: the code or the environment differs.
-#    Another fingerprint: the data did.
+# 2. Whether the data changed. Same checksum and another number: the code or the environment differs.
+#    Another checksum: the data did, and the rerun should not have started.
 # 3. Rows or example values of Restricted data, and keys or tokens.
+# 4. A full path names a folder on one computer; a peer's rerun stops at the first line. A path relative
+#    to the package works wherever the package is copied.
 #
 # </details>
 #
 # ## Carry forward
 #
-# `artifacts/lab_3_2/run_log.jsonl` has the shape of the capstone's log. Lab 3.3 reruns a supplied one.
+# `artifacts/lab_3_2/run_log.jsonl` has the shape of the capstone's log. Lab 3.3 reruns a supplied package as a peer.

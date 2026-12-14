@@ -356,6 +356,35 @@ def log_record(step: str, reply: Reply, outcome: Outcome, tables: list[str], c, 
             "headline": outcome.headline, "verified_by": verified_by}
 
 
+def freeze(c, tables: list[str], folder) -> dict:
+    """Write each table, ordered, to folder/inputs/<table>.parquet once; return the log's data field: per table the
+    file relative to the folder, its rows and the first 16 characters of the SHA-256 of its bytes (Lab 3.2)."""
+    folder = Path(folder)
+    (folder / "inputs").mkdir(parents=True, exist_ok=True)
+    out = {}
+    for t in tables:
+        path = folder / "inputs" / f"{t}.parquet"
+        c.sql(f"COPY (SELECT * FROM {t} ORDER BY 1) TO '{path.as_posix()}' (FORMAT parquet)")
+        rows = c.sql(f"SELECT COUNT(*) FROM read_parquet('{path.as_posix()}')").fetchall()[0][0]
+        out[t] = {"file": f"inputs/{t}.parquet", "rows": int(rows), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()[:16]}
+    return out
+
+
+def open_frozen(data: dict, folder):
+    """A connection whose tables are the frozen files named in a log record's data field. Refuses to start when a
+    file's checksum is not the one the log recorded: the rerun would run on other data."""
+    import duckdb
+    folder = Path(folder)
+    c = duckdb.connect()
+    for t, f in data.items():
+        path = folder / f["file"]
+        got = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+        if got != f["sha256"]:
+            raise ValueError(f"{f['file']}: checksum {got}, the log says {f['sha256']}: not the data the step ran on")
+        c.execute(f"CREATE VIEW {t} AS SELECT * FROM read_parquet('{path.as_posix()}')")
+    return c
+
+
 def reply_from(record: dict) -> Reply:
     """The reply stored in a log record, ready for run_reply."""
     return Reply(text="", code=record.get("code", ""), request=record.get("request", ""), model=record.get("model", ""),
