@@ -1,21 +1,22 @@
 # %% [markdown]
-# # Lab 3.1 · Hosted, local or neither
+# # Lab 3.1 · Approved assistants, routed and guarded
 #
-# Day 3 · Session 1 (Which data may go where) · 25 min.
+# Day 3 · Session 1 (Approved assistants for confidential data) · 25 min.
 #
-# Before the first request of a project, every table gets a level and a destination. You apply Hudhud's
-# assistant policy to eight tables and two aggregates, prove one decision on the data, and write the
-# guard that runs before any prompt leaves the notebook.
+# You learned the national classification levels in FN-106. Here you apply them to one analysis: route
+# each of eight tables and two aggregates to an approved assistant or to none, prove one decision on the
+# data, and write the guard that runs before any request leaves the notebook, tested on requests whose
+# verdict you already know.
 #
 # All data in this course is synthetic and describes nobody. In this lab you treat it as if it were real.
 #
 # **AI policy for this lab:** AI-off. The decisions are the analyst's, under the policy.
 #
 # **Tasks**
-# - [ ] 1 · Read the assistant policy and the table catalogue (5 min)
-# - [ ] 2 · Classify each table and choose its destination (8 min)
+# - [ ] 1 · Read the register of approved assistants and the table catalogue (5 min)
+# - [ ] 2 · Route each table to an approved assistant, or to none (7 min)
 # - [ ] 3 · Find the personal data in the complaint texts (4 min)
-# - [ ] 4 · Write the guard and test it (4 min)
+# - [ ] 4 · Write the guard and test it on known requests (5 min)
 # - [ ] 5 · Write the verification note (4 min)
 # - [ ] ✱ Stretch · Screen the local assistant's replies on ten known cases, or build a Public aggregate of complaints
 
@@ -42,73 +43,76 @@ pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
 
 # %% [markdown]
-# ## 1 · Read the assistant policy and the table catalogue
+# ## 1 · Read the register of approved assistants and the table catalogue
 #
-# The policy has eight rules, P-1 to P-8. The catalogue lists each table's columns with the kind of
-# information each column holds, as recorded by the table's owner.
+# The policy has nine rules, P-1 to P-9, and a register of the two approved assistants. The catalogue
+# lists each table with the level its data owner gave it and the kind of information each column holds.
 
 # %%
 print(U.load("docs/assistant_policy.md"))
+register = {r["id"]: r for r in U.load("register.json")}
 catalog = U.load("catalog.json")
 for item in catalog:
     kinds = sorted(set(item["columns"].values()) - {"operational"})
-    print(f"{item['name']:36s} owner: {item['owner']:17s} published: {item['published']!s:5s} other than operational: {', '.join(kinds) or 'nothing'}")
+    print(f"{item['name']:36s} owner: {item['owner']:17s} level: {item['level'] or 'not classified':15s} other than operational: {', '.join(kinds) or 'nothing'}")
 
 # %% [markdown]
-# ## 2 · Classify each table and choose its destination
+# **Look at** `route_plans`: its owner has not classified it yet. The analyst does not classify it either;
+# under the policy an unclassified table is treated as Restricted until its owner decides.
+
+# %% [markdown]
+# ## 2 · Route each table to an approved assistant, or to none
 #
-# The kinds of column are: `operational`, `commercial`, `employment`, `contact`, `name`,
+# The level is the owner's (`level_of` below applies P-1 to an unclassified table). Your part is the
+# route. The kinds of column are: `operational`, `commercial`, `employment`, `contact`, `name`,
 # `location of a person`, `free text by a person` and `government id`.
 #
-# ✏️ **Exercise** · Write the two rules as functions.
-# `classify(item)` returns `(level, personal)`: `personal` is `True` when any column is of a kind that
-# identifies or describes a person (every kind except `operational` and `commercial`); `level` is
-# `"Public"` for a published table, and for an aggregate with no personal column and no cell under 20
-# (P-3), otherwise `"Restricted"` (P-1, P-2).
-# `destination(item)` returns `"neither"` for a table with a government identity number (P-7), `"hosted"`
-# for a Public one (P-4), otherwise `"local"` (P-6).
+# ✏️ **Exercise** · `destination(item)` returns `"neither"` for a table with a government identity number
+# (P-7), `"hosted"` (A-1) for a Public one (P-4), otherwise `"local"` (A-2, P-6).
 
 # %%
 PERSONAL_KINDS = {"employment", "contact", "name", "location of a person", "free text by a person", "government id"}
 
 
-def classify(item: dict) -> tuple[str, bool]:
-    # BEGIN SOLUTION
-    kinds = set(item["columns"].values())
-    personal = bool(kinds & PERSONAL_KINDS)
-    public = item["published"] or (item["aggregate"] and not personal and (item["min_cell"] or 0) >= 20)
-    return ("Public" if public else "Restricted"), personal
-    # END SOLUTION
+def level_of(item: dict) -> str:
+    return item["level"] or "Restricted"          # P-1: not classified yet means Restricted
+
+
+def personal(item: dict) -> bool:
+    return bool(set(item["columns"].values()) & PERSONAL_KINDS)
 
 
 def destination(item: dict) -> str:
     # BEGIN SOLUTION
     if "government id" in item["columns"].values():
         return "neither"
-    return "hosted" if classify(item)[0] == "Public" else "local"
+    return "hosted" if level_of(item) == "Public" else "local"
     # END SOLUTION
 
 # %%
 # Check, with a safety net: the cells below still run when the exercise is not done yet
+ASSISTANT = {"hosted": "A-1", "local": "A-2", "neither": "none"}
 try:
-    handling = pd.DataFrame([{"table": i["name"], "level": classify(i)[0], "personal_data": classify(i)[1],
+    handling = pd.DataFrame([{"table": i["name"], "level": level_of(i), "personal_data": personal(i),
                               "destination": destination(i)} for i in catalog])
 except NotImplementedError:
     handling = pd.DataFrame(U.load("reference/handling.json"))
 U.keep("handling.json", handling.to_dict("records"))
+handling["assistant"] = handling.destination.map(ASSISTANT)
 print(handling.to_string(index=False))
 by_dest = handling.groupby("destination")["table"].apply(list).to_dict()
-U.check(by_dest["hosted"] == ["hubs", "agg_on_time_by_city_month"], "rows of one table and one aggregate may reach the hosted assistant")
+U.check(by_dest["hosted"] == ["hubs", "agg_on_time_by_city_month"], "rows of one table and one aggregate may reach A-1, the hosted assistant")
 U.check(by_dest["neither"] == ["drivers"], "the drivers table goes to no assistant")
-U.check(len(by_dest["local"]) == 7, "seven items stay with the local assistant")
+U.check(len(by_dest["local"]) == 7, "seven items stay with A-2, the local assistant")
 out_dir = U.ART / "lab_3_1"
 out_dir.mkdir(parents=True, exist_ok=True)
 handling.to_csv(out_dir / "data_handling.csv", index=False)
 
 # %% [markdown]
-# **Look at** the two aggregates. One is Public and may leave. The other has a district column and cells of
-# four complaints: an aggregate is not safe because it is an aggregate. And look at `deliveries`: the
-# course's main table is Restricted. Until now `U.ask` has sent its **schema** only (P-5), never a row.
+# **Look at** the two aggregates. The owner of on-time by city and month made it Public: no personal
+# column, and its smallest cell holds 3,200 parcels. The complaints aggregate has a district column and cells
+# of four complaints, so it stays Restricted. And look at `deliveries`: the course's main table is
+# Restricted. Until now `U.ask` has sent its **schema** only (P-5), never a row, and only to A-1.
 
 # %% [markdown]
 # ## 3 · Find the personal data in the complaint texts
@@ -143,54 +147,69 @@ U.check(0.25 < share < 0.40, "about a third of the texts carry a phone number")
 # pattern lists every name. Masking free text lowers the risk; it does not change the table's level.
 
 # %% [markdown]
-# ## 4 · Write the guard and test it
+# ## 4 · Write the guard and test it on known requests
 #
 # A policy that lives in a document is followed on good days. The guard runs before every request.
 #
-# ✏️ **Exercise** · `guard(tables, to, what)` raises `PermissionError` with the rule's number when the
-# request breaks the policy, and returns `True` otherwise. `to` is `"hosted"` or `"local"`; `what` is
-# `"schema"` or `"rows"`. Use the `destination` column of your handling table: the schema of any table may
-# go anywhere (P-5); rows go to the hosted assistant only from a `hosted` table (P-4), to the local one
-# from a `hosted` or `local` table (P-6), and from a `neither` table nowhere (P-7).
+# ✏️ **Exercise** · `guard(tables, tool, what)` raises `PermissionError` with the rule's number when the
+# request breaks the policy, and returns `True` otherwise. `tool` is an id from the register, or the name
+# of anything else; `what` is `"schema"` or `"rows"`. A tool that is not in the register gets nothing
+# (P-9). The schema of any table may go to an approved assistant (P-5). Rows from a `neither` table go
+# nowhere (P-7); rows go to the hosted assistant only from a `hosted` table (P-4); the local one takes
+# rows from a `hosted` or `local` table (P-6). Use the `destination` column of your handling table.
 
 # %%
 DEST = dict(zip(handling.table, handling.destination))
 
 
-def guard(tables: list[str], to: str, what: str) -> bool:
+def guard(tables: list[str], tool: str, what: str) -> bool:
     # BEGIN SOLUTION
+    if tool not in register:
+        raise PermissionError(f"P-9: {tool} is not an approved assistant")
     if what == "schema":
         return True
     for t in tables:
         if DEST[t] == "neither":
             raise PermissionError(f"P-7: rows of {t} go to no assistant")
-        if to == "hosted" and DEST[t] != "hosted":
+        if register[tool]["kind"] == "hosted" and DEST[t] != "hosted":
             raise PermissionError(f"P-4: rows of {t} are Restricted and may not go to a hosted assistant")
     return True
     # END SOLUTION
 
+# %% [markdown]
+# Each request below has a verdict you can work out from the policy before running anything. A guard is
+# trusted when it gives every known request its known verdict, the allowed ones included.
+
 # %%
 # Check, with a safety net
-def blocked(tables, to, what):
+def blocked(tables, tool, what):
     try:
-        guard(tables, to, what)
+        guard(tables, tool, what)
     except PermissionError as e:
         return str(e)
     except NotImplementedError:
         ref = U.load("reference/lab_3_1_guard.json")
-        return ref.get(f"{','.join(tables)}|{to}|{what}", "")
+        return ref.get(f"{','.join(tables)}|{tool}|{what}", "")
     return ""
 
 
-cases = [(["deliveries", "customers"], "hosted", "schema"), (["hubs"], "hosted", "rows"), (["complaints"], "hosted", "rows"),
-         (["complaints"], "local", "rows"), (["drivers"], "local", "rows"), (["agg_on_time_by_city_month"], "hosted", "rows")]
-results = {f"{','.join(t)}|{to}|{what}": blocked(t, to, what) for t, to, what in cases}
+cases = [(["deliveries", "customers"], "A-1", "schema"), (["hubs"], "A-1", "rows"), (["complaints"], "A-1", "rows"),
+         (["complaints"], "A-2", "rows"), (["drivers"], "A-2", "rows"), (["agg_on_time_by_city_month"], "A-1", "rows"),
+         (["deliveries"], "personal chat account", "schema"), (["hubs"], "browser extension", "rows")]
+known_verdicts = [False, False, True, False, True, False, True, True]          # True: the request must be blocked
+results = {f"{','.join(t)}|{tool}|{what}": blocked(t, tool, what) for t, tool, what in cases}
 U.keep("lab_3_1_guard.json", results)
 for k, v in results.items():
-    print(f"{k:45s} {'BLOCKED  ' + v if v else 'allowed'}")
-U.check([bool(v) for v in results.values()] == [False, False, True, False, True, False], "two of the six requests are blocked")
-U.check("P-4" in results["complaints|hosted|rows"] and "P-7" in results["drivers|local|rows"], "each refusal names its rule")
-print("\nLab 2.3's summary request, 500 complaint texts to a hosted assistant:", results["complaints|hosted|rows"])
+    print(f"{k:52s} {'BLOCKED  ' + v if v else 'allowed'}")
+U.check([bool(v) for v in results.values()] == known_verdicts, "the guard gives all eight known requests their verdict: four allowed, four blocked")
+U.check("P-4" in results["complaints|A-1|rows"] and "P-7" in results["drivers|A-2|rows"] and "P-9" in results["deliveries|personal chat account|schema"],
+        "each refusal names its rule")
+print("\nLab 2.3's summary request, 500 complaint texts to the hosted assistant:", results["complaints|A-1|rows"])
+
+# %% [markdown]
+# **Look at** the last two requests. A schema is harmless to A-1, and the hubs table is published, yet both
+# are blocked: neither tool is in the register, so nobody checked where it runs, what its provider keeps,
+# or whether the request is logged.
 
 # %% [markdown]
 # ## 5 · Write the verification note
@@ -203,9 +222,9 @@ print("\nLab 2.3's summary request, 500 complaint texts to a hosted assistant:",
 def my_note():
     # BEGIN SOLUTION
     return dict(
-        produced="No assistant output: a data-handling table for eight tables and two aggregates, and a guard that enforces it.",
-        checked=f"Each row against rules P-1 to P-7 of the assistant policy; the complaint texts by counting phone numbers ({share:.1%} of texts); the guard on six requests.",
-        wrong="Nothing in the table. Lab 2.3's summary request would have sent 500 complaint texts to a hosted assistant: the guard blocks it under P-4.",
+        produced="No assistant output: a data-handling table that routes eight tables and two aggregates to A-1, A-2 or none, and a guard that enforces it.",
+        checked=f"Each route against the owners' levels, the register and rules P-1 to P-9; the complaint texts by counting phone numbers ({share:.1%} of texts); the guard on eight known requests.",
+        wrong="Nothing in the table. Lab 2.3's summary request would have sent 500 complaint texts to the hosted assistant: the guard blocks it under P-4. A personal chat account gets nothing, not even a schema (P-9).",
     )
     # END SOLUTION
 
@@ -303,6 +322,7 @@ U.check(not any(re.search(MOBILE, v[1].replace(" ", "")) for v in screened.value
 # 3. A colleague masks the phone numbers in the complaint texts. May the texts go to the hosted assistant now?
 # 4. The screen of stretch A blocks a reply that carries an identity number. What does that block tell you
 #    about the requests upstream?
+# 5. A colleague's personal chat account runs the same model as A-1. Why may it not receive even a schema?
 #
 # <details><summary>Answers</summary>
 #
@@ -313,6 +333,8 @@ U.check(not any(re.search(MOBILE, v[1].replace(" ", "")) for v in screened.value
 #    the harm of a leak, not the level.
 # 4. An identity number can only reach a reply if a request carried the drivers table, which P-7 sends to
 #    no assistant. The block stops the leak; the alert sends someone to find the request the guard let through.
+# 5. Approval is of a service, not of a model: the contract (no training on submitted content), where it
+#    runs and the request log are what was checked, and a personal account has none of them (P-9).
 #
 # </details>
 #

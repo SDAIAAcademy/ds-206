@@ -1,0 +1,4 @@
+[
+ {"id": "A-1", "assistant": "Hosted coding assistant under the company's contract", "kind": "hosted", "runs": "the provider's servers, in the Kingdom", "rows_up_to": "Public", "terms": "no training on submitted content; requests deleted after 30 days; every request logged"},
+ {"id": "A-2", "assistant": "Local assistant", "kind": "local", "runs": "Hudhud's own machines", "rows_up_to": "Restricted", "terms": "nothing leaves Hudhud; every request logged"}
+]
