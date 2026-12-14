@@ -7,7 +7,7 @@
  "1.2": {
   "produced": "Nothing yet: a plan of ten steps, three delegated (2, 5, 9), four assisted (3, 4, 6, 8) and three kept (1, 7, 10).",
   "checked": "Step 2 against the source system's row counts, step 5 by reading axes against the checked table, step 9 by reading the diff; assisted steps by recomputation.",
-  "wrong": "My marks matched the reference on 10 of 10 steps; the definition, the causal claim and the recommendation stay with the analyst."
+  "wrong": "My marks matched the reference on 10 of 10 steps; the definition, the causal claim and the recommendation stay with the analyst. The checks need 110 minutes and I have 90: step 8 waits until next week rather than going out unchecked."
  },
  "1.3": {
   "produced": "A monthly on-time table under D-2; first reply 0.7782 for the year, second reply 0.7942.",
@@ -21,7 +21,7 @@
  },
  "2.1": {
   "produced": "A pandas analysis of Dammam by quarter: 0.8428 on time in 2026Q3 and the sentence 'a dip of under three points'.",
-  "checked": "Recomputed in SQL from definitions.md without an assistant (0.7226), then reconciled the 12.0-point gap in four steps until both numbers met.",
+  "checked": "Ran the code on seven known parcels (0.75 against 0.40 by hand), recomputed in SQL from definitions.md without an assistant (0.7226), then reconciled the 12.0-point gap in four steps until both numbers met.",
   "wrong": "UTC scan times against local promises (-9.5 points), undelivered parcels missing from the denominator (-2.3); quarter and tests moved little. The real fall from Q2 is -7.4 points."
  },
  "2.2": {
@@ -40,19 +40,19 @@
   "wrong": "Only 'Dammam got worse' held in all five; 'Dammam is worst' held in 4 and 'no other city got worse' in 3. The departing runs counted late parcels or used the system flag, against the context file."
  },
  "3.1": {
-  "produced": "No assistant output: a data-handling table for eight tables and two aggregates, and a guard that enforces it.",
-  "checked": "Each row against rules P-1 to P-7 of the assistant policy; the complaint texts by counting phone numbers (31.5% of texts); the guard on six requests.",
-  "wrong": "Nothing in the table. Lab 2.3's summary request would have sent 500 complaint texts to a hosted assistant: the guard blocks it under P-4."
+  "produced": "No assistant output: a data-handling table that routes eight tables and two aggregates to A-1, A-2 or none, and a guard that enforces it.",
+  "checked": "Each route against the owners' levels, the register and rules P-1 to P-9; the complaint texts by counting phone numbers (31.5% of texts); the guard on eight known requests.",
+  "wrong": "Nothing in the table. Lab 2.3's summary request would have sent 500 complaint texts to the hosted assistant: the guard blocks it under P-4. A personal chat account gets nothing, not even a schema (P-9)."
  },
  "3.2": {
-  "produced": "A log record for the monthly on-time step: request, model, settings, code, fingerprints of two tables and the headline {'on_time_rate': 0.7942}.",
-  "checked": "U.log_gaps on the record, then a rerun from the log line alone: same headline, same data fingerprint.",
-  "wrong": "Nothing in my record. The old log could not be rerun: its three records lacked 13 fields between them, among them settings, code and every data fingerprint."
+  "produced": "A log record for the monthly on-time step: request, model, settings, code, two frozen inputs with their checksums and the metrics {'on_time_rate': 0.7942}.",
+  "checked": "U.log_gaps on the record, then a rerun from the log line and the frozen files alone, checksums first: same metrics.",
+  "wrong": "Nothing in my record. The old log could not be rerun: its three records lacked 13 fields between them, among them settings, code and any reference to the data."
  },
  "3.3": {
   "produced": "A package with three logged steps and four headline numbers in its README; I reran it as the peer on tables with matching fingerprints.",
   "checked": "Ran the code of every log line, compared each rerun headline with the logged one, then traced each README number to its step and key.",
-  "wrong": "All three steps rerun. Two README numbers match. The long-route rate drifted: README 0.6841, log 0.6805. The complaints number has no logged step. One step, weekly_chart, has no verification recorded. Not reproduced until those are fixed."
+  "wrong": "All three steps rerun. Two README numbers match. The long-route rate drifted: README 0.6841, log 0.6805. The complaints number has no logged step. One step, weekly_chart, has no verification recorded. config.json names 2 inputs that will not open elsewhere; the dictionary lacks 2 columns the code reads. Not reproduced until those are fixed."
  },
  "3.4": {
   "produced": "A two-sentence draft disclosure: 'AI tools were used for minor formatting. All numbers were verified by the analyst.'",

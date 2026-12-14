@@ -4,16 +4,17 @@
 # Day 1 · Session 2 (Delegate, assist or keep) · 25 min.
 #
 # You sort the ten steps of the late-delivery plan into three modes, with a reason for each, and score
-# your marks against the analytics lead's. Then you write the three-question rule as a function and see
-# where a rule and a person disagree.
+# your marks against the analytics lead's. Then you write the three-question rule as a function, see
+# where a rule and a person disagree, and check that the checks you commit to fit the time you have.
 #
 # **AI policy for this lab:** AI-off for the marking. The judgement is the exercise.
 #
 # **Tasks**
-# - [ ] 1 · Read the plan and the three questions (5 min)
-# - [ ] 2 · Mark the ten steps, with a reason each (9 min)
-# - [ ] 3 · Write the rule as a function and compare (7 min)
-# - [ ] 4 · Write the verification note: the check for each delegated step (4 min)
+# - [ ] 1 · Read the plan and the three questions (4 min)
+# - [ ] 2 · Mark the ten steps, with a reason each (8 min)
+# - [ ] 3 · Write the rule as a function and compare (6 min)
+# - [ ] 4 · Plan the checking time against the time you have (4 min)
+# - [ ] 5 · Write the note: the check for each delegated step (3 min)
 # - [ ] ✱ Stretch · Sort the steps of an analysis you did last month
 
 # %%
@@ -134,7 +135,45 @@ U.check(counts == {"assist": 4, "delegate": 3, "keep": 3}, f"four assisted, thre
 # Set `high_stakes` of step 8 to `True` in your head: Lab 2.3 shows why some analysts would.
 
 # %% [markdown]
-# ## 4 · Write the verification note
+# ## 4 · Plan the checking time against the time you have
+#
+# A delegated or assisted step is not finished until its check is done, and the check takes the analyst's
+# time, however fast the draft came. Kept steps have no draft to check: you do them. The analytics lead
+# estimates the minutes each check takes (below); this week you have set aside 90 minutes for checks.
+#
+# ✏️ **Exercise** · `checking_minutes(marks)` returns the total minutes of the checks for the steps marked
+# `"delegate"` or `"assist"`, using `CHECK_MINUTES`.
+
+# %%
+CHECK_MINUTES = {1: 15, 2: 10, 3: 15, 4: 25, 5: 5, 6: 20, 7: 30, 8: 30, 9: 5, 10: 20}   # if the step were drafted by the assistant
+BUDGET = 90                                                                              # minutes set aside this week
+
+
+def checking_minutes(marks: dict) -> int:
+    # BEGIN SOLUTION
+    return sum(CHECK_MINUTES[k] for k, (mode, _) in marks.items() if mode in ("delegate", "assist"))
+    # END SOLUTION
+
+# %%
+# Check, with a safety net
+try:
+    need_ref = checking_minutes(key)
+    need = checking_minutes(marks)
+except NotImplementedError:
+    need_ref = sum(CHECK_MINUTES[k] for k, (m, _) in key.items() if m != "keep")
+    need = need_ref
+U.check(need_ref == 110, f"the reference plan needs {need_ref} minutes of checks")
+print(f"Your plan needs {need} minutes of checks; you have {BUDGET}: {'short by ' + str(need - BUDGET) if need > BUDGET else 'it fits'}.")
+U.check(need_ref - BUDGET == 20, "the reference plan is 20 minutes short")
+
+# %% [markdown]
+# **Look at** the three honest ways to close a gap of 20 minutes: get 20 more minutes, hand fewer steps to
+# the assistant this week (step 8, the complaint summary, is the largest check), or report the summary as
+# not verified. Marking an assisted step "delegate" to get a lighter check is not one of them: the stakes
+# did not change.
+
+# %% [markdown]
+# ## 5 · Write the verification note
 #
 # For a planning lab the note looks forward: nothing has been produced yet, so "checked" is the check you
 # commit to for each delegated step.
@@ -147,7 +186,8 @@ def my_note():
     return dict(
         produced="Nothing yet: a plan of ten steps, three delegated (2, 5, 9), four assisted (3, 4, 6, 8) and three kept (1, 7, 10).",
         checked="Step 2 against the source system's row counts, step 5 by reading axes against the checked table, step 9 by reading the diff; assisted steps by recomputation.",
-        wrong=f"My marks matched the reference on {matches} of 10 steps; the definition, the causal claim and the recommendation stay with the analyst.",
+        wrong=(f"My marks matched the reference on {matches} of 10 steps; the definition, the causal claim and the recommendation stay with the analyst. "
+               f"The checks need {need_ref} minutes and I have {BUDGET}: step 8 waits until next week rather than going out unchecked."),
     )
     # END SOLUTION
 
@@ -169,6 +209,7 @@ note = U.note("1.2", **parts)
 # 1. Step 4 is cheap to check. Why is it assisted and not delegated?
 # 2. What is the difference between "assist" and "delegate, then check"?
 # 3. Which of the three kept steps could an assistant still help with, and how?
+# 4. The assistant drafts twice as fast next month. How many minutes of checks does the same plan need?
 #
 # <details><summary>Answers</summary>
 #
@@ -178,6 +219,7 @@ note = U.note("1.2", **parts)
 #    check is lighter: a count, a read of the axes, a diff.
 # 3. All three: by listing options, arguing the other side or finding holes in a draft. The decision
 #    and the signature stay with the analyst.
+# 4. The same 110 minutes. Faster drafting does not shorten a recomputation or a reading of the axes.
 #
 # </details>
 #
