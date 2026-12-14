@@ -1056,7 +1056,7 @@
       "options": [
         "The weekly rates look reasonable when compared with what the clinic staff expect to see",
         "The code is clean, commented and follows the team's style guide for queries",
-        "The assistant states in its reply that it followed every definition in the brief",
+        "The assistant states in its reply that the 2,900 early cancellations were excluded",
         "The weekly denominators add up to 45,400, the booked appointments minus the early cancellations"
       ],
       "correct": [
@@ -1417,8 +1417,8 @@
       "prompt": "A log shows four assisted steps. Three were recomputed without the assistant. The fourth sorted 1,200 free-text comments into five themes; the analyst checked 50 of them by hand, and 44 agreed with the assistant. The report goes to the board next week, and the head of analytics signs it. Which disclosure sentence does the log support?",
       "options": [
         "All assisted steps, including the sorting of comments into themes, were verified by the analyst",
-        "An AI assistant was used for minor tasks, such as sorting the comments into themes",
-        "Three assisted steps were recomputed without the assistant, so the report's numbers are verified",
+        "An AI assistant was used for minor tasks, such as sorting 1,200 comments into themes",
+        "Three of the four assisted steps were recomputed without the assistant, so the report's numbers are verified",
         "The themes were hand-checked on 50 comments, 88% agreeing; read their counts as approximate"
       ],
       "correct": [
