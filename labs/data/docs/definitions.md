@@ -1,4 +1,4 @@
-# Hudhud Parcel: definitions for analysis
+# The courier company: definitions for analysis
 
 Owner: the analytics lead. Every analysis states which definition it uses.
 
@@ -33,6 +33,6 @@ Owner: the analytics lead. Every analysis states which definition it uses.
 
 ## Time
 
-- `created_at`, `promised_by`, `delivered_at` are local time (Asia/Riyadh).
+- `created_at`, `promised_by`, `delivered_at` are local time (UTC+3).
 - `scans.scan_time_utc` is UTC: local time minus three hours.
 - A delivery belongs to the month of `created_at`.

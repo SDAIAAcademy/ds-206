@@ -6,7 +6,7 @@
     "los": [
       {
         "code": "LO1",
-        "description": "Identify which analysis steps suit delegation and which need the analyst's own judgement, with a reason for each, given a ten-step plan for the courier's late-delivery question"
+        "description": "Identify which analysis steps suit delegation and which need the analyst's own judgement, with a reason for each and the checking time each delegated step needs, given a ten-step plan for the courier's late-delivery question"
       },
       {
         "code": "LO2",
@@ -14,7 +14,7 @@
       },
       {
         "code": "LO3",
-        "description": "Test assisted analyses by recomputing headline numbers another way and checking joins, filters, denominators and chart encodings, given three assisted analyses with seeded errors"
+        "description": "Test assisted analyses by running their code on cases with known results, recomputing headline numbers another way and checking joins, filters, denominators and chart encodings, given three assisted analyses with seeded errors"
       },
       {
         "code": "LO4",
@@ -22,11 +22,11 @@
       },
       {
         "code": "LO5",
-        "description": "Classify analysis data by sensitivity and assign each table to a local assistant, a hosted assistant or neither, given the courier tables and the organisation's assistant policy"
+        "description": "Route each table of an analysis to an approved local assistant, an approved hosted assistant or none, and enforce the routing before any request leaves, given the owners' classification levels, the register of approved assistants and the organisation's assistant policy"
       },
       {
         "code": "LO6",
-        "description": "Deliver an assisted analysis package that another analyst can rerun and audit from logged prompts, code, data and verification notes, given a new question and a two-hour budget"
+        "description": "Deliver an assisted analysis package that another analyst can rerun and audit from logged prompts, parameters, code, metrics, frozen inputs referenced by checksum, relative paths, a data dictionary and verification notes, given a new question and a two-hour budget"
       }
     ]
   },
@@ -34,7 +34,7 @@
     {
       "id": "check-it-ran-q1",
       "type": "single",
-      "prompt": "Rafiq returns a query for \"share of parcels with a second delivery attempt\". It runs without error and prints 0.11. What has been established?",
+      "prompt": "The assistant returns a query for \"share of parcels with a second delivery attempt\". It runs without error and prints 0.11. What has been established?",
       "options": [
         "That 11% is about right, since the value is plausible",
         "That the query is valid SQL on these tables",
@@ -63,8 +63,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 10
     },
     {
@@ -99,8 +99,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 20
     },
     {
@@ -135,8 +135,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 29
     },
     {
@@ -171,8 +171,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 37
     },
     {
@@ -207,19 +207,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 3
     },
     {
       "id": "check-independent-q1",
       "type": "single",
-      "prompt": "An assistant reports 3.1 failed parcels per 100 dispatched in Jeddah, from a query that joins deliveries to scans. Which second path tells you most?",
+      "prompt": "An assistant reports 3.1 failed parcels per 100 dispatched in City C2, from a query that joins deliveries to scans. Which second path tells you most?",
       "options": [
         "Rewriting the same query in pandas and comparing",
         "Asking the assistant to review its query for mistakes",
         "Counting failed and dispatched parcels from deliveries alone, by status",
-        "Running the same query for Riyadh and checking it is similar"
+        "Running the same query for City C4 and checking it is similar"
       ],
       "key": {
         "indices": [
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 11
     },
     {
@@ -279,19 +279,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 21
     },
     {
       "id": "check-claim-q1",
       "type": "single",
-      "prompt": "An assistant writes: \"Refund complaints are rare in Jeddah (742 of 5,573), so cash on delivery works well there.\" What do you check?",
+      "prompt": "An assistant writes: \"Refund complaints are rare in City C2 (742 of 5,573), so cash on delivery works well there.\" What do you check?",
       "options": [
-        "That 742 of 5,573 is the right count for Jeddah",
+        "That 742 of 5,573 is the right count for City C2",
         "The count, and refund complaints per 1,000 cash-on-delivery parcels by city",
-        "A further 500 complaint texts from Jeddah, read by the assistant",
-        "The share of refunds among Jeddah's complaints against other cities"
+        "A further 500 complaint texts from City C2, read by the assistant",
+        "The share of refunds among City C2's complaints against other cities"
       ],
       "key": {
         "indices": [
@@ -315,14 +315,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 30
     },
     {
       "id": "check-five-same-q1",
       "type": "single",
-      "prompt": "You send one request five times with the same settings. All five replies report 31.2% of Madinah's complaints about late delivery. What has been established?",
+      "prompt": "You send one request five times with the same settings. All five replies report 31.2% of City C3's complaints about late delivery. What has been established?",
       "options": [
         "That 31.2% is correct, since five independent runs agree",
         "That any later run of the request will also give 31.2%",
@@ -351,14 +351,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 39
     },
     {
       "id": "check-day2-review-q1",
       "type": "single",
-      "prompt": "An assisted query reports 91% on time for Madinah in September. Its last line filters created_at BETWEEN '2026-09-01' AND '2026-09-30'. Which check shows what that filter did?",
+      "prompt": "An assisted query reports 91% on time for City C3 in September. Its last line filters created_at BETWEEN '2026-09-01' AND '2026-09-30'. Which check shows what that filter did?",
       "options": [
         "An anti-join of the September scope against the query's rows",
         "Rows against distinct parcels after each join",
@@ -387,19 +387,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
       "slide": 3
     },
     {
       "id": "check-destination-q1",
       "type": "single",
-      "prompt": "You want a hosted assistant to help explain why split-shift drivers have more failed deliveries. Under Hudhud's policy, what may you send it?",
+      "prompt": "You want an assistant to help explain why split-shift drivers have more failed deliveries. Under the courier company's policy and register, what may you send, and where?",
       "options": [
         "Rows of driver_shifts, since driver_id is not a name",
         "Twenty sample rows of deliveries joined to shifts",
-        "The drivers table with names masked",
-        "The schema of both tables, and an aggregate its owner classified Public"
+        "The schema of both tables, to your personal account of the same model",
+        "The schema of both tables to A-1, and an aggregate its owner classified Public"
       ],
       "key": {
         "indices": [
@@ -413,24 +413,24 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "P-5 lets the schema of any table be shown, and P-4 lets rows of Public data go: an approved aggregate is the way to share results.",
+      "explanation": "P-5 lets an approved assistant see any schema, and P-4 lets A-1 take rows of Public data.",
       "misconceptions": [
         "Assumes pseudonymous ids make rows Public: driver_shifts holds a person's working hours and stays Restricted",
         "A sample is rows: P-5 allows names of columns, not example values of a Restricted table",
-        "The drivers table holds a government identity number and goes to no assistant, masked or not, under P-7",
+        "A personal account is not in the register: under P-9 it receives nothing, not even a schema, whatever model it runs",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
-      "slide": 15
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 10
     },
     {
       "id": "check-log-q1",
       "type": "single",
-      "prompt": "A log line holds the step name, the full request, the model, temperature 0.2, the code and the headline number. A peer reruns the code and gets a different number. What can the peer not decide?",
+      "prompt": "A log line holds the step name, the full request, the model, temperature 0.2, the code and the metrics. The step read the live deliveries table. A month later a peer reruns the code and gets a different number. What can the peer not decide?",
       "options": [
         "Whether the model's settings were the same",
         "Whether the data changed or the computation did",
@@ -449,7 +449,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Without a data fingerprint, a different number cannot be told apart from different data.",
+      "explanation": "Without frozen inputs named by checksum, a different number cannot be told apart from different data.",
       "misconceptions": [
         "The model and temperature are logged, and a rerun runs the logged code, not the model",
         "",
@@ -459,9 +459,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
-      "slide": 24
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 19
     },
     {
       "id": "check-rerun-q1",
@@ -495,9 +495,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
-      "slide": 34
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 29
     },
     {
       "id": "check-disclosure-q1",
@@ -531,9 +531,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000,
-      "slide": 44
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 38
     },
     {
       "id": "q-del-01",
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-del-02",
@@ -602,8 +602,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-del-03",
@@ -637,8 +637,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-del-04",
@@ -672,8 +672,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-del-05",
@@ -707,8 +707,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-brf-01",
@@ -742,8 +742,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-brf-02",
@@ -777,8 +777,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-brf-03",
@@ -812,8 +812,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-brf-04",
@@ -847,8 +847,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-brf-05",
@@ -882,8 +882,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-ver-01",
@@ -917,8 +917,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-ver-02",
@@ -952,8 +952,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-ver-03",
@@ -987,13 +987,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-ver-04",
       "type": "single",
-      "prompt": "A bar chart shows late parcels per week: Riyadh 847, Dammam 464. The text says \"Riyadh has the worst lateness problem\". Riyadh handles about two and a half times Dammam's volume. What is the right response?",
+      "prompt": "A bar chart shows late parcels per week: City C4 847, City C1 464. The text says \"City C4 has the worst lateness problem\". City C4 handles about two and a half times City C1's volume. What is the right response?",
       "options": [
         "Accept the claim: the bars are computed correctly from the deliveries table",
         "Reject the chart: a bar chart is the wrong chart type for showing lateness",
@@ -1012,7 +1012,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Counts follow volume; the claim is about performance, which needs a rate, and Dammam's late rate is the higher one.",
+      "explanation": "Counts follow volume; the claim is about performance, which needs a rate, and City C1's late rate is the higher one.",
       "misconceptions": [
         "Correct counts can still answer a different question from the one asked",
         "The chart type is fine; the measure is the problem",
@@ -1022,8 +1022,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-ver-05",
@@ -1057,8 +1057,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-ver-06",
@@ -1092,13 +1092,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-var-01",
       "type": "single",
-      "prompt": "The same request is sent five times with the same model and settings. Four runs name Dammam as the worst city and one names Riyadh. What should the analyst look at first?",
+      "prompt": "The same request is sent five times with the same model and settings. Four runs name City C1 as the worst city and one names City C4. What should the analyst look at first?",
       "options": [
         "Which measure each run used",
         "Which run has the longest code",
@@ -1117,7 +1117,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Runs often differ in the measure chosen; the Riyadh run counted parcels and the others used a rate.",
+      "explanation": "Runs often differ in the measure chosen; the City C4 run counted parcels and the others used a rate.",
       "misconceptions": [
         "",
         "Length of code says nothing about the measure",
@@ -1127,8 +1127,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-var-02",
@@ -1162,8 +1162,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-var-03",
@@ -1197,8 +1197,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-var-04",
@@ -1232,8 +1232,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-var-05",
@@ -1267,8 +1267,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-dat-01",
@@ -1302,8 +1302,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-dat-02",
@@ -1337,8 +1337,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-dat-03",
@@ -1372,8 +1372,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-dat-04",
@@ -1407,8 +1407,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-dat-05",
@@ -1442,8 +1442,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-dat-06",
@@ -1477,8 +1477,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-rep-01",
@@ -1512,18 +1512,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-rep-02",
       "type": "single",
-      "prompt": "A peer reruns your logged code and gets a different number. The data fingerprints match. What follows?",
+      "prompt": "A peer reruns your logged code on your frozen inputs and gets a different number. The input checksums match the log. What follows?",
       "options": [
         "The code or the environment differs; the data did not change",
         "The data was updated between your run and the peer's rerun",
         "The model has changed since your run and now writes other code",
-        "The fingerprint is unreliable and should be computed another way"
+        "The checksum is unreliable and should be computed another way"
       ],
       "key": {
         "indices": [
@@ -1547,8 +1547,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-rep-03",
@@ -1582,8 +1582,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-rep-04",
@@ -1617,8 +1617,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-rep-05",
@@ -1652,8 +1652,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
     },
     {
       "id": "q-rep-06",
@@ -1687,8 +1687,586 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268656000,
-      "updatedAt": 1797268656000
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000
+    },
+    {
+      "id": "q-del-06",
+      "type": "single",
+      "prompt": "An analyst in a municipal permits unit asks an assistant for \"the average processing time of building permits last year\". The reply says 18.2 days. Its code drops 410 withdrawn applications out of 5,120, counts working days only, and starts the clock at payment, not at submission. Payment comes 4 days after submission on average. Which statement about the 18.2 days is best supported?",
+      "options": [
+        "It answers the question as asked, because the code ran without errors on all of last year's applications",
+        "It is one defensible number among several; each choice can move it and needs a test",
+        "It understates the time by exactly 4 days, so the corrected average is 22.2 days",
+        "It should be confirmed by sending the same request again and comparing the two replies"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Three unstated choices (withdrawn applications, working days, clock start) each move the average. Adding 4 days corrects at most one of them; the other two still move the number. Each choice is tested by changing it and measuring the effect.",
+      "misconceptions": [
+        "Treats code that runs as code that is right; the choices nobody stated decide the number",
+        "",
+        "Corrects one assumption and ignores the other two choices that also move the average",
+        "A second reply from the same assistant is not a test of the first reply's assumptions"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 9
+    },
+    {
+      "id": "q-del-07",
+      "type": "single",
+      "prompt": "A team lead reviews an analyst's plan for next week:\nStep A, delegated: table profiles; 5 drafts; 6 minutes to check each.\nStep B, assisted: monthly rates; 4 drafts; 25 minutes to check each.\nStep C, assisted: summary of 300 survey comments; 2 drafts; 40 minutes to check each.\nTime set aside for checking: 3 hours.\nWhat should the lead conclude?",
+      "options": [
+        "The plan fits: 180 minutes cover the checks, because the delegated table profiles need no checking time",
+        "The plan is 75 minutes short, so the two assisted steps should be relabelled as delegated steps",
+        "The checks need 210 minutes against 180: add time, cut drafts, or report a step unverified",
+        "The plan fits once the assistant drafts faster, because quicker drafts need shorter checks"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Checking time is drafts times minutes per check: 5 x 6 + 4 x 25 + 2 x 40 = 30 + 100 + 80 = 210 minutes, against 180 set aside, 30 short. The honest options are more time, fewer drafts, or stating which step went out unverified.",
+      "misconceptions": [
+        "Delegated steps still get a check; leaving out their 30 minutes is what makes the plan look as if it fits",
+        "Miscounts the gap, and relabelling a step to make its check lighter hides the shortfall instead of closing it",
+        "",
+        "The time a check takes depends on the step, not on how fast the draft was written"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 18
+    },
+    {
+      "id": "q-del-08",
+      "type": "single",
+      "prompt": "An assistant now drafts the queries of a monthly report in 10 minutes instead of 60. Why does the analyst still plan the same checking time for those queries?",
+      "options": [
+        "Each check depends on what the step must get right, not on how fast the draft was written",
+        "Assistants write longer code when they work faster, so each check takes more time than before",
+        "Faster drafts always contain more errors, so every query now has to be checked twice by the analyst",
+        "A second assistant now reviews each draft, and its speed matches the speed of the first"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A check recomputes a number or tests a definition; its length is set by the step and its risk. Faster drafting multiplies drafts; it does not shorten the check of each one.",
+      "misconceptions": [
+        "",
+        "Invents a link between drafting speed and code length; the check's length comes from the step",
+        "Assumes speed causes errors; the check is needed whatever the error rate, and doubling it is not the rule",
+        "A second assistant's opinion is not verification, and its speed says nothing about the analyst's checking time"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 18
+    },
+    {
+      "id": "q-brf-06",
+      "type": "single",
+      "prompt": "A brief asks an assistant for the weekly no-show rate at an outpatient clinic: missed appointments divided by booked appointments, excluding those cancelled more than 24 hours ahead. The booking table holds 48,300 appointments for the period, and 2,900 of them were cancelled early. The clinic manager will read only the final rates. Which acceptance check can a reviewer apply without asking the author?",
+      "options": [
+        "The weekly rates look reasonable when compared with what the clinic staff expect to see",
+        "The code is clean, commented and follows the team's style guide for queries",
+        "The assistant states in its reply that the 2,900 early cancellations were excluded",
+        "The weekly denominators add up to 45,400, the booked appointments minus the early cancellations"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An acceptance check names a value that the result must reach: 48,300 - 2,900 = 45,400 appointments in the denominators. A reviewer can test it in one query, without asking anyone.",
+      "misconceptions": [
+        "\"Reasonable\" has no threshold, so a reviewer cannot apply it without the author's judgement",
+        "Style says nothing about whether the rate follows the definition",
+        "The assistant's own claim is not evidence that the code did what the brief asked",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 24
+    },
+    {
+      "id": "q-brf-07",
+      "type": "single",
+      "prompt": "With a project context file in place, an assistant's drafts for a sales project fell from 6 errors per 10 drafts to 2 per 10. What does this mean for checking the drafts?",
+      "options": [
+        "Each draft still needs its acceptance checks: the file lowers errors but finds none",
+        "Checks can now be sampled at one draft in five, which matches the new rate of errors",
+        "The remaining errors must come from the brief, so only the brief needs a review",
+        "The context file can replace the acceptance checks in the briefs of future requests"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A context file carries what holds for every request and lowers the number of errors. It does not tell which drafts still hold one: 2 in 10 do, and only the checks find them.",
+      "misconceptions": [
+        "",
+        "Sampling one in five would let most of the 2 in 10 errors through unchecked",
+        "Errors can come from data, code or definitions; the cause is found by checking, not assumed",
+        "A context file states rules; it does not test any result against them"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 36
+    },
+    {
+      "id": "q-ver-07",
+      "type": "single",
+      "prompt": "An analyst at a regional water utility receives an assistant's code for the share of repair jobs that meet the 48-hour service target. Before reading the code, the analyst builds six jobs by hand. Jobs 1 to 3 closed after 20, 41 and 48 hours. Job 4 closed after 60 hours. Job 5 is still open after 72 hours. Job 6 was cancelled before a crew was sent. The standard counts a job closed at or before 48 hours as met, counts an open job past 48 hours as missed, and excludes cancelled jobs. The code returns 0.75 on these six jobs. The operations manager wants the rate in tomorrow's board pack. What does the known case show?",
+      "options": [
+        "The code is right: three of the four closed jobs met the target, and open jobs have no closing time",
+        "The code drops the open job: the standard gives 3 of 5, or 0.60, so the code is wrong",
+        "Six jobs are too few to judge; the code must first be run on the full year of jobs",
+        "The code is wrong because the 48-hour job is a miss, which gives 2 of 5, or 0.40"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "By hand: jobs 1 to 5 count (job 6 is cancelled), and jobs 1, 2 and 3 met the target: 3 of 5 = 0.60. The code's 0.75 is 3 of 4, so it left out the open job. A known case finds a wrong definition before the full run.",
+      "misconceptions": [
+        "Accepts the code's denominator; the standard counts open jobs past the target as missed",
+        "",
+        "A small case with a known answer is enough to show a definition is coded wrongly",
+        "The standard says at or before 48 hours is met, so job 3 met the target"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 7
+    },
+    {
+      "id": "q-ver-08",
+      "type": "single",
+      "prompt": "An assistant's query joins orders to deliveries. The analyst prints the counts at each stage:\nOrders in scope: 12,400 rows; 12,400 distinct orders.\nAfter joining deliveries: 13,150 rows; 12,400 distinct orders.\nAfter the date filter: 12,980 rows; 12,230 distinct orders.\nWhich reading of these counts is correct?",
+      "options": [
+        "The join added 750 duplicate rows, and the filter then dropped 170 orders from the scope",
+        "The join added 750 new orders, and the filter then removed only duplicate rows",
+        "The counts are fine, because the final row count is within 5% of the orders in scope",
+        "Only the date filter needs fixing, because the number of distinct orders did not change at the join"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "At the join, rows rose by 13,150 - 12,400 = 750 while distinct orders stayed at 12,400: a fan-out. At the filter, distinct orders fell by 12,400 - 12,230 = 170: those orders left the scope. Both need fixing.",
+      "misconceptions": [
+        "",
+        "Distinct orders did not change at the join, so no order was added",
+        "A total close to the scope can hide a fan-out and a loss that partly cancel",
+        "Rows multiplied at the join even though distinct orders stayed the same: every rate on those rows is weighted wrongly"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 15
+    },
+    {
+      "id": "q-ver-09",
+      "type": "single",
+      "prompt": "An assistant's chart shows complaints per branch last quarter: Branch North 620, Branch South 310. Its summary, written in the same reply, says that North \"has the worst service\". North served 124,000 customers and South served 31,000. The regional director has the budget to send one branch a support team this quarter. What should the analyst report?",
+      "options": [
+        "North, because it received twice as many complaints as South in the same quarter",
+        "Neither, because complaint counts cannot be compared across branches that serve different numbers of customers",
+        "South: 10 complaints per 1,000 customers against North's 5; the summary ranks them backwards",
+        "North, once the chart's y axis is redrawn to start at zero instead of at 300"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Per 1,000 customers: North 620 / 124 = 5.0, South 310 / 31 = 10.0. The chart plots counts, which follow branch size; the question is about service, which needs a rate.",
+      "misconceptions": [
+        "Counts follow the number of customers; a rate compares the branches",
+        "Dividing by customers served makes the branches comparable",
+        "",
+        "The axis changes how big the gap looks, not which measure is shown"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 26
+    },
+    {
+      "id": "q-var-06",
+      "type": "multi",
+      "prompt": "An analyst sends one request five times with the same model, temperature 0.7 and context file. The variability table reads:\nRun 1: rate 61.2%; measure: share of cases closed; worst unit: Unit C.\nRun 2: rate 61.2%; measure: share of cases closed; worst unit: Unit C.\nRun 3: rate 58.9%; measure: share closed on time; worst unit: Unit C.\nRun 4: rate 61.2%; measure: share of cases closed; worst unit: Unit C.\nRun 5: rate 64.0%; measure: closed, excluding transfers; worst unit: Unit A.\nWhich two conclusions does the table support? (Choose TWO.)",
+      "options": [
+        "Unit C is worst in four of five runs, so \"worst unit\" did not hold in every run",
+        "The rate is 61.2%, because three of the five runs agree on that value",
+        "Most of the spread comes from the measure each run chose, which the request left open",
+        "Setting the temperature to zero would make all five runs give the correct rate"
+      ],
+      "key": {
+        "indices": [
+          0,
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Only what held in every run is reported as stable: the worst unit changed in run 5. The three runs at 61.2% share one measure; runs 3 and 5 chose other measures, so a brief that fixes the measure removes most of the spread.",
+      "misconceptions": [
+        "",
+        "A majority of runs is not a verification; agreement says nothing about which measure is right",
+        "",
+        "Lower temperature makes runs more alike, not correct: identical runs can share the same error"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 36
+    },
+    {
+      "id": "q-dat-07",
+      "type": "single",
+      "prompt": "A hospital's planning team keeps a register of approved assistants. Assistant H-1 is hosted in the Kingdom under a contract that forbids training on submitted content; it may receive any schema and rows of Public data. Assistant L-1 runs on the hospital's own servers and may receive Restricted rows. An analyst must explain why 1,840 of 26,000 referrals (7.1%) waited over 30 days. The referrals table holds diagnosis codes, and its owner classified it Restricted. A colleague offers a personal account on a public chat assistant, which is faster. The head of planning wants a draft by Thursday. What should the analyst send, and where?",
+      "options": [
+        "Referral rows to the personal account after removing patient names, because the deadline is close",
+        "Referral rows to H-1, because its contract forbids training on the content it receives",
+        "Only the schema to the personal account, because a schema holds no patient data",
+        "The schema to H-1 and the referral rows to L-1; the personal account receives nothing"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The level is the owner's: Restricted rows go only to L-1. H-1 may see the schema. A tool outside the register receives nothing, not even a schema, because nobody checked where it runs, what it keeps or how it logs.",
+      "misconceptions": [
+        "An unregistered tool receives nothing, and removing names does not make diagnosis rows Public",
+        "The contract is one condition of H-1's approval; its approval covers Public rows only",
+        "Approval is of a service, not of the data sent: an unregistered tool gets no schema either",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 5
+    },
+    {
+      "id": "q-dat-08",
+      "type": "single",
+      "prompt": "An analyst tests a guard on four requests whose verdict is known. The register approves A-1 (hosted, Public rows) and A-2 (local, Restricted rows).\nRequest 1: schema of payments to A-1; known verdict allowed; guard allowed.\nRequest 2: Restricted payment rows to A-1; known verdict blocked; guard blocked.\nRequest 3: Restricted payment rows to A-2; known verdict allowed; guard blocked.\nRequest 4: schema of payments to a browser extension; known verdict blocked; guard allowed.\nWhat does the test show?",
+      "options": [
+        "The guard is ready, because it blocked the one request that sent Restricted rows to a hosted assistant",
+        "The guard is right on 2 of 4: it blocks rows to A-2 and lets an unregistered tool have a schema",
+        "The guard is too strict, and the fix is to allow every request that carries only a schema",
+        "The test shows nothing, because a guard can be judged only on real requests from the log"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Compare each verdict with the known one: requests 1 and 2 agree; request 3 is blocked though A-2 may take Restricted rows; request 4 is allowed though a tool outside the register gets nothing. 2 of 4 right, with errors both ways.",
+      "misconceptions": [
+        "Judges the guard on one blocked case; a guard is trusted when every known request gets its known verdict",
+        "",
+        "A schema may go only to an approved assistant; allowing every schema request repeats the error of request 4",
+        "Known requests are the test: their right verdict is worked out from the policy before the guard runs"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 9
+    },
+    {
+      "id": "q-rep-07",
+      "type": "single",
+      "prompt": "An analyst logs a step that computes a monthly churn rate of 3.8% from the live subscriptions table. A month later, a peer reruns the logged code and gets 4.1%. The log holds the request, the model, the temperature, the code and the metric, but nothing about the data. Which logging practice would have let the peer explain the gap?",
+      "options": [
+        "Freezing the step's inputs to files and logging each file's relative path and checksum",
+        "Logging the assistant's full reply text, including its explanation of the churn rate",
+        "Rerunning the step every month and logging the average of all the churn rates",
+        "Logging the metric with four decimal places instead of one, so small changes show"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The live table changes: late corrections and new rows arrive. With frozen inputs named by checksum, the peer reruns on the same data and can tell a code or environment difference from a data change.",
+      "misconceptions": [
+        "",
+        "The reply's words do not identify the data the code ran on",
+        "An average of reruns on changing data mixes several inputs; it explains nothing",
+        "Precision shows the gap more clearly but cannot say whether the data or the computation caused it"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 15
+    },
+    {
+      "id": "q-rep-08",
+      "type": "single",
+      "prompt": "A peer reruns two logged steps from their frozen inputs. The author of the package is away, and the rerun log is due today. For the first step, every input checksum matches the log, and the metric is 17.6% against a logged 16.9%. For the second step, one input file's checksum differs from the log, and the rerun refuses to start. Which reading is correct?",
+      "options": [
+        "The first step reran on other data, since its metric moved by 0.7 points from the log",
+        "The second step should be rerun on the current table, so that it produces a metric",
+        "The first step's code or environment differs; the second step's input changed after the run",
+        "Both steps are reproduced, because one gave a metric and the other stopped safely"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Same checksums mean the same data, so a different metric points to the code or the environment. A different checksum means the file changed after the run; refusing to start is right, and the file must be restored, not replaced.",
+      "misconceptions": [
+        "Matching checksums rule out a data change; the gap comes from somewhere else",
+        "Rerunning on the current table defeats the frozen input and produces a number on other data",
+        "",
+        "A different metric and a rerun that cannot start are two findings, not a reproduction"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 15
+    },
+    {
+      "id": "q-rep-09",
+      "type": "multi",
+      "prompt": "A peer copies a package to an empty folder and reads its config and data dictionary:\nConfig, claims: inputs/claims_2026q2.parquet;\nConfig, tariffs: C:/team/finance/tariffs.xlsx;\nConfig, regions: ../reference/regions.csv;\nDictionary, claims.amount: claim value in SAR, VAT excluded;\nDictionary, claims.submitted: submission time, no unit given.\nWhich two findings belong in the peer's rerun log? (Choose TWO.)",
+      "options": [
+        "The tariffs and regions paths point outside the package, so both fail on another computer",
+        "The claims path is relative, so the peer must replace it with the full path on their computer",
+        "The dictionary is complete, because each column it lists has a meaning written next to it",
+        "The submitted column has no unit, so local time or UTC cannot be told for its time windows"
+      ],
+      "key": {
+        "indices": [
+          0,
+          3
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A path must be relative to the package and stay inside it: tariffs names a drive on one computer and regions climbs out with two dots. A dictionary entry needs a unit: without one, every window cut on submitted is ambiguous.",
+      "misconceptions": [
+        "",
+        "A relative path is the rule; it is the absolute one that fails elsewhere",
+        "A meaning without a unit leaves the time zone of submitted undefined",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 27
+    },
+    {
+      "id": "q-rep-10",
+      "type": "single",
+      "prompt": "Before the director's review on Sunday, a peer reruns an analysis package from a grants unit. Every logged step reruns to its logged metrics, and every input checksum matches. The README states three headline numbers. The first is 1,240 applications; step count_apps gives 1,240. The second is an approval rate of 38.5%; step approval_rate gives 477 approved of 1,240. The third is an average grant of 96,000 SAR; no logged step produces it, and the author says it came from a finance report. The author asks the peer to mark the package reproduced so the review can go ahead. What should the rerun log say?",
+      "options": [
+        "Reproduced: every logged step reruns and every checksum matches, which is what reproduced means",
+        "Not reproduced: two headline numbers match, and the average grant has no logged step",
+        "Reproduced, with a note that the average grant comes from a trusted finance report",
+        "Not reproduced: the approval rate drifted, because 477 of 1,240 is not 38.5%"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Trace each headline number: 1,240 matches; 477 / 1,240 = 38.47%, which rounds to 38.5%, so it matches; the average grant has no step. A number with no step rests on the author's word, so the package is not reproduced, whatever the deadline.",
+      "misconceptions": [
+        "A log that reruns is not a reproduced report: readers quote the README",
+        "",
+        "A peer can confirm only what can be rerun from the package, however trusted the source",
+        "477 / 1,240 = 0.3847, which rounds to 38.5%: the rate matches"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 24
+    },
+    {
+      "id": "q-rep-11",
+      "type": "single",
+      "prompt": "A log shows four assisted steps. Three were recomputed without the assistant. The fourth sorted 1,200 free-text comments into five themes; the analyst checked 50 of them by hand, and 44 agreed with the assistant. The report goes to the board next week, and the head of analytics signs it. Which disclosure sentence does the log support?",
+      "options": [
+        "All assisted steps, including the sorting of comments into themes, were verified by the analyst",
+        "An AI assistant was used for minor tasks, such as sorting 1,200 comments into themes",
+        "Three of the four assisted steps were recomputed without the assistant, so the report's numbers are verified",
+        "The themes were hand-checked on 50 comments, 88% agreeing; read their counts as approximate"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "44 / 50 = 88% agreement on a sample: the theme step was partly checked, and the disclosure says how far. Each of the other sentences overstates, blurs or omits the fourth step.",
+      "misconceptions": [
+        "Overstates: one step was checked on a sample only, and the log shows it",
+        "Calls a step that produced headline counts \"minor\" and names no check",
+        "Every word may be true, and it misleads by leaving out the step that was only sampled",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797323958000,
+      "updatedAt": 1797323958000,
+      "slide": 36
     }
   ]
 }

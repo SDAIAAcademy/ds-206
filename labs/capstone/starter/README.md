@@ -30,8 +30,12 @@ Written by `capstone/package.py readme` from `headline.json`. Do not type number
 - `headline.json`: each headline number with the logged step and key it comes from.
 - `notes.md`: one verification note per headline number.
 - `variability.md`: five runs of one request.
-- `data_handling.md`: each table's level and destination.
+- `data_handling.md`: each table's level and the approved assistant it may go to, or none.
+- `data_dictionary.md`: the meaning and unit of every column the logged code reads.
+- `inputs/`: the frozen inputs, if you froze them (Lab 3.2); the log names each file by its checksum.
 - `rerun_log.md`: written by the peer.
+
+Every path in the log and in any config file is relative to this folder and stays inside it.
 
 ## How to rerun
 

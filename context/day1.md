@@ -1,7 +1,7 @@
 ---
 course: "Analysis with AI Assistants: Delegate, Verify, Reproduce"
 code: "DS-206"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -48,9 +48,9 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 **Analyst:** What is our on-time delivery rate?
 
-**Rafiq, assistant (weak example):** Your on-time delivery rate is 85.3%. I joined deliveries to their delivery scans and averaged the on-time flag.
+**Assistant (weak example):** Your on-time delivery rate is 85.3%. I joined deliveries to their delivery scans and averaged the on-time flag.
 
-**79.4%** the rate under Hudhud's own written definition
+**79.4%** the rate under the courier company's own written definition
 
 - **No error was raised.** Valid SQL, a number between 0 and 1, a confident sentence. Six points from the answer.
 
@@ -58,7 +58,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Where to look*
 
-| Place | The silent choice | At Hudhud |
+| Place | The silent choice | At the courier company |
 | --- | --- | --- |
 | **Definition** | What the measure means | The on-time rule changed on 1 April 2026; the system flag follows whichever was in force |
 | **Grain** | What one row is, after each join | A scan can be uploaded twice; a route has several plan versions |
@@ -117,7 +117,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Checkpoint*
 
-**Question:** Rafiq returns a query for "share of parcels with a second delivery attempt". It runs without error and prints 0.11. What has been established?
+**Question:** The assistant returns a query for "share of parcels with a second delivery attempt". It runs without error and prints 0.11. What has been established?
 
 - A. That 11% is about right, since the value is plausible
 - B. That the query is valid SQL on these tables
@@ -146,7 +146,7 @@ Give an assistant a one-line request; list every assumption it made, then test t
 
 - Distinguish delegating a step, being assisted on it and keeping it
 - Sort the steps of an analysis plan with a reason for each
-- Explain what unchecked delegation costs the analyst's own skill
+- Plan the checking time that assisted drafts need against the time available
 
 #### [day1#three-modes] Every step of a plan is delegated, assisted or kept
 
@@ -183,7 +183,7 @@ def suggest(step):
 | # | Step | Mode | # | Step | Mode |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Decide what late means | keep | 6 | Join route plans, long against short | assist |
-| 2 | Load and profile the tables | delegate | 7 | Cause or coincidence in Dammam | keep |
+| 2 | Load and profile the tables | delegate | 7 | Cause or coincidence in City C1 | keep |
 | 3 | Remove tests and duplicate scans | assist | 8 | Summarise complaint categories | assist |
 | 4 | Monthly on-time rate | assist | 9 | Tidy the notebook | delegate |
 | 5 | Chart from the checked table | delegate | 10 | Recommend which city first | keep |
@@ -210,16 +210,21 @@ def suggest(step):
 
 Sixteen experienced open-source developers, 246 tasks in their own projects, each task assigned at random to allow or forbid AI tools (early 2025).
 
-#### [day1#confidence-and-checking] Confidence in the tool goes with less checking
+#### [day1#checking-time-is-planned] Plan the checking time before you delegate
 
-*Who checks, and who does not*
+*Verification capacity*
 
-- **Higher confidence in the assistant.** went with **less** critical thinking about its output.
-- **Higher confidence in one's own skill.** went with **more** critical thinking about its output.
+| This week's assisted drafts | Drafts | Minutes each | Minutes |
+| --- | --- | --- | --- |
+| Profiles and charts: a count, the axes | 8 | 5 | 40 |
+| Rates: recomputed another way | 5 | 25 | 125 |
+| Text summaries: each claim queried | 3 | 30 | 90 |
+| Checks needed, against 3 hours set aside |  |  | 255 |
 
-A survey of 319 knowledge workers who described 936 real uses of generative AI at work.
-
-> **The habit this course builds.** The check is decided before the run, in the brief, so it does not depend on how confident you feel afterwards.
+- A faster draft does not shorten its check.
+- 255 minutes needed, 180 available: 75 short.
+- Close the gap honestly: more time, fewer drafts, or say what is unchecked.
+- Never by calling an assisted step "delegated" to make its check lighter.
 
 #### [day1#keep-is-not-a-ban] On a kept step the assistant argues; you decide
 
@@ -249,14 +254,15 @@ A survey of 319 knowledge workers who described 936 real uses of generative AI a
 
 Lab 1.2 · 25 min
 
-Sort a ten-step plan into delegate, assist or keep, with reasons, and score the marks against the reference.
+Sort a ten-step plan into delegate, assist or keep, with reasons, and set the checking time the assisted steps need against the time available.
 
 [D1_2_delegate_assist_keep.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_2_delegate_assist_keep.ipynb)
 
-- [ ] Read the plan and the three questions (5 min)
-- [ ] Mark the ten steps, with a reason each (9 min)
-- [ ] Write the rule as a function and compare (7 min)
-- [ ] Write the note: the check for each delegated step (4 min)
+- [ ] Read the plan and the three questions (4 min)
+- [ ] Mark the ten steps, with a reason each (8 min)
+- [ ] Write the rule as a function and compare (6 min)
+- [ ] Plan the checking time against the time you have (4 min)
+- [ ] Write the note: the check for each delegated step (3 min)
 - [ ] ✱ Stretch: Sort the steps of an analysis you did last month
 
 ### Session 3: The delegation brief

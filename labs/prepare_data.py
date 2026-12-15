@@ -2,15 +2,16 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "duckdb>=1.1"]
 # ///
-"""The synthetic data of Hudhud Parcel, a fictional courier in four Saudi cities (DS-206).
+"""The synthetic data of the case organisation, a fictional courier company in four Saudi cities (DS-206).
 
-    uv run prepare_data.py            # writes labs/artifacts/hudhud/*.parquet and reference.json
+    uv run prepare_data.py            # writes labs/artifacts/courier/*.parquet and reference.json
 
 Seed 206, the same rows on every run. Nothing here describes a real person, driver, customer or
-company: people carry coded labels (Driver D-0042, Recipient R-0117), and phone numbers and identity
-numbers are random digits. The planted problems are listed in solutions/answer_key.md.
+company: people and merchants carry coded labels (Driver D-0042, Recipient R-0117, Merchant M-0412),
+and phone numbers and identity numbers are random digits. The planted problems are listed in
+solutions/answer_key.md.
 
-The labs do not call this file by hand: `hudhud.con()` builds the data on first use.
+The labs do not call this file by hand: `courier.con()` builds the data on first use.
 """
 
 from __future__ import annotations
@@ -29,9 +30,9 @@ DAYS = 365                      # created 2025-10-01 .. 2026-09-30
 PLAN_DAYS = DAYS + 8            # deliveries of the last days are attempted a few days later
 D0 = np.datetime64("2025-10-01")
 CHANGE = np.datetime64("2026-04-01")      # the on-time definition changed on this day
-OPTIMISER = np.datetime64("2026-07-01")   # Dammam moved to optimiser-built route plans
-CITIES = ["Riyadh", "Jeddah", "Dammam", "Madinah"]
-HUBS = ["RUH-N", "RUH-S", "JED-N", "JED-S", "DMM-1", "MED-1"]
+OPTIMISER = np.datetime64("2026-07-01")   # City C1 moved to optimiser-built route plans
+CITIES = ["City C4", "City C2", "City C1", "City C3"]     # coded labels; the index order is the generator's
+HUBS = ["C4-N", "C4-S", "C2-N", "C2-S", "C1-1", "C3-1"]
 HUB_CITY = np.array([0, 0, 1, 1, 2, 3])
 HUB_P = [0.21, 0.21, 0.15, 0.15, 0.17, 0.11]
 ROUTES = 28
@@ -48,9 +49,6 @@ def driver_label(i: int, _a, _b) -> str:
 def recipient_label(k: int, lang: str) -> str:
     return ("المستلم" if lang == "ar" else "Recipient") + f" R-{k + 1:04d}"
 
-
-SHOP_A = ["Noor", "Rimal", "Sidra", "Lulu", "Ward", "Qamar", "Bayt", "Rawdah", "Dana", "Yasmin"]
-SHOP_B = ["Trading", "Store", "Home", "Fashion", "Electronics", "Perfumes", "Books", "Kitchen", "Sports", "Gifts"]
 
 AR = {
     "late": ["الشحنة رقم {id} تأخرت عن الموعد ولم يتواصل معي أحد.", "وعدتم بالتوصيل أمس والطرد {id} لم يصل حتى الآن.",
@@ -85,13 +83,13 @@ def build(n: int = N) -> dict[str, pd.DataFrame]:
 
     # ---- hubs, customers, drivers
     hubs = pd.DataFrame({"hub_id": HUBS, "city": [CITIES[c] for c in HUB_CITY],
-                         "hub_name": ["Riyadh North", "Riyadh South", "Jeddah North", "Jeddah South", "Dammam", "Madinah"],
+                         "hub_name": ["City C4 North", "City C4 South", "City C2 North", "City C2 South", "City C1", "City C3"],
                          "sort_capacity_per_day": [42000, 40000, 30000, 28000, 32000, 20000]})
     nc = 3000
     seg = rng.choice(["marketplace", "sme", "individual"], nc, p=[0.08, 0.52, 0.40])
     customers = pd.DataFrame({
         "customer_id": [f"C{i:05d}" for i in range(1, nc + 1)],
-        "customer_name": [f"{SHOP_A[i % 10]} {SHOP_B[(i // 10) % 10]} {i:04d}" for i in range(1, nc + 1)],
+        "customer_name": [f"Merchant M-{i:04d}" for i in range(1, nc + 1)],
         "segment": seg,
         "contract_rate_sar": np.round(np.where(seg == "marketplace", rng.uniform(9, 13, nc), rng.uniform(14, 24, nc)), 2),
         "account_phone": _phones(rng, nc)})
@@ -182,7 +180,7 @@ def build(n: int = N) -> dict[str, pd.DataFrame]:
     drv_idx = hub * DRIVERS_PER_HUB + (route * 5 + last_day * 11) % DRIVERS_PER_HUB
     gone = status == "cancelled"
     delivery_id = 10_000_001 + np.arange(n)
-    district = np.char.add(np.char.add(np.array(["RUH", "JED", "DMM", "MED"])[city], "-D"),
+    district = np.char.add(np.char.add(np.array(["C4", "C2", "C1", "C3"])[city], "-D"),
                            np.char.zfill(rng.integers(1, 13, n).astype(str), 2))
     deliveries = pd.DataFrame({
         "delivery_id": delivery_id,
@@ -199,7 +197,7 @@ def build(n: int = N) -> dict[str, pd.DataFrame]:
         "cod_amount": cod_amount, "weight_kg": np.round(rng.gamma(2.0, 1.4, n) + 0.1, 1),
         "recipient_phone": _phones(rng, n)})
 
-    # ---- attempt scans (UTC = local time minus three hours); duplicates in Jeddah, March and April 2026
+    # ---- attempt scans (UTC = local time minus three hours); duplicates in City C2, March and April 2026
     parts = []
     idx = np.flatnonzero(delivered)
     parts.append((idx, attempts[idx], D0 + dday[idx] * day + dsec[idx] * sec, np.full(idx.size, "delivered")))
@@ -282,10 +280,10 @@ def reference(t: dict[str, pd.DataFrame]) -> dict:
     key = ["delivery_id", "attempt_no", "scan_time_utc", "outcome"]
     c = t["complaints"].merge(d[["delivery_id"]], on="delivery_id")
     per_city = disp.groupby("city").size()
-    dq = disp[disp["city"] == "Dammam"].assign(q=lambda x: x["created_at"].dt.to_period("Q").astype(str))
+    dq = disp[disp["city"] == "City C1"].assign(q=lambda x: x["created_at"].dt.to_period("Q").astype(str))
     r4 = lambda x: round(float(x), 4)
     plans = t["route_plans"].sort_values("version").groupby(["hub_id", "plan_date", "route_id"]).tail(1)
-    q3 = disp[(disp["city"] == "Dammam") & (disp["created_at"] >= pd.Timestamp("2026-07-01"))].merge(
+    q3 = disp[(disp["city"] == "City C1") & (disp["created_at"] >= pd.Timestamp("2026-07-01"))].merge(
         plans[["hub_id", "plan_date", "route_id", "planned_stops"]], left_on=["hub_id", "route_date", "route_id"],
         right_on=["hub_id", "plan_date", "route_id"], how="left")
     q3["long"] = np.where(q3["planned_stops"] > 60, "long", "short")
@@ -298,8 +296,8 @@ def reference(t: dict[str, pd.DataFrame]) -> dict:
         "on_time_by_half": {k: r4(v) for k, v in disp.groupby("half")["ok"].mean().items()},
         "on_time_by_month": {k: r4(v) for k, v in disp.groupby("month")["ok"].mean().items()},
         "late_count_by_city": {k: int(v) for k, v in (~disp["ok"]).groupby(disp["city"]).sum().items()},
-        "dammam_by_quarter": {k: r4(v) for k, v in dq.groupby("q")["ok"].mean().items()},
-        "dammam_q3_long_short": {k: [int(len(g)), r4(g["ok"].mean())] for k, g in q3.groupby("long")},
+        "c1_by_quarter": {k: r4(v) for k, v in dq.groupby("q")["ok"].mean().items()},
+        "c1_q3_long_short": {k: [int(len(g)), r4(g["ok"].mean())] for k, g in q3.groupby("long")},
         "flag_rate": r4(flag["on_time_flag"].astype(float).mean()),
         "flag_rate_all_rows": r4(d["on_time_flag"].fillna(0).astype(float).mean()),
         "flag_by_month": {k: r4(v) for k, v in flag.groupby("month")["on_time_flag"].apply(lambda s: s.astype(float).mean()).items()},
@@ -328,7 +326,7 @@ def fingerprint() -> str:
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "artifacts" / "hudhud"
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / "artifacts" / "courier"
     ref = write(target)
     print(json.dumps({k: ref[k] for k in ("rows", "n_test", "n_dup_scans", "on_time", "on_time_by_city", "on_time_by_half",
-                                          "dammam_by_quarter", "flag_rate", "complaints_per_1000")}, indent=1))
+                                          "c1_by_quarter", "flag_rate", "complaints_per_1000")}, indent=1))

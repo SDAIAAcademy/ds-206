@@ -1,11 +1,11 @@
 """Helpers shared by every lab of Analysis with AI Assistants (DS-206).
 
-The case: Hudhud Parcel, a fictional courier in Riyadh, Jeddah, Dammam and Madinah. All data is synthetic
-(prepare_data.py, seed 206) and is built on first use into labs/artifacts/hudhud/.
+The case: a fictional courier company in four Saudi cities, City C1 to City C4. All data is synthetic
+(prepare_data.py, seed 206) and is built on first use into labs/artifacts/courier/.
 
-    import hudhud as U
+    import courier as U
     con = U.con()                                  # DuckDB with one view per table
-    reply = U.recorded("1.1", "one_line")          # a recorded reply of Rafiq, the notebook assistant
+    reply = U.recorded("1.1", "one_line")          # a recorded reply of the notebook assistant
     out = U.run_reply(reply, con)                  # runs the reply's code: out.result, out.headline, out.error
     live = U.ask("What is our on-time rate?")      # the same request to a free hosted model, when a key is set
     U.note("1.1", produced=..., checked=..., wrong=...)   # the verification note every lab ends with
@@ -30,16 +30,16 @@ import pandas as pd
 LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 ART = LABS / "artifacts"
-STORE = ART / "hudhud"
-QUICK = os.getenv("HUDHUD_QUICK", "0") == "1"
+STORE = ART / "courier"
+QUICK = os.getenv("COURIER_QUICK", "0") == "1"
 TABLES = ["hubs", "customers", "drivers", "driver_shifts", "route_plans", "deliveries", "scans", "complaints"]
 CHANGE_DAY = "2026-04-01"       # the day the on-time definition changed
-MODEL = os.getenv("HUDHUD_MODEL", "google/gemma-4-31b-it:free")
-BASE_URL = os.getenv("HUDHUD_BASE_URL", "https://openrouter.ai/api/v1")
+MODEL = os.getenv("COURIER_MODEL", "google/gemma-4-31b-it:free")
+BASE_URL = os.getenv("COURIER_BASE_URL", "https://openrouter.ai/api/v1")
 
 
 def pick(full, quick):
-    """The small value in quick mode (HUDHUD_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (COURIER_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -56,7 +56,7 @@ def ensure_data() -> Path:
     meta = STORE / "meta.json"
     if meta.exists() and json.loads(meta.read_text(encoding="utf-8")).get("generator") == G.fingerprint():
         return STORE
-    print("Building the Hudhud tables (once, about 20 seconds) ...")
+    print("Building the tables of the courier company (once, about 20 seconds) ...")
     G.write(STORE)
     return STORE
 
@@ -99,7 +99,7 @@ def schema_text(c=None, tables: list[str] | None = None) -> str:
 
 
 # ------------------------------------------------------------------ the assistant
-SYSTEM = """You are Rafiq, a coding assistant inside an analyst's notebook at a courier company.
+SYSTEM = """You are a coding assistant inside an analyst's notebook at a courier company.
 A DuckDB connection named `con` is open. You see table and column names only, never rows.
 Reply with at most four sentences, then exactly one ```python code block. The code uses `con.sql(...).df()`,
 sets `result` to a pandas DataFrame and `headline` to a dict of named numbers. Do not print rows of data."""
@@ -112,7 +112,7 @@ class Reply:
     code: str
     request: str = ""
     context: str = ""
-    model: str = "rafiq-recorded-1"
+    model: str = "recorded-assistant-1"
     settings: dict = field(default_factory=dict)
     name: str = ""
     live: bool = False
@@ -133,14 +133,14 @@ def recorded(lab: str, name: str | None = None):
 
 
 def has_key() -> bool:
-    return bool(os.getenv("OPENROUTER_API_KEY") or os.getenv("HUDHUD_API_KEY"))
+    return bool(os.getenv("OPENROUTER_API_KEY") or os.getenv("COURIER_API_KEY"))
 
 
 def ask(request: str, context: str = "", *, temperature: float = 0.7, seed: int | None = None,
         model: str | None = None, tables: list[str] | None = None, c=None) -> Reply | None:
     """Send a request to a free hosted model (OpenRouter by default). Only the schema of `tables` leaves the
     notebook, never rows. Returns None, with one line saying why, when there is no key or the host fails."""
-    key = os.getenv("OPENROUTER_API_KEY") or os.getenv("HUDHUD_API_KEY")
+    key = os.getenv("OPENROUTER_API_KEY") or os.getenv("COURIER_API_KEY")
     if not key:
         print("No key set (OPENROUTER_API_KEY): continuing with the recorded reply.")
         return None
@@ -224,7 +224,7 @@ def note(lab: str, *, produced: str, checked: str, wrong: str) -> str:
     out = ART / "notes"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"lab_{lab.replace('.', '_')}.md").write_text(text, encoding="utf-8")
-    if os.getenv("HUDHUD_WRITE_REF", "0") == "1":      # the author's run keeps the note as the safety net's reference
+    if os.getenv("COURIER_WRITE_REF", "0") == "1":      # the author's run keeps the note as the safety net's reference
         ref = DATA / "reference" / "notes.json"
         notes = json.loads(ref.read_text(encoding="utf-8")) if ref.exists() else {}
         notes[lab] = {"produced": produced, "checked": checked, "wrong": wrong}
@@ -295,7 +295,7 @@ def reference_check(name: str, result: pd.DataFrame, c) -> tuple[bool, str]:
 
 
 # ------------------------------------------------------------------ reference states for the safety nets
-WRITE_REF = os.getenv("HUDHUD_WRITE_REF", "0") == "1"      # set by the course author when running the solutions
+WRITE_REF = os.getenv("COURIER_WRITE_REF", "0") == "1"      # set by the course author when running the solutions
 
 
 def keep(name: str, value) -> None:
@@ -354,6 +354,35 @@ def log_record(step: str, reply: Reply, outcome: Outcome, tables: list[str], c, 
     return {"step": step, "mode": mode, "request": reply.request, "context_sha": sha(reply.context), "model": reply.model,
             "settings": reply.settings, "sent": sent, "code": reply.code, "data": {t: fingerprint(c, t) for t in tables},
             "headline": outcome.headline, "verified_by": verified_by}
+
+
+def freeze(c, tables: list[str], folder) -> dict:
+    """Write each table, ordered, to folder/inputs/<table>.parquet once; return the log's data field: per table the
+    file relative to the folder, its rows and the first 16 characters of the SHA-256 of its bytes (Lab 3.2)."""
+    folder = Path(folder)
+    (folder / "inputs").mkdir(parents=True, exist_ok=True)
+    out = {}
+    for t in tables:
+        path = folder / "inputs" / f"{t}.parquet"
+        c.sql(f"COPY (SELECT * FROM {t} ORDER BY 1) TO '{path.as_posix()}' (FORMAT parquet)")
+        rows = c.sql(f"SELECT COUNT(*) FROM read_parquet('{path.as_posix()}')").fetchall()[0][0]
+        out[t] = {"file": f"inputs/{t}.parquet", "rows": int(rows), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()[:16]}
+    return out
+
+
+def open_frozen(data: dict, folder):
+    """A connection whose tables are the frozen files named in a log record's data field. Refuses to start when a
+    file's checksum is not the one the log recorded: the rerun would run on other data."""
+    import duckdb
+    folder = Path(folder)
+    c = duckdb.connect()
+    for t, f in data.items():
+        path = folder / f["file"]
+        got = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+        if got != f["sha256"]:
+            raise ValueError(f"{f['file']}: checksum {got}, the log says {f['sha256']}: not the data the step ran on")
+        c.execute(f"CREATE VIEW {t} AS SELECT * FROM read_parquet('{path.as_posix()}')")
+    return c
 
 
 def reply_from(record: dict) -> Reply:

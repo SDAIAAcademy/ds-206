@@ -26,7 +26,7 @@ If a question took more than five minutes, use the next part on that topic.
 The pre-work is AI-tutor: the assistant explains and asks, and you write. On the course page, open
 **Ask AI**, choose the scope **whole course** and the task **Pre-work tutor**, then pick the assistant
 you are allowed to use: the panel copies the course material and the tutor instruction below, and the
-assistant knows the Hudhud tables you will work on. Without the course page, paste this instruction at
+assistant knows the tables of the courier company you will work on. Without the course page, paste this instruction at
 the start of a conversation with that assistant. Then work on the topics you missed.
 
 > Act as a tutor for SQL and pandas. I am preparing for a course and must be able to write joins and
@@ -52,7 +52,7 @@ is right.
 2. delivered 475,053; cancelled 9,968; failed 9,960; returned 5,019.
 3. 3,954.
 4. 565,680 rows: a parcel has one scan per delivery attempt, and some scans were uploaded twice.
-5. Riyadh the most (210,077), Madinah the fewest (55,186).
+5. City C4 the most (210,077), City C3 the fewest (55,186).
 6. Eight rows: four cities by two services.
 
 ## The follow-up task, after the course

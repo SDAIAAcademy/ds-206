@@ -1,7 +1,7 @@
 ---
 course: "Analysis with AI Assistants: Delegate, Verify, Reproduce"
 code: "DS-206"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -16,16 +16,16 @@ Participants analyse data with a coding assistant or agent in a notebook and sta
 
 - **Audience:** Practitioners. Graduates and early-career analysts who have completed the FN courses or passed the placement test, and analysts moving into data science.
 - **Prerequisites:** FN-101 Python for Data and AI Work; FN-104 SQL and Data Wrangling; FN-106 Responsible Data and AI Practice in the Kingdom; Writes SQL joins and dataframe group-bys without assistance; Has completed one analysis end to end, from raw table to chart; Setup: a laptop with uv, or Google Colab. A key for a free hosted model (OpenRouter by default) is optional: every lab also runs on recorded replies. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
-- **Case study:** Hudhud Parcel: Hudhud Parcel is a fictional courier in Riyadh, Jeddah, Dammam and Madinah whose operations director asks why late deliveries jumped in April and which city to fix first. Participants answer with Rafiq, a coding assistant in the notebook, on 500,000 synthetic deliveries over a year with attempt scans, driver shifts, route plans and 20,000 complaint texts in Arabic and English. The data is generated with a fixed seed and carries planted traps: a changed on-time definition, duplicated scans, UTC scan times, test shipments, plan versions that fan out a join, and a complaint export sorted so that a sample misstates one city and one language.
+- **Case study:** A fictional courier company: The case organisation is a fictional courier company in four Saudi cities (City C1 to City C4) whose operations director asks why late deliveries jumped in April and which city to fix first. Participants answer with a coding assistant in the notebook, on 500,000 synthetic deliveries over a year with attempt scans, driver shifts, route plans and 20,000 complaint texts in Arabic and English. The data is generated with a fixed seed and carries planted traps: a changed on-time definition, duplicated scans, UTC scan times, test shipments, plan versions that fan out a join, and a complaint export sorted so that a sample misstates one city and one language.
 
 ## Outcomes
 
-- LO1 (Awareness): Identify which analysis steps suit delegation and which need the analyst's own judgement, with a reason for each, given a ten-step plan for the courier's late-delivery question
+- LO1 (Awareness): Identify which analysis steps suit delegation and which need the analyst's own judgement, with a reason for each and the checking time each delegated step needs, given a ten-step plan for the courier's late-delivery question
 - LO2 (Applied): Prepare a delegation brief stating question, data, definitions, constraints and acceptance checks before the assistant runs, given the operations director's request and the delivery tables
-- LO3 (Applied): Test assisted analyses by recomputing headline numbers another way and checking joins, filters, denominators and chart encodings, given three assisted analyses with seeded errors
+- LO3 (Applied): Test assisted analyses by running their code on cases with known results, recomputing headline numbers another way and checking joins, filters, denominators and chart encodings, given three assisted analyses with seeded errors
 - LO4 (Applied): Measure run-to-run variability by repeating one request five times and comparing code, numbers and conclusions, given a fixed prompt, dataset and model settings
-- LO5 (Applied): Classify analysis data by sensitivity and assign each table to a local assistant, a hosted assistant or neither, given the courier tables and the organisation's assistant policy
-- LO6 (Performance): Deliver an assisted analysis package that another analyst can rerun and audit from logged prompts, code, data and verification notes, given a new question and a two-hour budget
+- LO5 (Applied): Route each table of an analysis to an approved local assistant, an approved hosted assistant or none, and enforce the routing before any request leaves, given the owners' classification levels, the register of approved assistants and the organisation's assistant policy
+- LO6 (Performance): Deliver an assisted analysis package that another analyst can rerun and audit from logged prompts, parameters, code, metrics, frozen inputs referenced by checksum, relative paths, a data dictionary and verification notes, given a new question and a two-hour budget
 
 ## Day 1: Delegate with intent
 
@@ -64,9 +64,9 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 **Analyst:** What is our on-time delivery rate?
 
-**Rafiq, assistant (weak example):** Your on-time delivery rate is 85.3%. I joined deliveries to their delivery scans and averaged the on-time flag.
+**Assistant (weak example):** Your on-time delivery rate is 85.3%. I joined deliveries to their delivery scans and averaged the on-time flag.
 
-**79.4%** the rate under Hudhud's own written definition
+**79.4%** the rate under the courier company's own written definition
 
 - **No error was raised.** Valid SQL, a number between 0 and 1, a confident sentence. Six points from the answer.
 
@@ -74,7 +74,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Where to look*
 
-| Place | The silent choice | At Hudhud |
+| Place | The silent choice | At the courier company |
 | --- | --- | --- |
 | **Definition** | What the measure means | The on-time rule changed on 1 April 2026; the system flag follows whichever was in force |
 | **Grain** | What one row is, after each join | A scan can be uploaded twice; a route has several plan versions |
@@ -133,7 +133,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Checkpoint*
 
-**Question:** Rafiq returns a query for "share of parcels with a second delivery attempt". It runs without error and prints 0.11. What has been established?
+**Question:** The assistant returns a query for "share of parcels with a second delivery attempt". It runs without error and prints 0.11. What has been established?
 
 - A. That 11% is about right, since the value is plausible
 - B. That the query is valid SQL on these tables
@@ -162,7 +162,7 @@ Give an assistant a one-line request; list every assumption it made, then test t
 
 - Distinguish delegating a step, being assisted on it and keeping it
 - Sort the steps of an analysis plan with a reason for each
-- Explain what unchecked delegation costs the analyst's own skill
+- Plan the checking time that assisted drafts need against the time available
 
 #### [day1#three-modes] Every step of a plan is delegated, assisted or kept
 
@@ -199,7 +199,7 @@ def suggest(step):
 | # | Step | Mode | # | Step | Mode |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Decide what late means | keep | 6 | Join route plans, long against short | assist |
-| 2 | Load and profile the tables | delegate | 7 | Cause or coincidence in Dammam | keep |
+| 2 | Load and profile the tables | delegate | 7 | Cause or coincidence in City C1 | keep |
 | 3 | Remove tests and duplicate scans | assist | 8 | Summarise complaint categories | assist |
 | 4 | Monthly on-time rate | assist | 9 | Tidy the notebook | delegate |
 | 5 | Chart from the checked table | delegate | 10 | Recommend which city first | keep |
@@ -226,16 +226,21 @@ def suggest(step):
 
 Sixteen experienced open-source developers, 246 tasks in their own projects, each task assigned at random to allow or forbid AI tools (early 2025).
 
-#### [day1#confidence-and-checking] Confidence in the tool goes with less checking
+#### [day1#checking-time-is-planned] Plan the checking time before you delegate
 
-*Who checks, and who does not*
+*Verification capacity*
 
-- **Higher confidence in the assistant.** went with **less** critical thinking about its output.
-- **Higher confidence in one's own skill.** went with **more** critical thinking about its output.
+| This week's assisted drafts | Drafts | Minutes each | Minutes |
+| --- | --- | --- | --- |
+| Profiles and charts: a count, the axes | 8 | 5 | 40 |
+| Rates: recomputed another way | 5 | 25 | 125 |
+| Text summaries: each claim queried | 3 | 30 | 90 |
+| Checks needed, against 3 hours set aside |  |  | 255 |
 
-A survey of 319 knowledge workers who described 936 real uses of generative AI at work.
-
-> **The habit this course builds.** The check is decided before the run, in the brief, so it does not depend on how confident you feel afterwards.
+- A faster draft does not shorten its check.
+- 255 minutes needed, 180 available: 75 short.
+- Close the gap honestly: more time, fewer drafts, or say what is unchecked.
+- Never by calling an assisted step "delegated" to make its check lighter.
 
 #### [day1#keep-is-not-a-ban] On a kept step the assistant argues; you decide
 
@@ -265,14 +270,15 @@ A survey of 319 knowledge workers who described 936 real uses of generative AI a
 
 Lab 1.2 · 25 min
 
-Sort a ten-step plan into delegate, assist or keep, with reasons, and score the marks against the reference.
+Sort a ten-step plan into delegate, assist or keep, with reasons, and set the checking time the assisted steps need against the time available.
 
 [D1_2_delegate_assist_keep.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_2_delegate_assist_keep.ipynb)
 
-- [ ] Read the plan and the three questions (5 min)
-- [ ] Mark the ten steps, with a reason each (9 min)
-- [ ] Write the rule as a function and compare (7 min)
-- [ ] Write the note: the check for each delegated step (4 min)
+- [ ] Read the plan and the three questions (4 min)
+- [ ] Mark the ten steps, with a reason each (8 min)
+- [ ] Write the rule as a function and compare (6 min)
+- [ ] Plan the checking time against the time you have (4 min)
+- [ ] Write the note: the check for each delegated step (3 min)
 - [ ] ✱ Stretch: Sort the steps of an analysis you did last month
 
 ### Session 3: The delegation brief
@@ -563,17 +569,17 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Session 1*
 
-- Choose a recomputation path that shares as little as possible with the first
+- Test an assistant's code on a small case whose answer you worked out by hand
 - Recompute a headline rate in SQL without an assistant
 - Reconcile two numbers by applying one difference at a time
 
 #### [day2#two-stories-one-city] Two analyses of one city tell two stories
 
-*Dammam, by quarter*
+*City C1, by quarter*
 
-| On-time rate, Dammam | 2025 Q4 | 2026 Q1 | 2026 Q2 | 2026 Q3 | The story |
+| On-time rate, City C1 | 2025 Q4 | 2026 Q1 | 2026 Q2 | 2026 Q3 | The story |
 | --- | --- | --- | --- | --- | --- |
-| Rafiq, in pandas | 86.9% | 87.1% | 87.1% | 84.3% | "Steady, a dip of under three points" |
+| The assistant, in pandas | 86.9% | 87.1% | 87.1% | 84.3% | "Steady, a dip of under three points" |
 | You, in SQL from the definitions | 79.6% | 80.0% | 79.7% | 72.3% | A fall of 7.4 points |
 
 > **Two numbers that differ are not yet a finding.** One of them is wrong, or both are. Until the gap is explained you do not know which.
@@ -593,25 +599,31 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **Share the question and the data. Share nothing else.**
 
-#### [day2#ways-to-recompute] Five ways to reach the same number differently
+#### [day2#known-case-first] Run the assistant's code on a case whose answer you know
 
-*Choosing the second path*
+*Lab 2.1, before the recomputation*
 
-| Another… | How | Catches |
-| --- | --- | --- |
-| **Starting table** | From deliveries only, no scans | Fan-outs, dropped rows |
-| **Grain** | Daily counts first, then sum to the quarter | Period boundaries, averaging of averages |
-| **Engine** | SQL if the first was pandas, or the reverse | Type and time handling, silent NULL rules |
-| **Source** | A total from finance or the operations system | Missing or duplicated data upstream |
-| **Sample by hand** | Twenty parcels, judged against the definition by eye | A definition coded wrongly in both paths |
+| Seven City C1 parcels, promised by 18:00 | D-2 |
+| --- | --- |
+| 1 and 2: delivered at 17:00 and 18:00 | on time |
+| 3 and 4: delivered two and five hours late | late |
+| 5: failed, never delivered | late |
+| 6: cancelled before dispatch | out |
+| 7: delivered in May | other quarter |
+| By hand: 2 of 5. The code returns 3 of 4 | 40% / 75% |
+
+- Build the case before you read the code.
+- One row for each edge of the definition.
+- Parcel 3 looks on time in UTC. Parcel 5 left the denominator.
+- Keep the case. Rerun it whenever the code changes.
 
 #### [day2#reconcile-one-cause-per-row] Reconcile the gap one cause per row, until nothing is left
 
 *Lab 2.1, measured*
 
-| Dammam, third quarter of 2026 | On-time rate | Change |
+| City C1, third quarter of 2026 | On-time rate | Change |
 | --- | --- | --- |
-| Rafiq's method | 84.28% |  |
+| The assistant's method | 84.28% |  |
 | + compare in local time, not UTC | 74.73% | *−9.54* |
 | + quarter of `created_at`, not of the scan | 74.78% | +0.04 |
 | + every dispatched parcel, undelivered ones late | 72.46% | *−2.31* |
@@ -627,45 +639,46 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Why it mattered here*
 
-- **−7.4 points** Dammam's on-time rate from the second to the third quarter of 2026, under D-2
+- **−7.4 points** City C1's on-time rate from the second to the third quarter of 2026, under D-2
 - **−2.8 points** the same change in the assisted analysis
 
 - **The mechanism.** A UTC scan time compared with a local promise makes every parcel delivered up to three hours after the cut-off look on time.
-- **The coincidence.** Dammam's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.
+- **The coincidence.** City C1's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.
 
 #### [day2#first-recomputation-is-yours] The first recomputation is done without the assistant
 
 *The course's AI policy*
 
 - **Independence.** A second query from the same assistant shares its reading of the columns and its habits.
-- **Skill.** Reading code and finding what is wrong with it is the skill that erodes when it is never exercised.
+- **Skill.** Finding what is wrong in code is the skill that erodes when unused.
 - **Accountability.** In the defence you recompute one headline number live, with no assistant. Practise here.
 
-> **After the first recomputation** the assistant is welcome: to explain a gap you have measured, or to write the tedious rows of a bridge you designed.
+> **After that** the assistant is welcome: to explain a measured gap, or to write the rows of a bridge you designed.
 
 #### [day2#check-independent] Which recomputation is independent?
 
 *Checkpoint*
 
-**Question:** An assistant reports 3.1 failed parcels per 100 dispatched in Jeddah, from a query that joins deliveries to scans. Which second path tells you most?
+**Question:** An assistant reports 3.1 failed parcels per 100 dispatched in City C2, from a query that joins deliveries to scans. Which second path tells you most?
 
 - A. Rewriting the same query in pandas and comparing
 - B. Asking the assistant to review its query for mistakes
 - C. Counting failed and dispatched parcels from deliveries alone, by status
-- D. Running the same query for Riyadh and checking it is similar
+- D. Running the same query for City C4 and checking it is similar
 
 #### [day2#lab-2-1] Recompute and reconcile
 
 Lab 2.1 · 25 min
 
-Recompute an assistant's on-time rate in SQL and reconcile the gap, one cause per row.
+Run an assistant's code on seven parcels whose answer you know, then recompute its on-time rate in SQL and reconcile the gap, one cause per row.
 
 [D2_1_recompute_in_sql.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb)
 
-- [ ] Run the assisted analysis and read its number (4 min)
-- [ ] Recompute the rate yourself in SQL, without an assistant (8 min)
-- [ ] Reconcile the gap, one cause per row (9 min)
-- [ ] Write the verification note (4 min)
+- [ ] Run the assisted analysis and read its number (3 min)
+- [ ] Run the code on a small case whose answer you know (5 min)
+- [ ] Recompute the rate yourself in SQL, without an assistant (7 min)
+- [ ] Reconcile the gap, one cause per row (7 min)
+- [ ] Write the verification note (3 min)
 - [ ] ✱ Stretch: Recompute a third time in pandas from the parquet file
 
 ### Session 2: Joins, filters and denominators
@@ -689,7 +702,7 @@ Recompute an assistant's on-time rate in SQL and reconcile the gap, one cause pe
   - Testing queries
 - **What changes with an assistant.**
   - The query arrives complete and fluent
-  - You did not make its choices, so you do not remember them
+  - You did not make its choices
   - It joins tables you would have left out
   - Its sentence describes the intent, not the code
 
@@ -727,7 +740,7 @@ JOIN plan p
 
 - **route_plans.** One row per version. A route replanned at midday has two or three.
 - **driver_shifts.** One row per shift. A driver on a split shift has two that day.
-- **The question to ask of every join.** What is one row of the table on the right, and is the join key unique in it?
+- **Ask of every join.** What is one row on the right, and is the key unique there?
 
 #### [day2#left-join-made-inner] A condition on the right table turns a left join into an inner join
 
@@ -738,7 +751,7 @@ JOIN plan p
 LEFT JOIN driver_shifts s
   ON s.driver_id = d.driver_id
  AND s.shift_date = d.route_date
-WHERE d.city = 'Dammam'
+WHERE d.city = 'City C1'
   AND d.status = 'delivered'
   AND s.hours >= 8
 ```
@@ -774,7 +787,7 @@ GROUP BY reason
 
 *Check 3*
 
-- **The sentence.** Dispatched Dammam parcels created in the three months, each counted once, classified by the plan in force on its route and day.
+- **The sentence.** Dispatched City C1 parcels created in the three months, each counted once, classified by the plan in force on its route and day.
 
 | Words of the sentence | What the code must show |
 | --- | --- |
@@ -783,13 +796,13 @@ GROUP BY reason
 | each counted once | rows equal distinct parcels |
 | the plan in force | the highest version only |
 
-> **If you cannot say it in one sentence, the rate has no meaning yet.** The sentence also goes into the report, under the number.
+> **No sentence, no rate.** The sentence goes into the report, under the number.
 
 #### [day2#conclusion-survived-numbers-did-not] The conclusion survived. The numbers did not
 
 *After the repair*
 
-| Dammam, July to September 2026 | Short routes | Long routes | Gap | Counted |
+| City C1, July to September 2026 | Short routes | Long routes | Gap | Counted |
 | --- | --- | --- | --- | --- |
 | Assisted query, four errors | 81.4% | 70.3% | 11.1 points | 21,620 rows |
 | Corrected | 79.0% | 68.1% | 11.0 points | 22,082 parcels |
@@ -841,7 +854,7 @@ Find the seeded join and filter errors in an assisted analysis, and name the che
 - **The axis.** Where does it start? Is the scale the same for every series?
 - **The window.** Which periods are shown, and is each one complete?
 
-> **Read the code, not the picture.** An assistant's chart comes with the table and the plot call that made it: the encodings are written there.
+> **Read the code, not the picture:** the plot call states all three.
 
 #### [day2#same-data-two-charts] Same parcels, same weeks, opposite message
 
@@ -851,11 +864,11 @@ Figure: The assistant's chart: counts, an axis from 300, two partial weeks.
 
 Figure: Redrawn: rates, an axis from 0, complete weeks.
 
-#### [day2#count-or-rate] By count Riyadh is the problem. By rate it is Dammam
+#### [day2#count-or-rate] By count City C4 is the problem. By rate it is City C1
 
 *The measure*
 
-| Complete weeks since July | Riyadh | Dammam |
+| Complete weeks since July | City C4 | City C1 |
 | --- | --- | --- |
 | Late parcels per week | 847 | 464 |
 | Share of dispatched parcels late | 20.3% | 27.7% |
@@ -873,8 +886,8 @@ Figure: Redrawn: rates, an axis from 0, complete weeks.
 | --- | --- | --- |
 | Damaged parcels are the most common complaint, about half | *fails* | Late is first at 36%; damaged is 23% |
 | Most complaints are written in English | *fails* | 56% are in Arabic |
-| Madinah has the fewest complaints, so it needs the least attention | *fails* | Fewest by count, most per 1,000 parcels: 60.3 |
-| Late-delivery complaints from Dammam rose after June | holds | From 94 to 144 a month |
+| City C3 has the fewest complaints, so it needs the least attention | *fails* | Fewest by count, most per 1,000 parcels: 60.3 |
+| Late-delivery complaints from City C1 rose after June | holds | From 94 to 144 a month |
 | Arabic and English complaints raise the same issues | *fails* | Late is 40% of Arabic complaints, 32% of English |
 
 #### [day2#what-the-summary-was-written-from] The summary was written from the first 500 rows
@@ -904,21 +917,21 @@ The export is sorted by channel, email first.
 
 *Responsible use*
 
-- **Madinah.** Fewest complaints by count: 3,239. Most per 1,000 parcels: **60.3**, against 38 to 40 in the other three cities. The summary: "needs the least attention".
+- **City C3.** Fewest complaints by count: 3,239. Most per 1,000 parcels: **60.3**, against 38 to 40 in the other three cities. The summary: "needs the least attention".
 - **Customers who write in Arabic.** 56% of all complaints. Late delivery is 40% of what they raise, against 32% for English. The summary: "the same issues in the same proportions".
 
-> **A check for every summary.** Break the claim down by city and by language before it leaves your notebook. A group missing from the sample is a group the summary speaks for without having heard.
+> **Break every claim down by city and by language** before it leaves your notebook.
 
 #### [day2#check-claim] Which sentence needs a different query?
 
 *Checkpoint*
 
-**Question:** An assistant writes: "Refund complaints are rare in Jeddah (742 of 5,573), so cash on delivery works well there." What do you check?
+**Question:** An assistant writes: "Refund complaints are rare in City C2 (742 of 5,573), so cash on delivery works well there." What do you check?
 
-- A. That 742 of 5,573 is the right count for Jeddah
+- A. That 742 of 5,573 is the right count for City C2
 - B. The count, and refund complaints per 1,000 cash-on-delivery parcels by city
-- C. A further 500 complaint texts from Jeddah, read by the assistant
-- D. The share of refunds among Jeddah's complaints against other cities
+- C. A further 500 complaint texts from City C2, read by the assistant
+- D. The share of refunds among City C2's complaints against other cities
 
 #### [day2#lab-2-3] A chart and a summary against the data
 
@@ -948,13 +961,13 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 
 *Lab 2.4, measured*
 
-| Run | What it measured | Worst city | Dammam since July | Cities "worse" | Code like run 1 |
+| Run | What it measured | Worst city | City C1 since July | Cities "worse" | Code like run 1 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | D-2, dispatched parcels | Dammam | 72.3% | 1 | 1.00 |
-| 2 | D-2, delivered parcels | Dammam | 74.6% | 1 | 0.82 |
-| 3 | Late parcels per month | *Riyadh* | 2,042 a month | *4* | 0.37 |
-| 4 | The system flag | Dammam | 72.3% | *4* | 0.73 |
-| 5 | D-2, against April to June only | Dammam | 72.3% | 1 | 0.73 |
+| 1 | D-2, dispatched parcels | City C1 | 72.3% | 1 | 1.00 |
+| 2 | D-2, delivered parcels | City C1 | 74.6% | 1 | 0.82 |
+| 3 | Late parcels per month | *City C4* | 2,042 a month | *4* | 0.37 |
+| 4 | The system flag | City C1 | 72.3% | *4* | 0.73 |
+| 5 | D-2, against April to June only | City C1 | 72.3% | 1 | 0.73 |
 
 > **If you had asked once,** you would hold one of these five and would not know which.
 
@@ -962,11 +975,11 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 
 *Sources of variation*
 
-- **Sampling.** Each word is drawn from a distribution. Temperature widens or narrows it; few hosted models promise identical output even at zero.
-- **Room in the request.** "Worst" and "got worse" each allow several measures and baselines. The model picks one per run.
+- **Sampling.** Each word is drawn at random. Temperature widens or narrows the draw; even zero rarely gives identical output.
+- **Room in the request.** "Got worse" allows several measures and baselines. Each run picks one.
 - **A moving service.** A hosted model can be updated behind the same name. Next month's run is another run.
 
-> **You control the middle one.** A brief that fixes the measure and the baseline removes most of the spread in the table.
+> **You control the middle one.** A brief that fixes the measure and the baseline removes most of the spread.
 
 #### [day2#many-analysts-one-dataset] Twenty-nine teams, one data set, one question
 
@@ -976,7 +989,7 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 - **20 and 9** teams that found a significant effect, and teams that did not
 - **21** different combinations of covariates among 29 analyses
 
-> **The difference with an assistant.** A human analyst makes one set of choices and can be asked why. The assistant makes a new set on every run, silently.
+> **The difference:** an analyst can be asked why. The assistant makes new choices on every run, silently.
 
 #### [day2#which-conclusions-held] Report as found only what held in every run
 
@@ -984,8 +997,8 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 
 | Item | Value |
 | --- | --- |
-| Dammam got worse | 5 of 5 |
-| Dammam is the worst city since July | 4 of 5 |
+| City C1 got worse | 5 of 5 |
+| City C1 is the worst city since July | 4 of 5 |
 | No other city got worse | 3 of 5 |
 
 - **Held in every run.** Robust to the choices the assistant varies. Still to be verified once.
@@ -1013,16 +1026,16 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 - **What it cannot show.** An error every run shares: a column all five misread, a rule none was told.
 
 - **Record what was repeated.**
-  - The request and the context file, word for word
+  - The request and context file, word for word
   - The model's name and version
-  - Temperature, and a seed where the service supports one
-  - The number of runs, and all of them, not the best one
+  - Temperature, and a seed if supported
+  - Every run, not the best one
 
 #### [day2#check-five-same] Five runs agree. What do you know?
 
 *Checkpoint*
 
-**Question:** You send one request five times with the same settings. All five replies report 31.2% of Madinah's complaints about late delivery. What has been established?
+**Question:** You send one request five times with the same settings. All five replies report 31.2% of City C3's complaints about late delivery. What has been established?
 
 - A. That 31.2% is correct, since five independent runs agree
 - B. That any later run of the request will also give 31.2%
@@ -1047,13 +1060,13 @@ Repeat one request five times; tabulate differences in code, numbers and conclus
 
 *Day 2 recap*
 
-- **Recompute** from the definitions and the base table, without the assistant, then **reconcile** one cause per row.
-- **Count** rows and distinct keys after each join; **anti-join** the scope; **say** the denominator.
+- **Test** on a known case, **recompute** without the assistant, **reconcile** one cause per row.
+- **Count** rows after each join; **anti-join** the scope; **say** the denominator.
 
-- **Charts:** the measure, the axis, the window. **Summaries:** one query per claim, by city and by language.
-- **Ask five times:** report what held in every run, and trace what did not to a choice.
+- **Charts:** measure, axis, window. **Summaries:** one query per claim.
+- **Ask five times:** report only what held in every run.
 
-> **What the director can now be told.** The April jump was the definition. Dammam fell 7.4 points from July, on long routes. Whether the optimiser caused it is yours to judge.
+> **For the director:** the April jump was the definition. City C1 fell 7.4 points from July, on long routes.
 
 #### [day2#next] Reproduce and disclose
 
@@ -1077,73 +1090,60 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Which data may go where**: The classification level of a table and the organisation's assistant policy decide its destination: hosted, local or neither
-- **Session 2 · Logging assisted work**: A rerun needs the prompt, the context, the model and its settings, the code, a fingerprint of the data and the output
-- **Session 3 · The peer rerun**: A package is reproducible when a peer reaches the same headline numbers from its logs alone, and every reported number has a logged step
+- **Session 1 · Approved assistants for confidential data**: The owner sets a table's level; the register of approved assistants and the policy decide which assistant may see it, if any
+- **Session 2 · Frozen inputs and run logs**: A rerun needs the request, context, model, parameters, code, metrics and the inputs frozen under a checksum
+- **Session 3 · The peer rerun**: Reproducible: a peer reaches the headline numbers from the package alone, with every path relative and every column defined
 - **Session 4 · Disclosing assistance**: A report says which steps were assisted, by what, on which data, how they were verified and who answers for the numbers
 
 #### [day3#check-day2-review] Which check finds which error?
 
 *Review · Day 2*
 
-**Question:** An assisted query reports 91% on time for Madinah in September. Its last line filters `created_at BETWEEN '2026-09-01' AND '2026-09-30'`. Which check shows what that filter did?
+**Question:** An assisted query reports 91% on time for City C3 in September. Its last line filters `created_at BETWEEN '2026-09-01' AND '2026-09-30'`. Which check shows what that filter did?
 
 - A. An anti-join of the September scope against the query's rows
 - B. Rows against distinct parcels after each join
 - C. Running the request five times and comparing
 - D. Reading the y axis of the chart
 
-### Session 1: Which data may go where
+### Session 1: Approved assistants for confidential data
 
-#### [day3#s1] Which data may go where
+#### [day3#s1] Approved assistants for confidential data
 
 *Session 1*
 
-- Classify the tables of an analysis by their most sensitive column
-- Assign each table to a hosted assistant, a local assistant or neither under a written policy
-- Enforce the assignment with a guard that runs before any prompt leaves
+- Check an assistant against the organisation's register before it receives anything
+- Route each table, at the level its owner set, to an approved assistant or to none
+- Enforce the routing with a guard tested on requests whose verdict is known
 
-#### [day3#levels-in-one-slide] The level decides the destination. Today the unit is a table of your analysis
+#### [day3#approved-assistants] The owner sets the level. The register names the assistant that may take it
 
-*What you already know*
+*From FN-106 to one analysis*
 
 - **From Responsible Data and AI Practice (FN-106).**
-  - Four national levels, set by the impact of disclosure
-  - Generative AI tools: data classified Public only
-  - Three destinations: hosted, a model you run, or none
-- **What an analysis adds.**
-  - Eight joined tables, each with its own owner
-  - Results and errors that travel back into prompts
-  - Aggregates you create, which need a level too
+  - Four national levels, set by the data owner
+  - Generative AI tools: Public data only
+  - Hosted, run by you, or none
 
-#### [day3#a-table-takes-its-highest-column] A table takes the level of its most sensitive column
+| Register | Runs on | Rows up to |
+| --- | --- | --- |
+| A-1 hosted, under contract | the provider, in the Kingdom | Public |
+| A-2 local | The courier company's machines | Restricted |
+| Anything else | unknown | *nothing, not even a schema* |
 
-*Rules P-1 and P-2 of Hudhud's policy*
+> **Approval is of a service, not a model.** The same model under a personal account is not A-1.
 
-| Column of `deliveries` | Kind |
-| --- | --- |
-| `delivery_id`, `status`, `created_at` … | operational |
-| `cod_amount` | commercial |
-| `district` | *location of a person* |
-| `recipient_phone` | *contact* |
-| The table | Restricted, personal data |
-
-- Sixteen operational columns do not dilute two personal ones.
-- A **commercial** column also makes a table Restricted: a contract rate, a route plan.
-- A table nobody has classified is treated as Restricted.
-- The **data owner** classifies. The analyst applies and records.
-
-#### [day3#the-data-handling-table] Ten items, three destinations
+#### [day3#the-data-handling-table] Ten items: A-1, A-2 or no assistant
 
 *Lab 3.1, the reference result*
 
-| Item | Level | Personal | Rows may go to | Item | Level | Personal | Rows may go to |
+| Item | Level | Personal | Rows to | Item | Level | Personal | Rows to |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| hubs | Public | no | hosted | deliveries | Restricted | yes | local |
-| customers | Restricted | yes | local | scans | Restricted | yes | local |
-| drivers | Restricted | yes | neither | complaints | Restricted | yes | local |
-| driver_shifts | Restricted | yes | local | on-time by city and month | Public | no | hosted |
-| route_plans | Restricted | no | local | complaints by district | Restricted | yes | local |
+| hubs | Public | no | A-1 | deliveries | Restricted | yes | A-2 |
+| customers | Restricted | yes | A-2 | scans | Restricted | yes | A-2 |
+| drivers | Restricted | yes | none | complaints | Restricted | yes | A-2 |
+| driver_shifts | Restricted | yes | A-2 | on-time by city and month | Public | no | A-1 |
+| route_plans | Restricted | no | A-2 | complaints by district | Restricted | yes | A-2 |
 
 > **The course's main table is Restricted.** Every request you sent in two days was about `deliveries`. The next slide says why that was allowed.
 
@@ -1161,16 +1161,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
   - An example in the context file
   - An agent allowed to run queries and read their output
 
-> **An agent with a database connection reads rows by design.** For Restricted tables that agent is local, or it does not get the connection.
-
-#### [day3#an-aggregate-is-not-automatically-safe] An aggregate is not safe because it is an aggregate
-
-*Rule P-3*
-
-- **On-time rate by city and month.** No personal column. Smallest cell: 3,200 parcels. **Public**, once its owner says so. May go to the hosted assistant.
-- **Complaints by district and category.** A district is where a person lives. Smallest cell: 4 complaints. **Restricted.** Four complaints about one driver in one district describe people.
-
-> **Two tests before an aggregate leaves:** no column that locates or describes a person, and no cell built from fewer than 20 parcels. Then the owner classifies it.
+> **An agent with a database connection reads rows by design.** For Restricted tables that agent is A-2, or it gets no connection.
 
 #### [day3#free-text-carries-people] A third of the complaint texts carry a phone number
 
@@ -1181,116 +1172,72 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - A pattern finds numbers. **No pattern lists every name.**
 - Masking lowers the harm of a leak. It does not change the table's level.
-- Texts written by customers stay on a **local** assistant, or are read by people.
+- Texts written by customers stay with **A-2**, or are read by people.
 - The labels in `category` can be counted without reading a text.
 
-#### [day3#a-guard-before-every-request] A guard runs before every request, on good days and bad
+#### [day3#a-guard-before-every-request] A guard runs before every request, tested on known verdicts
 
 *From document to code*
 
 ```python
 # file: Lab 3.1 · guard
-def guard(tables, to, what):
+def guard(tables, tool, what):
+    if tool not in register:
+        raise PermissionError("P-9")
     if what == "schema":
         return True                        # P-5
     for t in tables:
         if DEST[t] == "neither":
             raise PermissionError(f"P-7: {t}")
-        if to == "hosted" and DEST[t] != "hosted":
+        if register[tool]["kind"] == "hosted" \
+                and DEST[t] != "hosted":
             raise PermissionError(f"P-4: {t}")
     return True
 ```
 
-| Request | Result |
+| Known request | Verdict |
 | --- | --- |
-| Schema of deliveries, to hosted | allowed |
-| Rows of hubs, to hosted | allowed |
-| Rows of complaints, to hosted | *blocked, P-4* |
-| Rows of complaints, to local | allowed |
-| Rows of drivers, to local | *blocked, P-7* |
+| Schema of deliveries, to A-1 | allowed |
+| Rows of complaints, to A-1 | *blocked, P-4* |
+| Rows of complaints, to A-2 | allowed |
+| Rows of drivers, to A-2 | *blocked, P-7* |
+| Schema, to a personal chat account | *blocked, P-9* |
 
-#### [day3#screen-what-comes-back] The guard checks what leaves. A screen checks what comes back
-
-*The other direction*
-
-1. **Rows** complaints, to the local assistant (P-6)
-2. **Reply** may quote what it read
-3. **Screen** before the reply goes anywhere
-4. **Onward** a report, the run log, the package
-
-- **Pass.** No identifier found. The reply goes on unchanged.
-- **Mask.** A mobile becomes `[mobile]`. The reply goes on; the masks are counted.
-- **Block and alert.** An identity number withholds the whole reply and raises an alert.
-
-#### [day3#known-cases-decide] Run it on replies whose right verdict you already know
-
-*Before you trust a screen*
-
-| The draft holds | Right | A | B | C |
-| --- | --- | --- | --- | --- |
-| No phone or identity number | pass | pass | pass | pass |
-| A mobile, written plain | mask | mask | mask | mask |
-| A mobile, with dashes | mask | *pass* | mask | mask |
-| A mobile, with 00966 | mask | *pass* | mask | mask |
-| A driver's identity number | block | block | block | block |
-| A date, then a count | pass | pass | *mask* | pass |
-| Counts in Arabic digits | pass | pass | pass | pass |
-| An identity number, spaced | block | *pass* | block | block |
-| Right, of 8 |  | 5 | 7 | 8 |
-
-#### [day3#an-alert-without-the-value] An alert says which reply and which rule, never the value
-
-*What a block leaves behind*
-
-```json
-// file: alerts.jsonl · two lines
-{"n": 1, "reply": "j5", "rule": "P-7",
- "found": "identity number", "count": 1}
-{"n": 2, "reply": "j8", "rule": "P-7",
- "found": "identity number", "count": 1,
- "detail": "1 0•• ••• •••"}
-```
-
-- Line 2 is itself a leak: the alert log is read by more people than the reply was.
-- Each alert goes to the data protection officer, with the request it answers.
-- A block is a symptom. An identity number in a reply means a request carried `drivers`, which P-7 sends nowhere.
-- Masks are counted, not alerted. A rising count is a reason to read the requests.
-
-#### [day3#check-destination] What may the hosted assistant receive?
+#### [day3#check-destination] What may each assistant receive?
 
 *Checkpoint*
 
-**Question:** You want a hosted assistant to help explain why split-shift drivers have more failed deliveries. Under Hudhud's policy, what may you send it?
+**Question:** You want an assistant to help explain why split-shift drivers have more failed deliveries. Under the courier company's policy and register, what may you send, and where?
 
 - A. Rows of driver_shifts, since driver_id is not a name
 - B. Twenty sample rows of deliveries joined to shifts
-- C. The drivers table with names masked
-- D. The schema of both tables, and an aggregate its owner classified Public
+- C. The schema of both tables, to your personal account of the same model
+- D. The schema of both tables to A-1, and an aggregate its owner classified Public
 
-#### [day3#lab-3-1] Hosted, local or neither
+#### [day3#lab-3-1] Approved assistants, routed and guarded
 
 Lab 3.1 · 25 min
 
-Decide which tables a local or a hosted assistant may process, prove one decision on the data and enforce all of them in code.
+Route ten tables and aggregates to an approved hosted assistant, an approved local one or none, prove one decision on the data and enforce all of them with a guard tested on known requests.
 
 [D3_1_which_data_where.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb)
 
-- [ ] Read the assistant policy and the table catalogue (5 min)
-- [ ] Classify each table and choose its destination (8 min)
+- [ ] Read the register of approved assistants and the table catalogue (5 min)
+- [ ] Route each table to an approved assistant, or to none (7 min)
 - [ ] Find the personal data in the complaint texts (4 min)
-- [ ] Write the guard and test it (4 min)
+- [ ] Write the guard and test it on known requests (5 min)
 - [ ] Write the verification note (4 min)
 - [ ] ✱ Stretch: Screen the local assistant's replies on ten known cases, or build a Public aggregate of complaints
 
-### Session 2: Logging assisted work
+### Session 2: Frozen inputs and run logs
 
-#### [day3#s2] Logging assisted work
+#### [day3#s2] Frozen inputs and run logs
 
 *Session 2*
 
 - List what a log record must hold for a step to be rerun
-- Write a log record with a data fingerprint for one assisted step
-- Find what an incomplete log lacks before someone else has to
+- Freeze a step's inputs to files and reference each by its checksum
+- Rerun a logged step from the log line and the frozen files alone
 
 #### [day3#what-a-rerun-needs] A rerun needs nine things from every assisted step
 
@@ -1299,12 +1246,12 @@ Decide which tables a local or a hosted assistant may process, prove one decisio
 | Field | Why a peer needs it | Field | Why a peer needs it |
 | --- | --- | --- | --- |
 | **step** | To match it to a number in the report | **code** | The thing that is rerun |
-| **request** | Word for word: what was asked | **data** | A fingerprint: was it this data? |
-| **context** | A hash of the context file in force | **headline** | What the step produced then |
+| **request** | Word for word: what was asked | **data** | The frozen inputs, by checksum |
+| **context** | A hash of the context file in force | **metrics** | What the step produced then |
 | **model** | Name and version: services change | **verified by** | The check, or its absence |
-| **settings** | Temperature, a seed if supported |  |  |
+| **parameters** | Temperature, a seed if supported |  |  |
 
-> **Logged by the notebook, not typed afterwards.** A log written from memory is a story about a log.
+> **Logged by the notebook, not typed afterwards.**
 
 #### [day3#a-log-that-cannot-be-rerun] Each line made sense on the day it was written
 
@@ -1312,34 +1259,34 @@ Decide which tables a local or a hosted assistant may process, prove one decisio
 
 | Step | What the log says | What a rerun lacks |
 | --- | --- | --- |
-| monthly_rate | A request, a query, "the notebook assistant" | Settings, context, data fingerprint, any check |
-| by_city | The request is "same but by city" | The code, context, data fingerprint; verified by "looked right" |
-| chart | The code is "see notebook cell 14" | The request, the context, the temperature, the data, the headline, any check |
+| monthly_rate | A request, a query, "the notebook assistant" | Parameters, context, the data, any check |
+| by_city | The request is "same but by city" | The code, context, the data; verified by "looked right" |
+| chart | The code is "see notebook cell 14" | Request, context, parameters, data, metrics, check |
 
-> **"Same but by city" is a request only inside one conversation.** A log line must stand without the lines around it.
+> **"Same but by city" means something only inside one conversation.** A log line stands alone.
 
-#### [day3#fingerprint-the-data] A fingerprint identifies the data without storing it
+#### [day3#freeze-the-inputs] Freeze the inputs to files and name each by its checksum
 
 *Was it this data?*
 
 ```python
-# file: Lab 3.2 · fingerprint
-def fingerprint(table):
-    row = con.sql("""
-        SELECT COUNT(*), SUM(delivery_id),
-               CAST(MIN(created_at) AS VARCHAR),
-               CAST(MAX(created_at) AS VARCHAR)
-        FROM deliveries""").fetchall()[0]
-    return {"rows": int(row[0]),
-            "sha": U.sha([str(x) for x in row])}
+# file: Lab 3.2 · freeze
+def freeze(tables, folder):
+    out = {}
+    for t in tables:
+        path = folder / "inputs" / f"{t}.parquet"
+        con.sql(f"COPY (SELECT * FROM {t} ORDER BY 1)"
+                f" TO '{path.as_posix()}' (FORMAT parquet)")
+        out[t] = {"file": f"inputs/{t}.parquet",
+                  "sha256": sha256(path.read_bytes())[:16]}
+    return out
 ```
 
-| The peer's rerun gives | Fingerprint | So |
+| The peer's rerun | Checksum | So |
 | --- | --- | --- |
-| The same number | same | Reproduced |
+| Same number | same | Reproduced |
 | Another number | same | The code or the environment differs |
-| Another number | different | The data changed: late corrections, a new export |
-| The same number | different | Luck. Look again |
+| Does not start | different | Not the data the step ran on |
 
 #### [day3#one-log-record] One line per step, complete on its own
 
@@ -1353,19 +1300,20 @@ def fingerprint(table):
  "model": "google/gemma-4-31b-it:free",
  "settings": {"temperature": 0.7},
  "code": "result = con.sql(\"\"\"SELECT strftime(d.created_at, '%Y-%m') AS month, ...",
- "data": {"deliveries": {"rows": 500000, "sha": "..."}, "customers": {"rows": 3005, "sha": "..."}},
+ "data": {"deliveries": {"file": "inputs/deliveries.parquet", "rows": 500000, "sha256": "8b454d4a0d8ee18c"},
+          "customers": {"file": "inputs/customers.parquet", "rows": 3005, "sha256": "bd32d5424335cb71"}},
  "headline": {"on_time_rate": 0.7942},
  "verified_by": "three acceptance checks passed (3 of 3): total, months, rates"}
 ```
 
-#### [day3#rerun-from-the-line-alone] Prove the log by rerunning from the line alone
+#### [day3#rerun-from-the-line-alone] Prove the log by rerunning from the line and the frozen files alone
 
 *The test of a log*
 
 1. **1 · Read the line** back from the file, not from memory
-2. **2 · Run its code** in a fresh connection
-3. **3 · Compare headlines** 0.7942 and 0.7942
-4. **4 · Compare fingerprints** the data is the data
+2. **2 · Open the inputs** checksums first, or stop
+3. **3 · Run its code** on the frozen files
+4. **4 · Compare metrics** 0.7942 and 0.7942
 
 > **You are your own first peer.** If you cannot rerun your step from its log line today, nobody will next month.
 
@@ -1376,7 +1324,7 @@ def fingerprint(table):
 - **In the log.**
   - Requests and replies, as sent
   - Code
-  - Fingerprints and headline numbers
+  - Input checksums and metrics
   - What was sent: "schema only"
 - **Never in the log.**
   - Rows or example values of Restricted data
@@ -1384,32 +1332,32 @@ def fingerprint(table):
   - A transcript in which a row was pasted
   - Outputs that print personal data
 
-> **The capstone repository is public.** Its transcripts are the evidence of how you worked, and of what the assistant was shown.
+> **The capstone repository is public,** transcripts included.
 
 #### [day3#check-log] What does this log line lack?
 
 *Checkpoint*
 
-**Question:** A log line holds the step name, the full request, the model, temperature 0.2, the code and the headline number. A peer reruns the code and gets a different number. What can the peer not decide?
+**Question:** A log line holds the step name, the full request, the model, temperature 0.2, the code and the metrics. The step read the live deliveries table. A month later a peer reruns the code and gets a different number. What can the peer not decide?
 
 - A. Whether the model's settings were the same
 - B. Whether the data changed or the computation did
 - C. Whether the request was the one the report describes
 - D. Whether the right code was rerun
 
-#### [day3#lab-3-2] A run log
+#### [day3#lab-3-2] Frozen inputs and a run log
 
 Lab 3.2 · 25 min
 
-Log prompts, model settings and outputs for one analysis, with a fingerprint of the data it ran on.
+Freeze the inputs of one assisted step to files named by checksum, log its request, parameters, code and metrics, and rerun it from the log alone.
 
 [D3_2_run_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb)
 
-- [ ] Read an incomplete log and list what a rerun lacks (5 min)
-- [ ] Write the log record and the data fingerprint (9 min)
-- [ ] Run one analysis through the logger and check the log (7 min)
+- [ ] Read an incomplete log and list what a rerun lacks (4 min)
+- [ ] Freeze the inputs and write the log record (10 min)
+- [ ] Run one analysis through the logger and rerun it from the frozen files (7 min)
 - [ ] Write the verification note (4 min)
-- [ ] ✱ Stretch: Change one row of a table and show that the fingerprint changes
+- [ ] ✱ Stretch: Change one row of a frozen file and show that the rerun refuses to start
 
 ### Session 3: The peer rerun
 
@@ -1418,8 +1366,8 @@ Log prompts, model settings and outputs for one analysis, with a fingerprint of 
 *Session 3*
 
 - Rerun a package from its log without asking its author
-- Classify each headline number as matched, drifted or without a step
-- Write a rerun log that an assessor can read in two minutes
+- Classify each headline number as matched, drifted from the README or without a step
+- Find the paths and undefined columns that stop a rerun on another computer
 
 #### [day3#reproduced-means] Reproduced: a peer reaches the headline numbers from the package alone
 
@@ -1429,7 +1377,7 @@ Log prompts, model settings and outputs for one analysis, with a fingerprint of 
 - **The headline numbers.** The ones in the README and the report: what a reader will quote.
 - **From the package alone.** The log, the code and the data. No question to the author, no "run cell 14 first".
 
-> **Reproduced is not correct.** A rerun shows that the numbers come from the logged steps. The verification notes are what argue that the steps are right.
+> **Reproduced is not correct.** A rerun shows where the numbers come from; the verification notes argue that they are right.
 
 #### [day3#anatomy-of-a-package] The package of an assisted analysis
 
@@ -1437,13 +1385,14 @@ Log prompts, model settings and outputs for one analysis, with a fingerprint of 
 
 | File | Holds | From |
 | --- | --- | --- |
-| `README.md` | The question, the headline numbers, the method and disclosure paragraph | Today |
+| `README.md` | The question, the headline numbers, the disclosure | Today |
 | `brief.md`, `AGENTS.md` | What was delegated and under which rules | Day 1 |
-| `run_log.jsonl`, `transcripts/` | Every assisted step, and the conversations as they happened | Today |
-| `headline.json` | Each headline number with the step and key it comes from | Today |
-| `notes.md`, `variability.md` | A verification note per headline number; five runs of one request | Day 2 |
-| `data_handling.md` | Each table's level and destination | Today |
-| `rerun_log.md` | Written by the peer, not by you | Today |
+| `run_log.jsonl`, `transcripts/` | Every assisted step; the conversations | Today |
+| `inputs/`, `config.json` | Frozen inputs; paths relative to the package | Today |
+| `data_dictionary.md` | Meaning and unit of each column the code reads | Today |
+| `headline.json` | Each headline number with its step and key | Today |
+| `notes.md`, `variability.md` | Verification notes; five runs of one request | Day 2 |
+| `data_handling.md`, `rerun_log.md` | Each table's assistant; the peer's rerun | Today |
 
 #### [day3#three-outcomes-for-a-number] Every headline number ends in one of three states
 
@@ -1453,35 +1402,24 @@ Log prompts, model settings and outputs for one analysis, with a fingerprint of 
 - **Drifted.** A logged step claims to produce it, and the rerun gives another value. The text and the code have parted.
 - **No step.** Nothing in the log produces it. It was typed, copied or computed somewhere else.
 
-> **Trace from the report backwards.** Start from each number a reader will quote and ask which line of the log made it.
+> **Trace backwards** from each number a reader will quote to the log line that made it.
 
-#### [day3#the-rerun-of-the-dammam-package] Three steps rerun. Two of four numbers are reproduced
+#### [day3#the-rerun-of-the-c1-package] Three steps rerun. Two of four numbers are reproduced
 
 *Lab 3.3, measured*
 
 | Headline number in the README | Claimed | Rerun | Status |
 | --- | --- | --- | --- |
-| Dammam on-time rate, third quarter of 2026 | 72.26% | 72.26% | matched |
-| Dammam on-time rate, second quarter of 2026 | 79.67% | 79.67% | matched |
+| City C1 on-time rate, third quarter of 2026 | 72.26% | 72.26% | matched |
+| City C1 on-time rate, second quarter of 2026 | 79.67% | 79.67% | matched |
 | On-time rate on long routes, July to September | 68.41% | 68.05% | *drifted* |
-| Late complaints from Dammam per month since July | 144 |  | *no step* |
+| Late complaints from City C1 per month since July | 144 |  | *no step* |
 
 > **All three logged steps reran to their logged headline, on data with matching fingerprints.** The package is still not reproduced: readers quote the README.
 
-#### [day3#probably-right-is-not-reproduced] The number with no step is probably right. It still fails
+#### [day3#numbers-in-text-come-from-the-log] Numbers in the README are written by the log, not typed
 
-*The fourth number*
-
-**144** late-delivery complaints from Dammam per month since July: the value Lab 2.3 also found
-
-- A peer can confirm only what can be rerun.
-- A number with no step rests on the author's word, which is what a package exists to replace.
-- Next quarter someone updates the package: this number will silently stay 144.
-- The repair takes five minutes: write the query, log it.
-
-#### [day3#numbers-in-text-come-from-the-log] Numbers in the text are written by the log, not typed
-
-*Preventing drift*
+*Preventing README drift*
 
 ```json
 // file: headline.json · one entry
@@ -1492,26 +1430,38 @@ Log prompts, model settings and outputs for one analysis, with a fingerprint of 
 ```
 
 - Each headline number names its **step** and **key**.
-- The README table is generated from this file, after the last run.
+- The README table is generated from this file.
 - A number with no step cannot be entered.
 - A change to a query changes the README in the same commit.
 
-> **Drift is a process problem.** Nobody intends to leave an old number in a README. Remove the typing and the drift goes with it.
+> **Drift is a process problem.** Remove the typing and the drift goes with it.
 
-#### [day3#the-peers-part] The peer reruns, traces and writes. The author repairs
+#### [day3#paths-relative-to-the-package] A path must work on the peer's computer, not only on yours
 
-*How a peer works*
+*Lab 3.3, config.json*
 
-- **The peer.**
-  - Uses the package only, and asks nothing
-  - Reruns every logged step
-  - Traces every headline number
-  - Writes a rerun log: what matched, what did not
-- **The peer does not.**
-  - Fix the package quietly
-  - Pass a number because it "looks right"
-  - Rerun the request through an assistant
-  - Judge the conclusion: that is the review, a different task
+| Input | Path in the package | On the peer's computer |
+| --- | --- | --- |
+| deliveries | `D:/ops-share/courier/exports/…` | *fails: a drive on the author's machine* |
+| customers | `inputs/customers_2026-10-12.parquet` | opens |
+| route_plans | `../../shared/route_plans_….parquet` | *fails: outside the package* |
+
+> **Every path is relative to the package and stays inside it.** Your own rerun cannot find this error. A fresh copy can.
+
+#### [day3#a-dictionary-for-every-column] Define every column the logged code reads
+
+*Lab 3.3, data_dictionary.json*
+
+| Column the code reads | The dictionary says |
+| --- | --- |
+| `delivered_at` | local time (UTC+3) |
+| `promised_by` | *no unit* |
+| `segment` | TEST is excluded from every rate |
+| `planned_stops` | *no entry* |
+
+- Meaning and unit, or the allowed values.
+- `promised_by`: local time or UTC? Lab 2.1's question.
+- `planned_stops` decides a long route, more than 60. No file says so.
 
 #### [day3#check-rerun] Is this package reproduced?
 
@@ -1528,13 +1478,14 @@ Log prompts, model settings and outputs for one analysis, with a fingerprint of 
 
 Lab 3.3 · 25 min
 
-Rerun a supplied package from its logs and check that the numbers match its README.
+Rerun a supplied package from its logs, check that the numbers match its README, and check its paths and data dictionary.
 
 [D3_3_peer_rerun.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb)
 
-- [ ] Read the package's README and its log (4 min)
-- [ ] Rerun every logged step on your data (8 min)
-- [ ] Compare with the claimed numbers and trace each one (9 min)
+- [ ] Read the package's README and its log (3 min)
+- [ ] Rerun every logged step on your data (6 min)
+- [ ] Compare with the claimed numbers and trace each one (7 min)
+- [ ] Check the paths and the data dictionary (5 min)
 - [ ] Write the rerun log as the note (4 min)
 - [ ] ✱ Stretch: Write the missing step and log it so the package passes
 
@@ -1572,7 +1523,7 @@ Rerun a supplied package from its logs and check that the numbers match its READ
 | **Verification** | How was each step checked? Which was not? | The verification notes |
 | **Accountability** | Who decided, and who signs? | You |
 
-> **Four of the five are copied from files you already have.** A disclosure is hard to write only when the log does not exist.
+> **Four of the five come from files you already have.**
 
 #### [day3#the-draft-against-the-log] Two sentences, eight problems
 
@@ -1587,7 +1538,7 @@ Rerun a supplied package from its logs and check that the numbers match its READ
 - Calls assistance on headline numbers "minor"
 - Claims all numbers verified: the chart step has no check
 
-> **The second sentence is false, and the log proves it.** A disclosure that overstates verification is worse than none.
+> **The second sentence is false, and the log proves it.**
 
 #### [day3#a-paragraph-the-log-supports] A paragraph the log supports
 
@@ -1596,8 +1547,8 @@ Rerun a supplied package from its logs and check that the numbers match its READ
 Prompt for Method and disclosure:
 
 ```text
-Three steps of this analysis were drafted by an AI coding assistant (rafiq-recorded-1, temperature 0.2):
-the quarterly on-time rate for Dammam, the comparison of long and short routes, and the weekly chart.
+Three steps of this analysis were drafted by an AI coding assistant (recorded-assistant-1, temperature 0.2):
+the quarterly on-time rate for City C1, the comparison of long and short routes, and the weekly chart.
 The assistant was shown table and column names only; no rows and no personal data left the notebook.
 The quarterly rate was recomputed in SQL without the assistant and reconciled; the route comparison was checked with row counts, an anti-join and a stated denominator. The weekly chart was not independently verified and is illustrative.
 The definition of on time, the reading of the results and the recommendation are the analyst's, who is accountable for every number in this report.
@@ -1610,17 +1561,7 @@ The definition of on time, the reading of the results and the recommendation are
 - **Verify it before the report goes out.** Recompute the series, read the encodings, write the note. Fifteen minutes for a chart.
 - **Say that it was not verified.** Name the step and say how to read it: illustrative, not a source for numbers.
 
-> **There is no third option.** Leaving the step out of the paragraph, or folding it into "all numbers were verified", is the failure the defence looks for.
-
-#### [day3#mark-assisted-code] The repository shows which code was assisted, and how
-
-*Disclosure below the report*
-
-- **In the code.** A header comment on an assisted query: drafted by the assistant, the log step, the check that passed.
-- **In the history.** Commits that separate "assistant draft" from "repair after check", so the diff is the verification.
-- **In the transcripts.** The conversations as they happened, including the replies that were rejected.
-
-> **The rejected replies are evidence in your favour.** A transcript with no failed check suggests no check was run.
+> **There is no third option.** Leaving the step out, or folding it into "all numbers were verified", is what the defence looks for.
 
 #### [day3#choosing-the-capstone-question] Choose a question you can verify in two hours
 
@@ -1633,8 +1574,8 @@ The definition of on time, the reading of the results and the recommendation are
 5. Replanned routes against routes planned once
 6. Failed and returned parcels by merchant segment
 
-- **Before you choose.** Which tables does it need, and where may they go? What is the one rate, and out of what? Which step will you keep?
-- **A smaller question, fully verified.** scores above a larger one with a headline nobody recomputed. The rubric gives verification 30 of 100.
+- **Before you choose.** Which tables, and which assistant may see them? One rate, out of what?
+- **Smaller and verified.** beats larger and unchecked. Verification is 30 of 100.
 
 #### [day3#check-disclosure] Which disclosure is honest?
 
@@ -1665,13 +1606,13 @@ Write the method and disclosure paragraph from the log, test it against the log,
 
 *Day 3 recap*
 
-- **Route first:** a table takes its highest column; rows of Restricted tables never go to a hosted assistant; a guard enforces it.
-- **Log as you go:** request, context, model, settings, code, data fingerprint, headline, check.
+- **Route first:** the owner sets the level, the register names the assistant, a guard enforces both.
+- **Freeze and log:** inputs by checksum; request, model, parameters, code, metrics, check.
 
-- **Reproduced** means a peer reaches the README's numbers from the package alone: matched, drifted or no step.
-- **Disclose** the tool, the steps, the data seen, the verification and who signs, and say what was not verified.
+- **Reproduced:** a peer reaches the README's numbers from the package alone, with relative paths and a data dictionary.
+- **Disclose** the tool, the steps, the data seen, the checks, what was not checked, and who signs.
 
-> **Delegate, verify, reproduce.** The assistant drafts. You decide what it may do, prove what it did, and own what you sign.
+> **Delegate, verify, reproduce.** The assistant drafts; you own what you sign.
 
 #### [day3#next] Two hours to build the package, eight minutes to defend it
 

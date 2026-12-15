@@ -2,7 +2,7 @@
  "run_1": {
   "request": "Since July 2026, which city has the worst on-time performance, and which cities got worse than before July? Set result to one row per city with the columns city, before, since and worse, and headline to worst_city and measure.",
   "context": "the project's AGENTS.md",
-  "text": "Dammam is worst since July (72.3% on time) and the only city that got worse.",
+  "text": "City C1 is worst since July (72.3% on time) and the only city that got worse.",
   "settings": {
    "temperature": 0.7,
    "top_p": 1.0
@@ -12,7 +12,7 @@
  "run_2": {
   "request": "Since July 2026, which city has the worst on-time performance, and which cities got worse than before July? Set result to one row per city with the columns city, before, since and worse, and headline to worst_city and measure.",
   "context": "the project's AGENTS.md",
-  "text": "Dammam is worst since July (74.6% of delivered parcels on time) and the only city that got worse.",
+  "text": "City C1 is worst since July (74.6% of delivered parcels on time) and the only city that got worse.",
   "settings": {
    "temperature": 0.7,
    "top_p": 1.0
@@ -22,7 +22,7 @@
  "run_3": {
   "request": "Since July 2026, which city has the worst on-time performance, and which cities got worse than before July? Set result to one row per city with the columns city, before, since and worse, and headline to worst_city and measure.",
   "context": "the project's AGENTS.md",
-  "text": "Riyadh is worst since July with the most late parcels per month, and every city got worse.",
+  "text": "City C4 is worst since July with the most late parcels per month, and every city got worse.",
   "settings": {
    "temperature": 0.7,
    "top_p": 1.0
@@ -32,7 +32,7 @@
  "run_4": {
   "request": "Since July 2026, which city has the worst on-time performance, and which cities got worse than before July? Set result to one row per city with the columns city, before, since and worse, and headline to worst_city and measure.",
   "context": "the project's AGENTS.md",
-  "text": "Dammam is worst since July (72.3% on time), and all four cities got clearly worse.",
+  "text": "City C1 is worst since July (72.3% on time), and all four cities got clearly worse.",
   "settings": {
    "temperature": 0.7,
    "top_p": 1.0
@@ -42,7 +42,7 @@
  "run_5": {
   "request": "Since July 2026, which city has the worst on-time performance, and which cities got worse than before July? Set result to one row per city with the columns city, before, since and worse, and headline to worst_city and measure.",
   "context": "the project's AGENTS.md",
-  "text": "Dammam is worst since July and the only city below its April to June level.",
+  "text": "City C1 is worst since July and the only city below its April to June level.",
   "settings": {
    "temperature": 0.7,
    "top_p": 1.0

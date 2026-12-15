@@ -1,6 +1,6 @@
 [
  {
-  "step": "dammam_quarters",
+  "step": "c1_quarters",
   "same_data": true,
   "logged": {
    "q2_2026": 0.7967,
@@ -32,11 +32,11 @@
   "same_data": true,
   "logged": {
    "weeks": 12.0,
-   "dammam_mean_late_rate": 0.2765
+   "c1_mean_late_rate": 0.2765
   },
   "rerun": {
    "weeks": 12.0,
-   "dammam_mean_late_rate": 0.2765
+   "c1_mean_late_rate": 0.2765
   },
   "same": true
  }

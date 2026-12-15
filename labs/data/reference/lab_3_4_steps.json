@@ -1,22 +1,22 @@
 [
  {
-  "step": "dammam_quarters",
+  "step": "c1_quarters",
   "mode": "assist",
-  "model": "rafiq-recorded-1",
+  "model": "recorded-assistant-1",
   "sent": "schema only",
   "verified": true
  },
  {
   "step": "long_short",
   "mode": "assist",
-  "model": "rafiq-recorded-1",
+  "model": "recorded-assistant-1",
   "sent": "schema only",
   "verified": true
  },
  {
   "step": "weekly_chart",
   "mode": "delegate",
-  "model": "rafiq-recorded-1",
+  "model": "recorded-assistant-1",
   "sent": "schema only",
   "verified": false
  }

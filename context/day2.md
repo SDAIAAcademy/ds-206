@@ -1,7 +1,7 @@
 ---
 course: "Analysis with AI Assistants: Delegate, Verify, Reproduce"
 code: "DS-206"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -49,17 +49,17 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Session 1*
 
-- Choose a recomputation path that shares as little as possible with the first
+- Test an assistant's code on a small case whose answer you worked out by hand
 - Recompute a headline rate in SQL without an assistant
 - Reconcile two numbers by applying one difference at a time
 
 #### [day2#two-stories-one-city] Two analyses of one city tell two stories
 
-*Dammam, by quarter*
+*City C1, by quarter*
 
-| On-time rate, Dammam | 2025 Q4 | 2026 Q1 | 2026 Q2 | 2026 Q3 | The story |
+| On-time rate, City C1 | 2025 Q4 | 2026 Q1 | 2026 Q2 | 2026 Q3 | The story |
 | --- | --- | --- | --- | --- | --- |
-| Rafiq, in pandas | 86.9% | 87.1% | 87.1% | 84.3% | "Steady, a dip of under three points" |
+| The assistant, in pandas | 86.9% | 87.1% | 87.1% | 84.3% | "Steady, a dip of under three points" |
 | You, in SQL from the definitions | 79.6% | 80.0% | 79.7% | 72.3% | A fall of 7.4 points |
 
 > **Two numbers that differ are not yet a finding.** One of them is wrong, or both are. Until the gap is explained you do not know which.
@@ -79,25 +79,31 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **Share the question and the data. Share nothing else.**
 
-#### [day2#ways-to-recompute] Five ways to reach the same number differently
+#### [day2#known-case-first] Run the assistant's code on a case whose answer you know
 
-*Choosing the second path*
+*Lab 2.1, before the recomputation*
 
-| Another… | How | Catches |
-| --- | --- | --- |
-| **Starting table** | From deliveries only, no scans | Fan-outs, dropped rows |
-| **Grain** | Daily counts first, then sum to the quarter | Period boundaries, averaging of averages |
-| **Engine** | SQL if the first was pandas, or the reverse | Type and time handling, silent NULL rules |
-| **Source** | A total from finance or the operations system | Missing or duplicated data upstream |
-| **Sample by hand** | Twenty parcels, judged against the definition by eye | A definition coded wrongly in both paths |
+| Seven City C1 parcels, promised by 18:00 | D-2 |
+| --- | --- |
+| 1 and 2: delivered at 17:00 and 18:00 | on time |
+| 3 and 4: delivered two and five hours late | late |
+| 5: failed, never delivered | late |
+| 6: cancelled before dispatch | out |
+| 7: delivered in May | other quarter |
+| By hand: 2 of 5. The code returns 3 of 4 | 40% / 75% |
+
+- Build the case before you read the code.
+- One row for each edge of the definition.
+- Parcel 3 looks on time in UTC. Parcel 5 left the denominator.
+- Keep the case. Rerun it whenever the code changes.
 
 #### [day2#reconcile-one-cause-per-row] Reconcile the gap one cause per row, until nothing is left
 
 *Lab 2.1, measured*
 
-| Dammam, third quarter of 2026 | On-time rate | Change |
+| City C1, third quarter of 2026 | On-time rate | Change |
 | --- | --- | --- |
-| Rafiq's method | 84.28% |  |
+| The assistant's method | 84.28% |  |
 | + compare in local time, not UTC | 74.73% | *−9.54* |
 | + quarter of `created_at`, not of the scan | 74.78% | +0.04 |
 | + every dispatched parcel, undelivered ones late | 72.46% | *−2.31* |
@@ -113,45 +119,46 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Why it mattered here*
 
-- **−7.4 points** Dammam's on-time rate from the second to the third quarter of 2026, under D-2
+- **−7.4 points** City C1's on-time rate from the second to the third quarter of 2026, under D-2
 - **−2.8 points** the same change in the assisted analysis
 
 - **The mechanism.** A UTC scan time compared with a local promise makes every parcel delivered up to three hours after the cut-off look on time.
-- **The coincidence.** Dammam's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.
+- **The coincidence.** City C1's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.
 
 #### [day2#first-recomputation-is-yours] The first recomputation is done without the assistant
 
 *The course's AI policy*
 
 - **Independence.** A second query from the same assistant shares its reading of the columns and its habits.
-- **Skill.** Reading code and finding what is wrong with it is the skill that erodes when it is never exercised.
+- **Skill.** Finding what is wrong in code is the skill that erodes when unused.
 - **Accountability.** In the defence you recompute one headline number live, with no assistant. Practise here.
 
-> **After the first recomputation** the assistant is welcome: to explain a gap you have measured, or to write the tedious rows of a bridge you designed.
+> **After that** the assistant is welcome: to explain a measured gap, or to write the rows of a bridge you designed.
 
 #### [day2#check-independent] Which recomputation is independent?
 
 *Checkpoint*
 
-**Question:** An assistant reports 3.1 failed parcels per 100 dispatched in Jeddah, from a query that joins deliveries to scans. Which second path tells you most?
+**Question:** An assistant reports 3.1 failed parcels per 100 dispatched in City C2, from a query that joins deliveries to scans. Which second path tells you most?
 
 - A. Rewriting the same query in pandas and comparing
 - B. Asking the assistant to review its query for mistakes
 - C. Counting failed and dispatched parcels from deliveries alone, by status
-- D. Running the same query for Riyadh and checking it is similar
+- D. Running the same query for City C4 and checking it is similar
 
 #### [day2#lab-2-1] Recompute and reconcile
 
 Lab 2.1 · 25 min
 
-Recompute an assistant's on-time rate in SQL and reconcile the gap, one cause per row.
+Run an assistant's code on seven parcels whose answer you know, then recompute its on-time rate in SQL and reconcile the gap, one cause per row.
 
 [D2_1_recompute_in_sql.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb)
 
-- [ ] Run the assisted analysis and read its number (4 min)
-- [ ] Recompute the rate yourself in SQL, without an assistant (8 min)
-- [ ] Reconcile the gap, one cause per row (9 min)
-- [ ] Write the verification note (4 min)
+- [ ] Run the assisted analysis and read its number (3 min)
+- [ ] Run the code on a small case whose answer you know (5 min)
+- [ ] Recompute the rate yourself in SQL, without an assistant (7 min)
+- [ ] Reconcile the gap, one cause per row (7 min)
+- [ ] Write the verification note (3 min)
 - [ ] ✱ Stretch: Recompute a third time in pandas from the parquet file
 
 ### Session 2: Joins, filters and denominators
@@ -175,7 +182,7 @@ Recompute an assistant's on-time rate in SQL and reconcile the gap, one cause pe
   - Testing queries
 - **What changes with an assistant.**
   - The query arrives complete and fluent
-  - You did not make its choices, so you do not remember them
+  - You did not make its choices
   - It joins tables you would have left out
   - Its sentence describes the intent, not the code
 
@@ -213,7 +220,7 @@ JOIN plan p
 
 - **route_plans.** One row per version. A route replanned at midday has two or three.
 - **driver_shifts.** One row per shift. A driver on a split shift has two that day.
-- **The question to ask of every join.** What is one row of the table on the right, and is the join key unique in it?
+- **Ask of every join.** What is one row on the right, and is the key unique there?
 
 #### [day2#left-join-made-inner] A condition on the right table turns a left join into an inner join
 
@@ -224,7 +231,7 @@ JOIN plan p
 LEFT JOIN driver_shifts s
   ON s.driver_id = d.driver_id
  AND s.shift_date = d.route_date
-WHERE d.city = 'Dammam'
+WHERE d.city = 'City C1'
   AND d.status = 'delivered'
   AND s.hours >= 8
 ```
@@ -260,7 +267,7 @@ GROUP BY reason
 
 *Check 3*
 
-- **The sentence.** Dispatched Dammam parcels created in the three months, each counted once, classified by the plan in force on its route and day.
+- **The sentence.** Dispatched City C1 parcels created in the three months, each counted once, classified by the plan in force on its route and day.
 
 | Words of the sentence | What the code must show |
 | --- | --- |
@@ -269,13 +276,13 @@ GROUP BY reason
 | each counted once | rows equal distinct parcels |
 | the plan in force | the highest version only |
 
-> **If you cannot say it in one sentence, the rate has no meaning yet.** The sentence also goes into the report, under the number.
+> **No sentence, no rate.** The sentence goes into the report, under the number.
 
 #### [day2#conclusion-survived-numbers-did-not] The conclusion survived. The numbers did not
 
 *After the repair*
 
-| Dammam, July to September 2026 | Short routes | Long routes | Gap | Counted |
+| City C1, July to September 2026 | Short routes | Long routes | Gap | Counted |
 | --- | --- | --- | --- | --- |
 | Assisted query, four errors | 81.4% | 70.3% | 11.1 points | 21,620 rows |
 | Corrected | 79.0% | 68.1% | 11.0 points | 22,082 parcels |
@@ -327,7 +334,7 @@ Find the seeded join and filter errors in an assisted analysis, and name the che
 - **The axis.** Where does it start? Is the scale the same for every series?
 - **The window.** Which periods are shown, and is each one complete?
 
-> **Read the code, not the picture.** An assistant's chart comes with the table and the plot call that made it: the encodings are written there.
+> **Read the code, not the picture:** the plot call states all three.
 
 #### [day2#same-data-two-charts] Same parcels, same weeks, opposite message
 
@@ -337,11 +344,11 @@ Figure: The assistant's chart: counts, an axis from 300, two partial weeks.
 
 Figure: Redrawn: rates, an axis from 0, complete weeks.
 
-#### [day2#count-or-rate] By count Riyadh is the problem. By rate it is Dammam
+#### [day2#count-or-rate] By count City C4 is the problem. By rate it is City C1
 
 *The measure*
 
-| Complete weeks since July | Riyadh | Dammam |
+| Complete weeks since July | City C4 | City C1 |
 | --- | --- | --- |
 | Late parcels per week | 847 | 464 |
 | Share of dispatched parcels late | 20.3% | 27.7% |
@@ -359,8 +366,8 @@ Figure: Redrawn: rates, an axis from 0, complete weeks.
 | --- | --- | --- |
 | Damaged parcels are the most common complaint, about half | *fails* | Late is first at 36%; damaged is 23% |
 | Most complaints are written in English | *fails* | 56% are in Arabic |
-| Madinah has the fewest complaints, so it needs the least attention | *fails* | Fewest by count, most per 1,000 parcels: 60.3 |
-| Late-delivery complaints from Dammam rose after June | holds | From 94 to 144 a month |
+| City C3 has the fewest complaints, so it needs the least attention | *fails* | Fewest by count, most per 1,000 parcels: 60.3 |
+| Late-delivery complaints from City C1 rose after June | holds | From 94 to 144 a month |
 | Arabic and English complaints raise the same issues | *fails* | Late is 40% of Arabic complaints, 32% of English |
 
 #### [day2#what-the-summary-was-written-from] The summary was written from the first 500 rows
@@ -390,21 +397,21 @@ The export is sorted by channel, email first.
 
 *Responsible use*
 
-- **Madinah.** Fewest complaints by count: 3,239. Most per 1,000 parcels: **60.3**, against 38 to 40 in the other three cities. The summary: "needs the least attention".
+- **City C3.** Fewest complaints by count: 3,239. Most per 1,000 parcels: **60.3**, against 38 to 40 in the other three cities. The summary: "needs the least attention".
 - **Customers who write in Arabic.** 56% of all complaints. Late delivery is 40% of what they raise, against 32% for English. The summary: "the same issues in the same proportions".
 
-> **A check for every summary.** Break the claim down by city and by language before it leaves your notebook. A group missing from the sample is a group the summary speaks for without having heard.
+> **Break every claim down by city and by language** before it leaves your notebook.
 
 #### [day2#check-claim] Which sentence needs a different query?
 
 *Checkpoint*
 
-**Question:** An assistant writes: "Refund complaints are rare in Jeddah (742 of 5,573), so cash on delivery works well there." What do you check?
+**Question:** An assistant writes: "Refund complaints are rare in City C2 (742 of 5,573), so cash on delivery works well there." What do you check?
 
-- A. That 742 of 5,573 is the right count for Jeddah
+- A. That 742 of 5,573 is the right count for City C2
 - B. The count, and refund complaints per 1,000 cash-on-delivery parcels by city
-- C. A further 500 complaint texts from Jeddah, read by the assistant
-- D. The share of refunds among Jeddah's complaints against other cities
+- C. A further 500 complaint texts from City C2, read by the assistant
+- D. The share of refunds among City C2's complaints against other cities
 
 #### [day2#lab-2-3] A chart and a summary against the data
 
@@ -434,13 +441,13 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 
 *Lab 2.4, measured*
 
-| Run | What it measured | Worst city | Dammam since July | Cities "worse" | Code like run 1 |
+| Run | What it measured | Worst city | City C1 since July | Cities "worse" | Code like run 1 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | D-2, dispatched parcels | Dammam | 72.3% | 1 | 1.00 |
-| 2 | D-2, delivered parcels | Dammam | 74.6% | 1 | 0.82 |
-| 3 | Late parcels per month | *Riyadh* | 2,042 a month | *4* | 0.37 |
-| 4 | The system flag | Dammam | 72.3% | *4* | 0.73 |
-| 5 | D-2, against April to June only | Dammam | 72.3% | 1 | 0.73 |
+| 1 | D-2, dispatched parcels | City C1 | 72.3% | 1 | 1.00 |
+| 2 | D-2, delivered parcels | City C1 | 74.6% | 1 | 0.82 |
+| 3 | Late parcels per month | *City C4* | 2,042 a month | *4* | 0.37 |
+| 4 | The system flag | City C1 | 72.3% | *4* | 0.73 |
+| 5 | D-2, against April to June only | City C1 | 72.3% | 1 | 0.73 |
 
 > **If you had asked once,** you would hold one of these five and would not know which.
 
@@ -448,11 +455,11 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 
 *Sources of variation*
 
-- **Sampling.** Each word is drawn from a distribution. Temperature widens or narrows it; few hosted models promise identical output even at zero.
-- **Room in the request.** "Worst" and "got worse" each allow several measures and baselines. The model picks one per run.
+- **Sampling.** Each word is drawn at random. Temperature widens or narrows the draw; even zero rarely gives identical output.
+- **Room in the request.** "Got worse" allows several measures and baselines. Each run picks one.
 - **A moving service.** A hosted model can be updated behind the same name. Next month's run is another run.
 
-> **You control the middle one.** A brief that fixes the measure and the baseline removes most of the spread in the table.
+> **You control the middle one.** A brief that fixes the measure and the baseline removes most of the spread.
 
 #### [day2#many-analysts-one-dataset] Twenty-nine teams, one data set, one question
 
@@ -462,7 +469,7 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 - **20 and 9** teams that found a significant effect, and teams that did not
 - **21** different combinations of covariates among 29 analyses
 
-> **The difference with an assistant.** A human analyst makes one set of choices and can be asked why. The assistant makes a new set on every run, silently.
+> **The difference:** an analyst can be asked why. The assistant makes new choices on every run, silently.
 
 #### [day2#which-conclusions-held] Report as found only what held in every run
 
@@ -470,8 +477,8 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 
 | Item | Value |
 | --- | --- |
-| Dammam got worse | 5 of 5 |
-| Dammam is the worst city since July | 4 of 5 |
+| City C1 got worse | 5 of 5 |
+| City C1 is the worst city since July | 4 of 5 |
 | No other city got worse | 3 of 5 |
 
 - **Held in every run.** Robust to the choices the assistant varies. Still to be verified once.
@@ -499,16 +506,16 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 - **What it cannot show.** An error every run shares: a column all five misread, a rule none was told.
 
 - **Record what was repeated.**
-  - The request and the context file, word for word
+  - The request and context file, word for word
   - The model's name and version
-  - Temperature, and a seed where the service supports one
-  - The number of runs, and all of them, not the best one
+  - Temperature, and a seed if supported
+  - Every run, not the best one
 
 #### [day2#check-five-same] Five runs agree. What do you know?
 
 *Checkpoint*
 
-**Question:** You send one request five times with the same settings. All five replies report 31.2% of Madinah's complaints about late delivery. What has been established?
+**Question:** You send one request five times with the same settings. All five replies report 31.2% of City C3's complaints about late delivery. What has been established?
 
 - A. That 31.2% is correct, since five independent runs agree
 - B. That any later run of the request will also give 31.2%
@@ -533,13 +540,13 @@ Repeat one request five times; tabulate differences in code, numbers and conclus
 
 *Day 2 recap*
 
-- **Recompute** from the definitions and the base table, without the assistant, then **reconcile** one cause per row.
-- **Count** rows and distinct keys after each join; **anti-join** the scope; **say** the denominator.
+- **Test** on a known case, **recompute** without the assistant, **reconcile** one cause per row.
+- **Count** rows after each join; **anti-join** the scope; **say** the denominator.
 
-- **Charts:** the measure, the axis, the window. **Summaries:** one query per claim, by city and by language.
-- **Ask five times:** report what held in every run, and trace what did not to a choice.
+- **Charts:** measure, axis, window. **Summaries:** one query per claim.
+- **Ask five times:** report only what held in every run.
 
-> **What the director can now be told.** The April jump was the definition. Dammam fell 7.4 points from July, on long routes. Whether the optimiser caused it is yours to judge.
+> **For the director:** the April jump was the definition. City C1 fell 7.4 points from July, on long routes.
 
 #### [day2#next] Reproduce and disclose
 

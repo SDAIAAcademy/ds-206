@@ -15,11 +15,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import hudhud as U  # noqa: E402
+import courier as U  # noqa: E402
 
 START, END = "<!-- headline -->", "<!-- /headline -->"
 FILES = ["README.md", "brief.md", "AGENTS.md", "run_log.jsonl", "headline.json", "notes.md", "variability.md",
-         "data_handling.md", "rerun_log.md"]
+         "data_handling.md", "data_dictionary.md", "rerun_log.md"]
+ABSOLUTE = re.compile(r"((?<![A-Za-z])[A-Za-z]:[\\/]|(?<![\w.])/(?:Users|home|mnt|tmp|data)/|~/)")
 
 
 def read_log(pkg: Path) -> list[dict]:
@@ -86,6 +87,9 @@ def check(pkg: Path) -> int:
         problems.append("README.md has no section '## Method and disclosure'")
     elif log:
         problems += [f"disclosure: {p}" for p in U.disclosure_check(para, log)]
+    for f in ("run_log.jsonl", "config.json"):
+        if (pkg / f).exists() and ABSOLUTE.search((pkg / f).read_text(encoding="utf-8")):
+            problems.append(f"{f} names a path on your own computer: make every path relative to the package")
     transcripts = [p for p in (pkg / "transcripts").glob("*") if p.name != "README.md"] if (pkg / "transcripts").exists() else []
     if not transcripts:
         problems.append("transcripts/ holds no transcript")
@@ -103,8 +107,16 @@ def rerun(pkg: Path) -> int:
              "| Step | Same data | Logged headline | Rerun headline | Same |", "|---|---|---|---|---|"]
     heads = {}
     for rec in log:
-        out = U.run_reply(U.reply_from(rec), con)
-        same_data = all(U.fingerprint(con, t) == f for t, f in (rec.get("data") or {}).items())
+        data = rec.get("data") or {}
+        if data and all(isinstance(f, dict) and "file" in f for f in data.values()):
+            try:                                   # frozen inputs: open the files the log names, checksums first
+                c, same_data = U.open_frozen(data, pkg), True
+            except (OSError, ValueError) as e:
+                c, same_data = None, False
+                print(f"  step {rec.get('step')!r}: {e}")
+        else:                                      # a fingerprint of a course table
+            c, same_data = con, all(U.fingerprint(con, t) == f for t, f in data.items())
+        out = U.run_reply(U.reply_from(rec), c) if c is not None else U.Outcome(error="the frozen inputs did not open")
         heads[rec["step"]] = out.headline
         lines.append(f"| {rec['step']} | {'yes' if same_data else 'NO'} | {rec.get('headline')} | {out.headline if not out.error else 'ERROR ' + out.error} | "
                      f"{'yes' if out.headline == rec.get('headline') else 'NO'} |")
