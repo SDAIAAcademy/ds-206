@@ -23,9 +23,9 @@ folder hold the code. All figures were computed on the course's own synthetic da
 
 ## Day 2
 
-- **2.1** The known case: of seven Dammam parcels, by hand 2 of 5 dispatched third-quarter parcels are on time
+- **2.1** The known case: of seven City C1 parcels, by hand 2 of 5 dispatched third-quarter parcels are on time
   (0.40); the assistant's code returns 0.75 (3 of 4: it reads scan times in UTC and drops the failed parcel).
-  Dammam by quarter, recomputed: 0.7962, 0.8003, 0.7967, 0.7226. The assistant's series:
+  City C1 by quarter, recomputed: 0.7962, 0.8003, 0.7967, 0.7226. The assistant's series:
   0.8688, 0.8710, 0.8707, 0.8428. The bridge for the last quarter: definition -9.54 points, test
   shipments +0.04, undelivered parcels -2.31, duplicated scans -0.21.
 - **2.2** Rows after each stage: 21,158, 22,699, 23,778, 21,620. Four errors: a fan-out on plan
@@ -33,12 +33,12 @@ folder hold the code. All figures were computed on the course's own synthetic da
   drops parcels with no plan. Of 22,082 parcels in scope, 994, 688 and 236 are lost at three points.
   Corrected: short routes 0.7902 (8,462 parcels), long routes 0.6805 (13,620). The assistant reported
   0.8139 and 0.7026.
-- **2.3** Late parcels per week: Riyadh 847, Dammam 464. Late rates: Riyadh 0.203, Dammam 0.277. The
+- **2.3** Late parcels per week: City C4 847, City C1 464. Late rates: City C4 0.203, City C1 0.277. The
   chart plots counts. Complaints: late delivery 7,288 (36%), damaged 4,516 (23%), Arabic 11,177 (56%).
   The summary read the first 500 rows of an export sorted by channel: all email, 92% English, 51%
-  damaged. Madinah has 60.3 complaints per 1,000 parcels against 38.2 to 39.9 elsewhere. Late
-  complaints from Dammam rise from 94 to 144 a month.
-- **2.4** Five runs: the measure differs between runs; the worst city is Dammam in four runs and Riyadh
+  damaged. City C3 has 60.3 complaints per 1,000 parcels against 38.2 to 39.9 elsewhere. Late
+  complaints from City C1 rise from 94 to 144 a month.
+- **2.4** Five runs: the measure differs between runs; the worst city is City C1 in four runs and City C4
   in one, the run that counted parcels. Code similarity to the first run: 1.00, 0.82, 0.37, 0.73, 0.73.
   The variability table states which conclusions held in every run.
 

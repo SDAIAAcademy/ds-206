@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Two days of work now exist only in your notebooks: a checked finding about Dammam, four seeded errors found, a variability table. Ask: if you were away next week, could a colleague defend the Dammam number to the board from what you left behind? Today builds what you would have to leave: a data-handling table, a log, a package a peer can rerun, and a disclosure. The last lab ends with your capstone question chosen.</p></aside>
+  <aside class="notes"><p>Two days of work now exist only in your notebooks: a checked finding about City C1, four seeded errors found, a variability table. Ask: if you were away next week, could a colleague defend the City C1 number to the board from what you left behind? Today builds what you would have to leave: a data-handling table, a log, a package a peer can rerun, and a disclosure. The last lab ends with your capstone question chosen.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -8,7 +8,7 @@
   <div class="kicker">Review · Day 2</div>
   <h2>Which check finds which error?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">An assisted query reports 91% on time for Madinah in September. Its last line filters <code>created_at BETWEEN '2026-09-01' AND '2026-09-30'</code>. Which check shows what that filter did?</p>
+    <p class="lead">An assisted query reports 91% on time for City C3 in September. Its last line filters <code>created_at BETWEEN '2026-09-01' AND '2026-09-30'</code>. Which check shows what that filter did?</p>
     <div class="opts">
       <div class="opt" data-ok>An anti-join of the September scope against the query's rows</div>
       <div class="opt" data-why="Rows against distinct keys finds rows that were multiplied; this filter removed rows and multiplied none">Rows against distinct parcels after each join</div>
@@ -32,12 +32,12 @@
     <table class="t small">
       <tr><th>Register</th><th>Runs on</th><th>Rows up to</th></tr>
       <tr><td>A-1 hosted, under contract</td><td>the provider, in the Kingdom</td><td>Public</td></tr>
-      <tr><td>A-2 local</td><td>Hudhud's machines</td><td>Restricted</td></tr>
+      <tr><td>A-2 local</td><td>The courier company's machines</td><td>Restricted</td></tr>
       <tr><td>Anything else</td><td>unknown</td><td><em>nothing, not even a schema</em></td></tr>
     </table>
   </div>
   <div class="callout warn mt"><b>Approval is of a service, not a model.</b> The same model under a personal account is not A-1.</div>
-  <aside class="notes"><p>One minute of recap; FN-106 is not taught again. The national guidelines for government say not to enter data classified Restricted or higher into generative AI tools; Hudhud, a private company in the case, adopts that reading for anything that leaves it. The register is the fictional company's own and says so: the data protection officer and the security team approve a service for a level after reading where it runs, what the provider may do with submitted content (A-1: no training on it, deletion after 30 days) and how requests are logged. The analyst does not approve tools and does not classify tables: the owner sets the level (a table takes its most sensitive column; an unclassified table is Restricted until its owner decides), the analyst routes and records. Rule P-9: a personal chat account, a browser extension or a trial of a new tool receives nothing, because none of those three checks was made. All course data is synthetic and describes nobody; in this session it is treated as if it were real. Sources: Generative AI Guidelines for Government (SDAIA); Data Classification Policy (NDMO).</p></aside>
+  <aside class="notes"><p>One minute of recap; FN-106 is not taught again. The national guidelines for government say not to enter data classified Restricted or higher into generative AI tools; the courier company (the case organisation, a private company) adopts that reading for anything that leaves it. The register is the fictional company's own and says so: the data protection officer and the security team approve a service for a level after reading where it runs, what the provider may do with submitted content (A-1: no training on it, deletion after 30 days) and how requests are logged. The analyst does not approve tools and does not classify tables: the owner sets the level (a table takes its most sensitive column; an unclassified table is Restricted until its owner decides), the analyst routes and records. Rule P-9: a personal chat account, a browser extension or a trial of a new tool receives nothing, because none of those three checks was made. All course data is synthetic and describes nobody; in this session it is treated as if it were real. Sources: Generative AI Guidelines for Government (SDAIA); Data Classification Policy (NDMO).</p></aside>
 </section>
 
 <section class="slide" id="the-data-handling-table" data-lo="LO5" data-label="Handling table">
@@ -118,7 +118,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>What may each assistant receive?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">You want an assistant to help explain why split-shift drivers have more failed deliveries. Under Hudhud's policy and register, what may you send, and where?</p>
+    <p class="lead">You want an assistant to help explain why split-shift drivers have more failed deliveries. Under the courier company's policy and register, what may you send, and where?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes pseudonymous ids make rows Public: driver_shifts holds a person's working hours and stays Restricted">Rows of driver_shifts, since driver_id is not a name</div>
       <div class="opt" data-why="A sample is rows: P-5 allows names of columns, not example values of a Restricted table">Twenty sample rows of deliveries joined to shifts</div>
@@ -201,7 +201,7 @@
           "customers": {"file": "inputs/customers.parquet", "rows": 3005, "sha256": "bd32d5424335cb71"}},
  "headline": {"on_time_rate": 0.7942},
  "verified_by": "three acceptance checks passed (3 of 3): total, months, rates"}</code></pre>
-  <aside class="notes"><p>The model line shows what a live run records; with the recorded replies of the lab it reads rafiq-recorded-1, the name the course gives its scripted replies, so that nobody mistakes them for a product's output. Model names and free tiers change: this one was listed on the day the course was written, and the labs README says how to choose another. The settings are also what makes yesterday's variability table repeatable.</p></aside>
+  <aside class="notes"><p>The model line shows what a live run records; with the recorded replies of the lab it reads recorded-assistant-1, the name the course gives its scripted replies, so that nobody mistakes them for a product's output. Model names and free tiers change: this one was listed on the day the course was written, and the labs README says how to choose another. The settings are also what makes yesterday's variability table repeatable.</p></aside>
 </section>
 
 <section class="slide" id="rerun-from-the-line-alone" data-lo="LO6" data-label="Proving the log">
@@ -297,15 +297,15 @@
   <aside class="notes"><p>Rerunning forwards, step by step, answers "does the log run?". Tracing backwards from the README answers "does the report come from the log?". They are different questions, and the lab's package passes the first and fails the second.</p></aside>
 </section>
 
-<section class="slide" id="the-rerun-of-the-dammam-package" data-lo="LO6" data-label="The rerun">
+<section class="slide" id="the-rerun-of-the-c1-package" data-lo="LO6" data-label="The rerun">
   <div class="kicker">Lab 3.3, measured</div>
   <h2>Three steps rerun. Two of four numbers are reproduced</h2>
   <table class="t">
     <tr><th>Headline number in the README</th><th class="num">Claimed</th><th class="num">Rerun</th><th>Status</th></tr>
-    <tr><td>Dammam on-time rate, third quarter of 2026</td><td class="num">72.26%</td><td class="num">72.26%</td><td>matched</td></tr>
-    <tr><td>Dammam on-time rate, second quarter of 2026</td><td class="num">79.67%</td><td class="num">79.67%</td><td>matched</td></tr>
+    <tr><td>City C1 on-time rate, third quarter of 2026</td><td class="num">72.26%</td><td class="num">72.26%</td><td>matched</td></tr>
+    <tr><td>City C1 on-time rate, second quarter of 2026</td><td class="num">79.67%</td><td class="num">79.67%</td><td>matched</td></tr>
     <tr><td>On-time rate on long routes, July to September</td><td class="num">68.41%</td><td class="num">68.05%</td><td><em>drifted</em></td></tr>
-    <tr><td>Late complaints from Dammam per month since July</td><td class="num">144</td><td class="num"></td><td><em>no step</em></td></tr>
+    <tr><td>Late complaints from City C1 per month since July</td><td class="num">144</td><td class="num"></td><td><em>no step</em></td></tr>
   </table>
   <div class="callout warn mt"><b>All three logged steps reran to their logged headline, on data with matching fingerprints.</b> The package is still not reproduced: readers quote the README.</div>
   <aside class="notes"><p>The package is built by the course from real runs, with two things planted in its README: a long-route rate typed from an earlier version of the query (0.6841 against the log's 0.6805) and a complaints number that no logged step produces. A third finding is in the log itself: the chart step has no verification recorded, which the next session's disclosure has to deal with. The room will want to pass the 144: Lab 2.3 found the same value. It still fails, because a peer can confirm only what can be rerun, and next quarter it will silently stay 144. No step, no pass; the stretch writes the step.</p></aside>
@@ -335,7 +335,7 @@
   <h2>A path must work on the peer's computer, not only on yours</h2>
   <table class="t small">
     <tr><th>Input</th><th>Path in the package</th><th>On the peer's computer</th></tr>
-    <tr><td>deliveries</td><td><code>D:/ops-share/hudhud/exports/…</code></td><td><em>fails: a drive on the author's machine</em></td></tr>
+    <tr><td>deliveries</td><td><code>D:/ops-share/courier/exports/…</code></td><td><em>fails: a drive on the author's machine</em></td></tr>
     <tr><td>customers</td><td><code>inputs/customers_2026-10-12.parquet</code></td><td>opens</td></tr>
     <tr><td>route_plans</td><td><code>../../shared/route_plans_….parquet</code></td><td><em>fails: outside the package</em></td></tr>
   </table>
@@ -380,7 +380,7 @@
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>AI-off: a rerun follows the log and asks nothing of an assistant. The package is supplied in data/packages/dammam_q3, built by the course from real runs. Expected: three steps rerun with matching fingerprints; statuses matched, matched, drifted, no step. If a participant's fingerprints do not match, their tables were built by an older generator: delete labs/artifacts and rerun the first cell. The note of this lab is the peer's rerun log.</p></aside>
+  <aside class="notes"><p>AI-off: a rerun follows the log and asks nothing of an assistant. The package is supplied in data/packages/c1_q3, built by the course from real runs. Expected: three steps rerun with matching fingerprints; statuses matched, matched, drifted, no step. If a participant's fingerprints do not match, their tables were built by an older generator: delete labs/artifacts and rerun the first cell. The note of this lab is the peer's rerun log.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -443,8 +443,8 @@
   <div class="kicker">The reference paragraph</div>
   <h2>A paragraph the log supports</h2>
   <div class="prompt" data-tool="Method and disclosure">
-    <span class="seg c-teal">Three steps of this analysis were drafted by an AI coding assistant (rafiq-recorded-1, temperature 0.2):</span>
-    <span class="seg c-cyan">the quarterly on-time rate for Dammam, the comparison of long and short routes, and the weekly chart.</span>
+    <span class="seg c-teal">Three steps of this analysis were drafted by an AI coding assistant (recorded-assistant-1, temperature 0.2):</span>
+    <span class="seg c-cyan">the quarterly on-time rate for City C1, the comparison of long and short routes, and the weekly chart.</span>
     <span class="seg c-purple">The assistant was shown table and column names only; no rows and no personal data left the notebook.</span>
     <span class="seg c-amber">The quarterly rate was recomputed in SQL without the assistant and reconciled; the route comparison was checked with row counts, an anti-join and a stated denominator. The weekly chart was not independently verified and is illustrative.</span>
     <span class="seg c-coral">The definition of on time, the reading of the results and the recommendation are the analyst's, who is accountable for every number in this report.</span>
@@ -480,7 +480,7 @@
       <div class="card c-coral flat"><h4>Smaller and verified</h4><p class="small mb0">beats larger and unchecked. Verification is 30 of 100.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The six questions are in labs/capstone/questions.json with the tables each needs; none was answered in the course. A participant may propose their own question about the Hudhud data, which you approve in the lab. Do not hint at the answers: at least one of the six has a null result, and an honest null result, verified, is a full-marks finding.</p></aside>
+  <aside class="notes"><p>The six questions are in labs/capstone/questions.json with the tables each needs; none was answered in the course. A participant may propose their own question about the courier company's data, which you approve in the lab. Do not hint at the answers: at least one of the six has a null result, and an honest null result, verified, is a full-marks finding.</p></aside>
 </section>
 
 <section class="slide" id="check-disclosure" data-lo="LO6">
@@ -500,7 +500,7 @@
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>AI-full for drafting; the paragraph is signed by the participant. The lab uses the supplied package log, so it does not need Lab 3.3. Expected: three assisted steps, two verified; the found draft fails on eight points; the participant's paragraph passes the checker in 60 to 150 words. Approve own questions during task 4: they must be answerable from the Hudhud tables in two hours and have one rate with a clear denominator. Every participant leaves with artifacts/capstone/choice.json.</p></aside>
+  <aside class="notes"><p>AI-full for drafting; the paragraph is signed by the participant. The lab uses the supplied package log, so it does not need Lab 3.3. Expected: three assisted steps, two verified; the found draft fails on eight points; the participant's paragraph passes the checker in 60 to 150 words. Approve own questions during task 4: they must be answerable from the tables of the courier company in two hours and have one rate with a clear denominator. Every participant leaves with artifacts/capstone/choice.json.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->

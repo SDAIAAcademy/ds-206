@@ -3,8 +3,8 @@
 #
 # Day 1 · Session 1 (What assistants get wrong in analysis) · 25 min.
 #
-# The operations director of Hudhud Parcel wants one number. You give Rafiq, the notebook
-# assistant, a one-line request, run what it writes, and list every choice it made for you. Then you test
+# The operations director of a fictional courier company (the case organisation) wants one number. You
+# give the notebook assistant a one-line request, run what it writes, and list every choice it made for you. Then you test
 # three of those choices with one query each and see how far the number moves.
 #
 # **AI policy for this lab:** AI-full. The assistant is the subject.
@@ -33,7 +33,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -196,7 +196,7 @@ note = U.note("1.1", **parts)
 #
 # 1. That the code is valid SQL. Nothing about whether it answers the question that was meant.
 # 2. The definition: the flag mixes a lenient rule and a strict one, and D-1 against D-2 is about ten points.
-# 3. The duplicated rows are not spread evenly: they sit in Jeddah in March and April, and failed parcels
+# 3. The duplicated rows are not spread evenly: they sit in City C2 in March and April, and failed parcels
 #    have no delivered scan at all, so the join changed which parcels were counted, not only how many.
 #
 # </details>

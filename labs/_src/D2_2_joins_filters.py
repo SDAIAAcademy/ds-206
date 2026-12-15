@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 2 (Joins, filters and denominators) · 25 min.
 #
-# Rafiq compared long routes with short ones in Dammam for July to September 2026. Its query has four
+# The assistant compared long routes with short ones in City C1 for July to September 2026. Its query has four
 # seeded errors: two in joins, two in filters. You find them with three checks: row counts around each
 # join, an anti-join against the scope, and the denominator said aloud.
 #
@@ -34,7 +34,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -52,8 +52,8 @@ print("parcels in the comparison:", int(out.headline["parcels"]))
 # %% [markdown]
 # ## 2 · Count rows before and after each join
 #
-# The scope sentence is: *Dammam parcels created from 1 July to 30 September 2026, dispatched, no test
-# shipments.* One row must be one parcel at every stage. The pieces of Rafiq's query are below.
+# The scope sentence is: *City C1 parcels created from 1 July to 30 September 2026, dispatched, no test
+# shipments.* One row must be one parcel at every stage. The pieces of the assistant's query are below.
 #
 # ✏️ **Exercise** · `profile(sql)` takes a query that returns `delivery_id` and returns
 # `(rows, distinct_parcels)`.
@@ -62,10 +62,10 @@ print("parcels in the comparison:", int(out.headline["parcels"]))
 FROM = "FROM deliveries d JOIN customers c ON c.customer_id = d.customer_id"
 PLANS = "JOIN route_plans p ON p.hub_id = d.hub_id AND p.plan_date = d.route_date AND p.route_id = d.route_id"
 SHIFTS = "LEFT JOIN driver_shifts s ON s.driver_id = d.driver_id AND s.shift_date = d.route_date"
-WHERE = ("WHERE d.city = 'Dammam' AND c.segment <> 'TEST' "
+WHERE = ("WHERE d.city = 'City C1' AND c.segment <> 'TEST' "
          "AND d.created_at BETWEEN '2026-07-01' AND '2026-09-30' AND d.status = 'delivered'")
 STAGES = {
-    "deliveries, Rafiq's filters": f"SELECT d.delivery_id {FROM} {WHERE}",
+    "deliveries, the assistant's filters": f"SELECT d.delivery_id {FROM} {WHERE}",
     "+ join route_plans": f"SELECT d.delivery_id {FROM} {PLANS} {WHERE}",
     "+ left join driver_shifts": f"SELECT d.delivery_id {FROM} {PLANS} {SHIFTS} {WHERE}",
     "+ AND s.hours >= 8": f"SELECT d.delivery_id {FROM} {PLANS} {SHIFTS} {WHERE} AND s.hours >= 8",
@@ -99,14 +99,14 @@ U.check(stages.parcels[3] < stages.parcels[2], f"the filter on the shift table r
 # ## 3 · Find the rows each filter dropped
 #
 # An anti-join answers "which parcels of the scope are not in the result?". The scope is written from the
-# sentence, not from Rafiq's filters.
+# sentence, not from the assistant's filters.
 #
 # ✏️ **Exercise** · Return a table `reason`, `parcels`: the parcels of `SCOPE` that are missing from
-# Rafiq's joined rows (`J`), with the reason given by the `REASON` expression.
+# The assistant's joined rows (`J`), with the reason given by the `REASON` expression.
 
 # %%
 SCOPE = f"""SELECT d.* {FROM}
-            WHERE d.city = 'Dammam' AND c.segment <> 'TEST' AND d.status <> 'cancelled'
+            WHERE d.city = 'City C1' AND c.segment <> 'TEST' AND d.status <> 'cancelled'
               AND d.created_at >= DATE '2026-07-01' AND d.created_at < DATE '2026-10-01'"""
 J = STAGES["+ AND s.hours >= 8"]
 REASON = """CASE WHEN status <> 'delivered' THEN 'never delivered: failed or returned'
@@ -133,16 +133,16 @@ except NotImplementedError:
 U.keep("lab_2_2_dropped.json", lost.to_dict("records"))
 print(lost.to_string(index=False))
 in_scope = int(U.one(con, f"SELECT COUNT(*) FROM ({SCOPE})"))
-print(f"\nscope: {in_scope:,} parcels; missing from Rafiq's rows: {int(lost.parcels.sum()):,}")
+print(f"\nscope: {in_scope:,} parcels; missing from the assistant's rows: {int(lost.parcels.sum()):,}")
 U.check(set(lost.reason) == {"never delivered: failed or returned", "created on the last day", "driver on a split shift"},
         "three kinds of parcel were dropped (errors 2, 3 and 4)")
-U.check(in_scope == U.reference("dammam_q3_long_short")["long"][0] + U.reference("dammam_q3_long_short")["short"][0],
+U.check(in_scope == U.reference("c1_q3_long_short")["long"][0] + U.reference("c1_q3_long_short")["short"][0],
         "your scope has the planted number of parcels")
 
 # %% [markdown]
 # ## 4 · State the denominator and recompute
 #
-# The denominator sentence: *dispatched Dammam parcels created in the three months, each counted once,
+# The denominator sentence: *dispatched City C1 parcels created in the three months, each counted once,
 # classified by the plan in force (the highest version) on its route and day.*
 #
 # ✏️ **Exercise** · Return `long_route`, `parcels`, `on_time_rate` for that sentence. `QUALIFY` keeps the
@@ -169,14 +169,14 @@ try:
 except NotImplementedError:
     fixed = pd.DataFrame(U.load("reference/lab_2_2_fixed.json"))
 U.keep("lab_2_2_fixed.json", fixed.to_dict("records"))
-both = pd.DataFrame({"route": ["short", "long"], "rafiq_parcels": out.result.parcels.astype(int), "rafiq_rate": out.result.on_time_rate.round(4),
+both = pd.DataFrame({"route": ["short", "long"], "assistant_parcels": out.result.parcels.astype(int), "assistant_rate": out.result.on_time_rate.round(4),
                      "parcels": fixed.parcels.astype(int), "on_time_rate": fixed.on_time_rate.round(4)})
 print(both.to_string(index=False))
-planted = U.reference("dammam_q3_long_short")
+planted = U.reference("c1_q3_long_short")
 U.check(int(fixed.parcels.sum()) == in_scope, "every parcel of the scope is counted once")
 U.check(abs(fixed.on_time_rate[1] - planted["long"][1]) < 1e-4 and abs(fixed.on_time_rate[0] - planted["short"][1]) < 1e-4,
         "both corrected rates equal the planted answers")
-print(f"\ngap long against short: Rafiq {(out.headline['short'] - out.headline['long']) * 100:.1f} points, corrected {(fixed.on_time_rate[0] - fixed.on_time_rate[1]) * 100:.1f} points")
+print(f"\ngap long against short: the assistant {(out.headline['short'] - out.headline['long']) * 100:.1f} points, corrected {(fixed.on_time_rate[0] - fixed.on_time_rate[1]) * 100:.1f} points")
 
 # %% [markdown]
 # **Look at** what survived. The conclusion did: long routes are on time about eleven points less often.
@@ -194,7 +194,7 @@ print(f"\ngap long against short: Rafiq {(out.headline['short'] - out.headline['
 def my_note():
     # BEGIN SOLUTION
     return dict(
-        produced=f"A SQL comparison of long and short routes in Dammam: {out.headline['long']:.4f} against {out.headline['short']:.4f} on {int(out.headline['parcels']):,} rows that it counted as parcels.",
+        produced=f"A SQL comparison of long and short routes in City C1: {out.headline['long']:.4f} against {out.headline['short']:.4f} on {int(out.headline['parcels']):,} rows that it counted as parcels.",
         checked="Row counts before and after each join, an anti-join of the scope against the joined rows, and the denominator written as a sentence and recomputed.",
         wrong=(f"Four errors. 1 plan versions fan out the join (row count). 2 a filter on driver_shifts made the left join inner and dropped split-shift drivers (row count, anti-join). "
                f"3 BETWEEN dropped the last day (anti-join). 4 delivered-only dropped failed parcels (anti-join, denominator). Corrected: {fixed.on_time_rate[1]:.4f} against {fixed.on_time_rate[0]:.4f} on {in_scope:,} parcels."),
@@ -211,14 +211,14 @@ note = U.note("2.2", **parts)
 # %% [markdown]
 # ## ✱ Stretch
 #
-# Repair Rafiq's query in place, changing as little as you can, until it returns the corrected table.
+# Repair the assistant's query in place, changing as little as you can, until it returns the corrected table.
 # Which of the four repairs changed the rates most?
 #
 # ## Check yourself
 #
 # 1. Which single check finds a fan-out fastest?
 # 2. `BETWEEN '2026-07-01' AND '2026-09-30'` on a timestamp: what is lost?
-# 3. Rafiq's conclusion was right. Why does the note still list four errors?
+# 3. The assistant's conclusion was right. Why does the note still list four errors?
 #
 # <details><summary>Answers</summary>
 #
@@ -231,4 +231,4 @@ note = U.note("2.2", **parts)
 #
 # ## Carry forward
 #
-# Long routes go with late parcels in Dammam. Whether the optimiser causes it is step 7 of the plan: kept.
+# Long routes go with late parcels in City C1. Whether the optimiser causes it is step 7 of the plan: kept.

@@ -24,11 +24,11 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="two-stories-one-city" data-lo="LO3" data-label="Two stories">
-  <div class="kicker">Dammam, by quarter</div>
+  <div class="kicker">City C1, by quarter</div>
   <h2>Two analyses of one city tell two stories</h2>
   <table class="t">
-    <tr><th>On-time rate, Dammam</th><th class="num">2025 Q4</th><th class="num">2026 Q1</th><th class="num">2026 Q2</th><th class="num">2026 Q3</th><th>The story</th></tr>
-    <tr><td>Rafiq, in pandas</td><td class="num">86.9%</td><td class="num">87.1%</td><td class="num">87.1%</td><td class="num">84.3%</td><td>"Steady, a dip of under three points"</td></tr>
+    <tr><th>On-time rate, City C1</th><th class="num">2025 Q4</th><th class="num">2026 Q1</th><th class="num">2026 Q2</th><th class="num">2026 Q3</th><th>The story</th></tr>
+    <tr><td>The assistant, in pandas</td><td class="num">86.9%</td><td class="num">87.1%</td><td class="num">87.1%</td><td class="num">84.3%</td><td>"Steady, a dip of under three points"</td></tr>
     <tr class="hl"><td>You, in SQL from the definitions</td><td class="num">79.6%</td><td class="num">80.0%</td><td class="num">79.7%</td><td class="num">72.3%</td><td>A fall of 7.4 points</td></tr>
   </table>
   <div class="callout warn mt"><b>Two numbers that differ are not yet a finding.</b> One of them is wrong, or both are. Until the gap is explained you do not know which.</div>
@@ -53,7 +53,7 @@
   <h2>Run the assistant's code on a case whose answer you know</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Seven Dammam parcels, promised by <time>18:00</time></th><th>D-2</th></tr>
+      <tr><th>Seven City C1 parcels, promised by <time>18:00</time></th><th>D-2</th></tr>
       <tr><td>1 and 2: delivered at <time>17:00</time> and <time>18:00</time></td><td>on time</td></tr>
       <tr><td>3 and 4: delivered two and five hours late</td><td>late</td></tr>
       <tr><td>5: failed, never delivered</td><td>late</td></tr>
@@ -76,8 +76,8 @@
   <h2>Reconcile the gap one cause per row, until nothing is left</h2>
   <div class="cols cols-32">
     <table class="t small">
-      <tr><th>Dammam, third quarter of 2026</th><th class="num">On-time rate</th><th class="num">Change</th></tr>
-      <tr><td>Rafiq's method</td><td class="num">84.28%</td><td class="num"></td></tr>
+      <tr><th>City C1, third quarter of 2026</th><th class="num">On-time rate</th><th class="num">Change</th></tr>
+      <tr><td>The assistant's method</td><td class="num">84.28%</td><td class="num"></td></tr>
       <tr><td>+ compare in local time, not UTC</td><td class="num">74.73%</td><td class="num"><em>−9.54</em></td></tr>
       <tr><td>+ quarter of <code>created_at</code>, not of the scan</td><td class="num">74.78%</td><td class="num">+0.04</td></tr>
       <tr><td>+ every dispatched parcel, undelivered ones late</td><td class="num">72.46%</td><td class="num"><em>−2.31</em></td></tr>
@@ -99,12 +99,12 @@
   <h2>One time-zone error hid the one thing the director needed</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="stat"><div class="big">−7.4 points</div><div class="lbl">Dammam's on-time rate from the second to the third quarter of 2026, under D-2</div></div>
+      <div class="stat"><div class="big">−7.4 points</div><div class="lbl">City C1's on-time rate from the second to the third quarter of 2026, under D-2</div></div>
       <div class="stat"><div class="big">−2.8 points</div><div class="lbl">the same change in the assisted analysis</div></div>
     </div>
     <div class="stack">
       <div class="card c-coral flat"><h4>The mechanism</h4><p class="small mb0">A UTC scan time compared with a local promise makes every parcel delivered up to three hours after the cut-off look on time.</p></div>
-      <div class="card c-purple flat"><h4>The coincidence</h4><p class="small mb0">Dammam's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.</p></div>
+      <div class="card c-purple flat"><h4>The coincidence</h4><p class="small mb0">City C1's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Errors are not noise that averages out. This one removed precisely the signal, because the error and the real effect live in the same three hours. It also lifted every quarter by seven points, which nobody would have questioned: 87% looks like a healthy operation. FN-104 taught the UTC conversion; the point here is that the assistant's sentence said "compared the scan time with the promised time" and that sounded complete.</p></aside>
@@ -126,20 +126,20 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which recomputation is independent?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">An assistant reports 3.1 failed parcels per 100 dispatched in Jeddah, from a query that joins deliveries to scans. Which second path tells you most?</p>
+    <p class="lead">An assistant reports 3.1 failed parcels per 100 dispatched in City C2, from a query that joins deliveries to scans. Which second path tells you most?</p>
     <div class="opts">
       <div class="opt" data-why="Translating the same query keeps its join and its filters: both versions will agree, right or wrong">Rewriting the same query in pandas and comparing</div>
       <div class="opt" data-why="The assistant's review shares its own reading of the tables; agreement with itself is not evidence">Asking the assistant to review its query for mistakes</div>
       <div class="opt" data-ok>Counting failed and dispatched parcels from deliveries alone, by status</div>
-      <div class="opt" data-why="A different period answers a different question: a matching rate elsewhere says nothing about this number">Running the same query for Riyadh and checking it is similar</div>
+      <div class="opt" data-why="A different period answers a different question: a matching rate elsewhere says nothing about this number">Running the same query for City C4 and checking it is similar</div>
     </div>
     <div class="callout tip why"><b>Why.</b> It starts from the base table and the definition and shares neither the join nor the filters of the first path.</div>
   </div>
-  <aside class="notes"><p>Answer: the count from deliveries alone. Jeddah was chosen on purpose: its scans were uploaded twice in March and April, so the join in the first path is exactly where the error would be. If the room likes the pandas rewrite, ask what would differ between the two versions.</p></aside>
+  <aside class="notes"><p>Answer: the count from deliveries alone. City C2 was chosen on purpose: its scans were uploaded twice in March and April, so the join in the first path is exactly where the error would be. If the room likes the pandas rewrite, ask what would differ between the two versions.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>AI-off for task 2. Walk the room: anyone copying lines from the reply into their own query has missed the point; ask them to close it. Expected: Rafiq 0.8428, the SQL 0.7226 (equal to the planted answer), a bridge of four steps that sums to 12.0 points. Common problem: the quarter label must be written as 2026Q3 to match the planted answers; the task text says so. The lab starts from a recorded reply and needs nothing from Day 1.</p></aside>
+  <aside class="notes"><p>AI-off for task 2. Walk the room: anyone copying lines from the reply into their own query has missed the point; ask them to close it. Expected: the assistant 0.8428, the SQL 0.7226 (equal to the planted answer), a bridge of four steps that sums to 12.0 points. Common problem: the quarter label must be written as 2026Q3 to match the planted answers; the task text says so. The lab starts from a recorded reply and needs nothing from Day 1.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -202,7 +202,7 @@ JOIN plan p
     <pre class="code s" data-file="From the assisted query"><code class="language-sql">LEFT JOIN driver_shifts s
   ON s.driver_id = d.driver_id
  AND s.shift_date = d.route_date
-WHERE d.city = 'Dammam'
+WHERE d.city = 'City C1'
   AND d.status = 'delivered'
   <span class="hl-line">AND s.hours &gt;= 8</span></code></pre>
     <div class="stack">
@@ -234,14 +234,14 @@ GROUP BY reason</code></pre>
       <tr class="hl"><td>Of 22,082 in scope</td><td class="num">1,918</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The scope is written from the sentence of the request (Dammam parcels created from 1 July to 30 September, dispatched, no tests), never from the other query's filters. The 236 are the last day: a BETWEEN on a timestamp ends at midnight at the start of 30 September. Here a left join with IS NULL is used correctly, on purpose: it is the same construction as on the previous slide, pointed the right way.</p></aside>
+  <aside class="notes"><p>The scope is written from the sentence of the request (City C1 parcels created from 1 July to 30 September, dispatched, no tests), never from the other query's filters. The 236 are the last day: a BETWEEN on a timestamp ends at midnight at the start of 30 September. Here a left join with IS NULL is used correctly, on purpose: it is the same construction as on the previous slide, pointed the right way.</p></aside>
 </section>
 
 <section class="slide" id="say-the-denominator" data-lo="LO3" data-label="Denominator">
   <div class="kicker">Check 3</div>
   <h2>Say the denominator as a sentence, then test the code against it</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The sentence</h4><p class="mb0">Dispatched Dammam parcels created in the three months, each counted once, classified by the plan in force on its route and day.</p></div>
+    <div class="card c-teal"><h4>The sentence</h4><p class="mb0">Dispatched City C1 parcels created in the three months, each counted once, classified by the plan in force on its route and day.</p></div>
     <table class="t small">
       <tr><th>Words of the sentence</th><th>What the code must show</th></tr>
       <tr><td>dispatched</td><td>delivered, failed and returned; not cancelled</td></tr>
@@ -258,7 +258,7 @@ GROUP BY reason</code></pre>
   <div class="kicker">After the repair</div>
   <h2>The conclusion survived. The numbers did not</h2>
   <table class="t">
-    <tr><th>Dammam, July to September 2026</th><th class="num">Short routes</th><th class="num">Long routes</th><th class="num">Gap</th><th class="num">Counted</th></tr>
+    <tr><th>City C1, July to September 2026</th><th class="num">Short routes</th><th class="num">Long routes</th><th class="num">Gap</th><th class="num">Counted</th></tr>
     <tr><td>Assisted query, four errors</td><td class="num">81.4%</td><td class="num">70.3%</td><td class="num">11.1 points</td><td class="num">21,620 rows</td></tr>
     <tr class="hl"><td>Corrected</td><td class="num">79.0%</td><td class="num">68.1%</td><td class="num">11.0 points</td><td class="num">22,082 parcels</td></tr>
   </table>
@@ -309,23 +309,23 @@ GROUP BY reason</code></pre>
   <h2>Same parcels, same weeks, opposite message</h2>
   <div class="cols cols-2">
     <div class="figure">
-      <img src="../assets/chart-late-counts.png" width="700" alt="The assistant's chart: late deliveries per week as counts on an axis from 300 to 1,000. Riyadh runs near 850, Dammam near 460, and both lines fall steeply in a last week that holds three days of data">
+      <img src="../assets/chart-late-counts.png" width="700" alt="The assistant's chart: late deliveries per week as counts on an axis from 300 to 1,000. City C4 runs near 850, City C1 near 460, and both lines fall steeply in a last week that holds three days of data">
       <div class="caption">The assistant's chart: counts, an axis from 300, two partial weeks.</div>
     </div>
     <div class="figure">
-      <img src="../assets/chart-late-rates.png" width="700" alt="The redrawn chart: share of dispatched parcels delivered late, complete weeks, on an axis from 0. Dammam runs near 28 percent, Riyadh near 20 percent, with no fall at the end">
+      <img src="../assets/chart-late-rates.png" width="700" alt="The redrawn chart: share of dispatched parcels delivered late, complete weeks, on an axis from 0. City C1 runs near 28 percent, City C4 near 20 percent, with no fall at the end">
       <div class="caption">Redrawn: rates, an axis from 0, complete weeks.</div>
     </div>
   </div>
-  <aside class="notes"><p>Both pictures are produced by the lab from the same query scope. Give the room thirty seconds on the left chart before showing what is wrong: most people accept its title. Every point on it is a correct count; Riyadh simply ships two and a half times as many parcels. The fall at the right edge is a week of three days.</p></aside>
+  <aside class="notes"><p>Both pictures are produced by the lab from the same query scope. Give the room thirty seconds on the left chart before showing what is wrong: most people accept its title. Every point on it is a correct count; City C4 simply ships two and a half times as many parcels. The fall at the right edge is a week of three days.</p></aside>
 </section>
 
 <section class="slide" id="count-or-rate" data-lo="LO3" data-label="Count or rate">
   <div class="kicker">The measure</div>
-  <h2>By count Riyadh is the problem. By rate it is Dammam</h2>
+  <h2>By count City C4 is the problem. By rate it is City C1</h2>
   <div class="cols cols-2">
     <table class="t">
-      <tr><th>Complete weeks since July</th><th class="num">Riyadh</th><th class="num">Dammam</th></tr>
+      <tr><th>Complete weeks since July</th><th class="num">City C4</th><th class="num">City C1</th></tr>
       <tr><td>Late parcels per week</td><td class="num">847</td><td class="num">464</td></tr>
       <tr class="hl"><td>Share of dispatched parcels late</td><td class="num">20.3%</td><td class="num">27.7%</td></tr>
     </table>
@@ -346,8 +346,8 @@ GROUP BY reason</code></pre>
     <tr><th>The assistant's sentence</th><th>Verdict</th><th>All 20,000 complaints say</th></tr>
     <tr><td>Damaged parcels are the most common complaint, about half</td><td><em>fails</em></td><td>Late is first at 36%; damaged is 23%</td></tr>
     <tr><td>Most complaints are written in English</td><td><em>fails</em></td><td>56% are in Arabic</td></tr>
-    <tr><td>Madinah has the fewest complaints, so it needs the least attention</td><td><em>fails</em></td><td>Fewest by count, most per 1,000 parcels: 60.3</td></tr>
-    <tr><td>Late-delivery complaints from Dammam rose after June</td><td>holds</td><td>From 94 to 144 a month</td></tr>
+    <tr><td>City C3 has the fewest complaints, so it needs the least attention</td><td><em>fails</em></td><td>Fewest by count, most per 1,000 parcels: 60.3</td></tr>
+    <tr><td>Late-delivery complaints from City C1 rose after June</td><td>holds</td><td>From 94 to 144 a month</td></tr>
     <tr><td>Arabic and English complaints raise the same issues</td><td><em>fails</em></td><td>Late is 40% of Arabic complaints, 32% of English</td></tr>
   </table>
   <aside class="notes"><p>The method: split the text into sentences, write the query that would make each true, run it on all rows. One of five holds. The third sentence is the instructive one: its first half is true, and its conclusion does not follow. A claim is checked whole. The ground truth here is the category label that care agents assigned to every complaint.</p></aside>
@@ -379,7 +379,7 @@ GROUP BY reason</code></pre>
   <div class="kicker">Responsible use</div>
   <h2>The sample left out a city and a language</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Madinah</h4><p class="small">Fewest complaints by count: 3,239. Most per 1,000 parcels: <b>60.3</b>, against 38 to 40 in the other three cities.</p><p class="small mb0">The summary: "needs the least attention".</p></div>
+    <div class="card c-coral"><h4>City C3</h4><p class="small">Fewest complaints by count: 3,239. Most per 1,000 parcels: <b>60.3</b>, against 38 to 40 in the other three cities.</p><p class="small mb0">The summary: "needs the least attention".</p></div>
     <div class="card c-coral"><h4>Customers who write in Arabic</h4><p class="small">56% of all complaints. Late delivery is 40% of what they raise, against 32% for English.</p><p class="small mb0">The summary: "the same issues in the same proportions".</p></div>
   </div>
   <div class="callout tip mt"><b>Break every claim down by city and by language</b> before it leaves your notebook.</div>
@@ -390,16 +390,16 @@ GROUP BY reason</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Which sentence needs a different query?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">An assistant writes: "Refund complaints are rare in Jeddah (742 of 5,573), so cash on delivery works well there." What do you check?</p>
+    <p class="lead">An assistant writes: "Refund complaints are rare in City C2 (742 of 5,573), so cash on delivery works well there." What do you check?</p>
     <div class="opts">
-      <div class="opt" data-why="Checks only the first half: a correct count does not make the conclusion follow">That 742 of 5,573 is the right count for Jeddah</div>
+      <div class="opt" data-why="Checks only the first half: a correct count does not make the conclusion follow">That 742 of 5,573 is the right count for City C2</div>
       <div class="opt" data-ok>The count, and refund complaints per 1,000 cash-on-delivery parcels by city</div>
-      <div class="opt" data-why="More texts repeat the sampling problem and expose personal data; the labelled column covers every complaint">A further 500 complaint texts from Jeddah, read by the assistant</div>
-      <div class="opt" data-why="A share of complaints is not a rate of the service: it moves when other categories move">The share of refunds among Jeddah's complaints against other cities</div>
+      <div class="opt" data-why="More texts repeat the sampling problem and expose personal data; the labelled column covers every complaint">A further 500 complaint texts from City C2, read by the assistant</div>
+      <div class="opt" data-why="A share of complaints is not a rate of the service: it moves when other categories move">The share of refunds among City C2's complaints against other cities</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The sentence makes two claims. The second, that the service works well, needs a rate out of the parcels that could have produced a refund complaint.</div>
   </div>
-  <aside class="notes"><p>Answer: the count and the rate per 1,000 cash-on-delivery parcels. Same structure as the Madinah sentence: a true count, then a conclusion that needs a denominator the sentence never mentions. The numbers in the question are an illustration, not from the lab.</p></aside>
+  <aside class="notes"><p>Answer: the count and the rate per 1,000 cash-on-delivery parcels. Same structure as the City C3 sentence: a true count, then a conclusion that needs a denominator the sentence never mentions. The numbers in the question are an illustration, not from the lab.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
@@ -413,12 +413,12 @@ GROUP BY reason</code></pre>
   <div class="kicker">Lab 2.4, measured</div>
   <h2>One request, one context file, the same settings, five answers</h2>
   <table class="t small">
-    <tr><th>Run</th><th>What it measured</th><th>Worst city</th><th class="num">Dammam since July</th><th class="num">Cities "worse"</th><th class="num">Code like run 1</th></tr>
-    <tr><td>1</td><td>D-2, dispatched parcels</td><td>Dammam</td><td class="num">72.3%</td><td class="num">1</td><td class="num">1.00</td></tr>
-    <tr><td>2</td><td>D-2, delivered parcels</td><td>Dammam</td><td class="num">74.6%</td><td class="num">1</td><td class="num">0.82</td></tr>
-    <tr><td>3</td><td>Late parcels per month</td><td><em>Riyadh</em></td><td class="num">2,042 a month</td><td class="num"><em>4</em></td><td class="num">0.37</td></tr>
-    <tr><td>4</td><td>The system flag</td><td>Dammam</td><td class="num">72.3%</td><td class="num"><em>4</em></td><td class="num">0.73</td></tr>
-    <tr><td>5</td><td>D-2, against April to June only</td><td>Dammam</td><td class="num">72.3%</td><td class="num">1</td><td class="num">0.73</td></tr>
+    <tr><th>Run</th><th>What it measured</th><th>Worst city</th><th class="num">City C1 since July</th><th class="num">Cities "worse"</th><th class="num">Code like run 1</th></tr>
+    <tr><td>1</td><td>D-2, dispatched parcels</td><td>City C1</td><td class="num">72.3%</td><td class="num">1</td><td class="num">1.00</td></tr>
+    <tr><td>2</td><td>D-2, delivered parcels</td><td>City C1</td><td class="num">74.6%</td><td class="num">1</td><td class="num">0.82</td></tr>
+    <tr><td>3</td><td>Late parcels per month</td><td><em>City C4</em></td><td class="num">2,042 a month</td><td class="num"><em>4</em></td><td class="num">0.37</td></tr>
+    <tr><td>4</td><td>The system flag</td><td>City C1</td><td class="num">72.3%</td><td class="num"><em>4</em></td><td class="num">0.73</td></tr>
+    <tr><td>5</td><td>D-2, against April to June only</td><td>City C1</td><td class="num">72.3%</td><td class="num">1</td><td class="num">0.73</td></tr>
   </table>
   <div class="callout warn mt"><b>If you had asked once,</b> you would hold one of these five and would not know which.</div>
   <aside class="notes"><p>The request: since July 2026, which city has the worst on-time performance, and which cities got worse than before July? The five replies are recorded and scripted for the course; with a key, the lab also sends the request live so participants see their own model vary. The last column is a line-based similarity of the code, from 0 to 1. Let the room find the two runs that tell a different story before you point.</p></aside>
@@ -452,8 +452,8 @@ GROUP BY reason</code></pre>
   <div class="kicker">The variability table</div>
   <h2>Report as found only what held in every run</h2>
   <div class="bars">
-    <div class="row"><span>Dammam got worse</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5 of 5</span></div>
-    <div class="row"><span>Dammam is the worst city since July</span><div class="bar c-amber" style="--w:80%"></div><span class="val">4 of 5</span></div>
+    <div class="row"><span>City C1 got worse</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5 of 5</span></div>
+    <div class="row"><span>City C1 is the worst city since July</span><div class="bar c-amber" style="--w:80%"></div><span class="val">4 of 5</span></div>
     <div class="row"><span>No other city got worse</span><div class="bar c-coral" style="--w:60%"></div><span class="val">3 of 5</span></div>
   </div>
   <div class="cols cols-2 mt">
@@ -500,7 +500,7 @@ GROUP BY reason</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Five runs agree. What do you know?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">You send one request five times with the same settings. All five replies report 31.2% of Madinah's complaints about late delivery. What has been established?</p>
+    <p class="lead">You send one request five times with the same settings. All five replies report 31.2% of City C3's complaints about late delivery. What has been established?</p>
     <div class="opts">
       <div class="opt" data-why="Stability is not correctness: all five can share one misreading, such as a sample of the first rows">That 31.2% is correct, since five independent runs agree</div>
       <div class="opt" data-why="The runs share a model and a request, so they are not independent, and a later version may answer differently">That any later run of the request will also give 31.2%</div>
@@ -513,7 +513,7 @@ GROUP BY reason</code></pre>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>AI-full. All five recorded replies run for real on the data. With a key, the lab sends the request live as well (two calls in quick mode, five otherwise): a free model has daily request limits, so one live pass per person is enough. A live reply that does not return the four columns the request asks for is itself a finding; the lab prints its error and continues. Expected: measures all different, Dammam named by four runs, conclusions supported by 4, 5 and 3 runs.</p></aside>
+  <aside class="notes"><p>AI-full. All five recorded replies run for real on the data. With a key, the lab sends the request live as well (two calls in quick mode, five otherwise): a free model has daily request limits, so one live pass per person is enough. A live reply that does not return the four columns the request asks for is itself a finding; the lab prints its error and continues. Expected: measures all different, City C1 named by four runs, conclusions supported by 4, 5 and 3 runs.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->
@@ -530,7 +530,7 @@ GROUP BY reason</code></pre>
       <li><b>Ask five times:</b> report only what held in every run.</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>For the director:</b> the April jump was the definition. Dammam fell 7.4 points from July, on long routes.</div>
+  <div class="callout tip mt"><b>For the director:</b> the April jump was the definition. City C1 fell 7.4 points from July, on long routes.</div>
   <aside class="notes"><p>Ask each table which check they will use first on Monday. Then point out what the four verification notes of today have in common: each names a number, a check and an error. Tomorrow turns those notes, the prompts and the settings into a package someone else can rerun.</p></aside>
 </section>
 
@@ -538,5 +538,5 @@ GROUP BY reason</code></pre>
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>Reproduce and disclose</h2>
   <p class="lead">Decide which tables may reach a hosted assistant, a local one or neither; log one assisted analysis so that it can be rerun; rerun a colleague's package from its log; write the method and disclosure paragraph; and choose your capstone question.</p>
-  <aside class="notes"><p>Tomorrow's last lab ends with the capstone question chosen. Ask participants to read the six questions in labs/capstone/questions.json tonight, or to bring one of their own about the Hudhud data for approval.</p></aside>
+  <aside class="notes"><p>Tomorrow's last lab ends with the capstone question chosen. Ask participants to read the six questions in labs/capstone/questions.json tonight, or to bring one of their own about the data of the courier company (the case organisation) for approval.</p></aside>
 </section>

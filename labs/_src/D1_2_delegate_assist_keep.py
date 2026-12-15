@@ -34,7 +34,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)

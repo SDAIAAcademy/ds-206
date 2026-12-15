@@ -1,6 +1,6 @@
 {
  "inputs": {
-  "deliveries": "D:/ops-share/hudhud/exports/deliveries_2026-10-12.parquet",
+  "deliveries": "D:/ops-share/courier/exports/deliveries_2026-10-12.parquet",
   "customers": "inputs/customers_2026-10-12.parquet",
   "route_plans": "../../shared/route_plans_2026-10-12.parquet"
  },

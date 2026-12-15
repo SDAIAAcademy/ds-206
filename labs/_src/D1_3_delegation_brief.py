@@ -33,7 +33,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -49,7 +49,7 @@ con = U.con()  # the first call builds the synthetic tables, once (about 20 seco
 
 # %%
 brief = {
-    "question": "For the operations director: the monthly on-time rate of Hudhud Parcel from October 2025 to September 2026, as a table and one chart.",
+    "question": "For the operations director: the monthly on-time rate of the courier company from October 2025 to September 2026, as a table and one chart.",
     "data": "deliveries (one row per parcel) and customers (for the segment). Month is the month of created_at. Do not join scans.",
     "steps": ["1 · working table without test shipments and cancelled orders", "2 · monthly on-time rate", "3 · line chart of the monthly rate"],
 }

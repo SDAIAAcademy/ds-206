@@ -1,15 +1,15 @@
-# Package: why Dammam is late since July
+# Package: why City C1 is late since July
 
-Analyst: the operations analyst, Hudhud Parcel. Reviewed by: nobody yet. Rerun by: nobody yet.
+Analyst: the operations analyst of the courier company. Reviewed by: nobody yet. Rerun by: nobody yet.
 
 ## Headline numbers
 
 | Number | Value |
 |---|---|
-| Dammam on-time rate, third quarter of 2026 | 72.3% |
-| Dammam on-time rate, second quarter of 2026 | 79.7% |
-| On-time rate on long routes, Dammam, July to September | 68.4% |
-| Late-delivery complaints from Dammam per month since July | 144 |
+| City C1 on-time rate, third quarter of 2026 | 72.3% |
+| City C1 on-time rate, second quarter of 2026 | 79.7% |
+| On-time rate on long routes, City C1, July to September | 68.4% |
+| Late-delivery complaints from City C1 per month since July | 144 |
 
 ## Files
 

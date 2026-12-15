@@ -1,4 +1,4 @@
-# Hudhud Parcel: policy on AI assistants in analysis
+# The courier company: policy on AI assistants in analysis
 
 Owner: the data protection officer. This is the policy of a fictional company, written for
 this course. It applies the four national classification levels and takes the strict reading of the
@@ -6,7 +6,7 @@ national generative AI guidelines for anything that leaves the company.
 
 ## Levels
 
-Hudhud classifies every table as Public, Restricted, Secret or Top Secret. It holds no Secret or Top
+The courier company classifies every table as Public, Restricted, Secret or Top Secret. It holds no Secret or Top
 Secret data. A table that has not been classified is treated as Restricted.
 
 - **P-1.** A table takes the level of its most sensitive column.
@@ -18,8 +18,8 @@ Secret data. A table that has not been classified is treated as Restricted.
 
 ## Destinations
 
-- **Hosted assistant**: a model served by a company other than Hudhud. Requests leave Hudhud.
-- **Local assistant**: a model served on Hudhud's own machines. Nothing leaves Hudhud.
+- **Hosted assistant**: a model served by another company. Requests leave the courier company.
+- **Local assistant**: a model served on the courier company's own machines. Nothing leaves the courier company.
 - **Neither**: no assistant sees the rows.
 
 - **P-4.** A hosted assistant receives rows of Public data only.
@@ -40,7 +40,7 @@ uses only approved ones.
 | Id | Assistant | Where it runs | Rows it may receive | Terms checked at approval |
 |---|---|---|---|---|
 | A-1 | Hosted coding assistant under the company's contract | The provider's servers, in the Kingdom | Public | No training on submitted content; requests deleted after 30 days; every request logged |
-| A-2 | Local assistant | Hudhud's own machines | Restricted, limited to the columns the task needs | Nothing leaves Hudhud; every request logged |
+| A-2 | Local assistant | The courier company's own machines | Restricted, limited to the columns the task needs | Nothing leaves the courier company; every request logged |
 
 - **P-9.** An assistant that is not in the register receives no company data, not even a schema: a
   personal account on a public chat assistant, a browser extension, a trial of a new tool. The same model

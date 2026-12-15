@@ -1,0 +1,26 @@
+[
+ {
+  "name": "City C1 on-time rate, third quarter of 2026",
+  "value": 0.7226,
+  "step": "c1_quarters",
+  "key": "q3_2026"
+ },
+ {
+  "name": "City C1 on-time rate, second quarter of 2026",
+  "value": 0.7967,
+  "step": "c1_quarters",
+  "key": "q2_2026"
+ },
+ {
+  "name": "On-time rate on long routes, City C1, July to September",
+  "value": 0.6841,
+  "step": "long_short",
+  "key": "long"
+ },
+ {
+  "name": "Late-delivery complaints from City C1 per month since July",
+  "value": 144,
+  "step": null,
+  "key": null
+ }
+]

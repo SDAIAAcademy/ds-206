@@ -1,6 +1,6 @@
 # The request
 
-From: the operations director, Hudhud Parcel
+From: the operations director of the courier company
 To: the operations analyst
 
 > Late deliveries jumped since April. Why, and which city do we fix first?

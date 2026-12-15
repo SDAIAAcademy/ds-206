@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import hudhud as U  # noqa: E402
+import courier as U  # noqa: E402
 
 START, END = "<!-- headline -->", "<!-- /headline -->"
 FILES = ["README.md", "brief.md", "AGENTS.md", "run_log.jsonl", "headline.json", "notes.md", "variability.md",

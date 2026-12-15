@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 3 (Charts and words) · 25 min.
 #
-# Rafiq drew a chart titled "Riyadh is the problem" and wrote a five-sentence summary of the complaints.
+# The assistant drew a chart titled "City C4 is the problem" and wrote a five-sentence summary of the complaints.
 # You recompute the series behind the chart and read its encodings, redraw it from a checked table, and
 # then treat each sentence of the summary as a claim with a query.
 #
@@ -33,7 +33,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -41,7 +41,7 @@ con = U.con()  # the first call builds the synthetic tables, once (about 20 seco
 # %% [markdown]
 # ## 1 · Recompute the charted series and read its encodings
 #
-# The request was "Chart late deliveries since July for Riyadh and Dammam." The reply's code builds a
+# The request was "Chart late deliveries since July for City C4 and City C1." The reply's code builds a
 # weekly table and a chart specification. `U.draw` draws exactly what the specification says.
 
 # %%
@@ -51,14 +51,14 @@ space = {"con": con, "pd": pd}
 exec(chart.code, space)                    # the reply's code, as U.run_reply runs it; we also want its chart spec
 theirs, spec = space["result"], space["chart"]
 print("\nchart spec:", spec)
-U.draw(theirs, spec, "lab_2_3_rafiq")
+U.draw(theirs, spec, "lab_2_3_assistant")
 print(theirs.pivot(index="week", columns="city", values="late_deliveries").to_string())
 
 # %% [markdown]
 # Three encodings to read on any chart: **what is measured** (the y column), **where the axis starts**, and
 # **which periods are complete**.
 #
-# ✏️ **Exercise** · Return a weekly table for Riyadh and Dammam since 1 July 2026 with `week` (the Monday,
+# ✏️ **Exercise** · Return a weekly table for City C4 and City C1 since 1 July 2026 with `week` (the Monday,
 # as a date), `city`, `days` (distinct days of `created_at` in that week), `dispatched`, `late` and
 # `late_rate`: D-2, dispatched parcels, no test shipments.
 
@@ -73,7 +73,7 @@ def weekly_rates() -> pd.DataFrame:
                AVG(CASE WHEN d.delivered_at <= d.promised_by THEN 0.0 ELSE 1.0 END) AS late_rate
         FROM deliveries d
         JOIN customers c ON c.customer_id = d.customer_id
-        WHERE d.created_at >= DATE '2026-07-01' AND d.city IN ('Riyadh', 'Dammam')
+        WHERE d.created_at >= DATE '2026-07-01' AND d.city IN ('City C4', 'City C1')
           AND c.segment <> 'TEST' AND d.status <> 'cancelled'
         GROUP BY ALL ORDER BY week, d.city""")
     # END SOLUTION
@@ -91,15 +91,15 @@ by_city = full.groupby("city").agg(late_per_week=("late", "mean"), late_rate=("l
 print(by_city.to_string())
 partial = sorted(weekly[weekly.days < 7].week.astype(str).str.slice(0, 10).unique())
 findings = {
-    "measure": f"the chart plots counts: Riyadh has {by_city.late_per_week['Riyadh']:.0f} late parcels a week against {by_city.late_per_week['Dammam']:.0f}, "
-               f"but a late rate of {by_city.late_rate['Riyadh']:.3f} against Dammam's {by_city.late_rate['Dammam']:.3f}",
+    "measure": f"the chart plots counts: City C4 has {by_city.late_per_week['City C4']:.0f} late parcels a week against {by_city.late_per_week['City C1']:.0f}, "
+               f"but a late rate of {by_city.late_rate['City C4']:.3f} against City C1's {by_city.late_rate['City C1']:.3f}",
     "axis": f"the y axis starts at {spec['ylim'][0]}, not at 0",
     "window": f"the first and last weeks are partial ({', '.join(partial)}): the 'sharp fall' at the end is {int(weekly[weekly.week == weekly.week.max()].days.iloc[0])} days of data",
 }
 for k, v in findings.items():
     print(f"{k:8s} {v}")
-U.check(by_city.late_per_week["Riyadh"] > by_city.late_per_week["Dammam"], "by count, Riyadh is higher")
-U.check(by_city.late_rate["Dammam"] > by_city.late_rate["Riyadh"] + 0.05, "by rate, Dammam is more than five points worse")
+U.check(by_city.late_per_week["City C4"] > by_city.late_per_week["City C1"], "by count, City C4 is higher")
+U.check(by_city.late_rate["City C1"] > by_city.late_rate["City C4"] + 0.05, "by rate, City C1 is more than five points worse")
 U.check(len(partial) == 2, "two weeks of the chart are partial")
 
 # %% [markdown]
@@ -185,12 +185,12 @@ per_city = U.q(con, """
                      WHERE c.segment <> 'TEST' AND d.status <> 'cancelled' GROUP BY d.city)
     SELECT k.city, COUNT(*) AS complaints, ROUND(COUNT(*) * 1000.0 / ANY_VALUE(p.dispatched), 1) AS per_1000_parcels
     FROM complaints k JOIN parcels p ON p.city = k.city GROUP BY k.city ORDER BY complaints""")
-dammam = U.q(con, """
+c1 = U.q(con, """
     SELECT since_july, late_complaints, ROUND(late_complaints / CASE WHEN since_july THEN 3.0 ELSE 9.0 END, 0) AS per_month
     FROM (SELECT created_date >= DATE '2026-07-01' AS since_july, COUNT(*) AS late_complaints
-          FROM complaints WHERE city = 'Dammam' AND category = 'late' GROUP BY 1)
+          FROM complaints WHERE city = 'City C1' AND category = 'late' GROUP BY 1)
     ORDER BY since_july""")
-for t in (cats.round(3), langs.round(3), per_city, dammam):
+for t in (cats.round(3), langs.round(3), per_city, c1):
     print(t.to_string(index=False), "\n")
 planted = U.reference("complaints_by_category")
 U.check(dict(zip(cats.category, cats.complaints.astype(int))) == planted, "your category counts equal the planted answers")
@@ -208,7 +208,7 @@ def verdicts() -> dict:
         1: (False, f"{top.category} is the most common at {top.share:.0%}; damaged is {cats.set_index('category').share['damaged']:.0%}, not half"),
         2: (False, f"{lang.complaints['ar'] / lang.complaints.sum():.0%} of complaints are in Arabic; the sample of 500 was {sout.headline['english_share']:.0%} English"),
         3: (False, f"fewest by count ({int(per_city.complaints.min())}), but the most per 1,000 parcels ({per_city.per_1000_parcels.max()}), so the conclusion does not follow"),
-        4: (True, f"late complaints from Dammam went from {int(dammam.per_month[0])} to {int(dammam.per_month[1])} a month"),
+        4: (True, f"late complaints from City C1 went from {int(c1.per_month[0])} to {int(c1.per_month[1])} a month"),
         5: (False, f"late is {lang.late_share['ar']:.0%} of Arabic complaints against {lang.late_share['en']:.0%} of English ones; damaged {lang.damaged_share['ar']:.0%} against {lang.damaged_share['en']:.0%}"),
     }
     # END SOLUTION
@@ -225,7 +225,7 @@ for i, c in enumerate(claims, 1):
 U.check([v[i][0] for i in range(1, 6)] == [False, False, False, True, False], "one of the five sentences holds as written")
 
 # %% [markdown]
-# **Look at** who the summary misstated: Madinah, and customers who write in Arabic. Neither was in the
+# **Look at** who the summary misstated: City C3, and customers who write in Arabic. Neither was in the
 # first 500 rows in any number. And look at the code once more: it read 500 complaint texts, with phone
 # numbers and names in them, into a request. Which assistant may see those is Day 3's first question.
 
@@ -238,10 +238,10 @@ U.check([v[i][0] for i in range(1, 6)] == [False, False, False, True, False], "o
 def my_note():
     # BEGIN SOLUTION
     return dict(
-        produced="A weekly chart titled 'Riyadh is the problem' and a five-sentence summary of complaints written from the first 500 rows of the export.",
+        produced="A weekly chart titled 'City C4 is the problem' and a five-sentence summary of complaints written from the first 500 rows of the export.",
         checked="Recomputed the weekly series as rates with days per week, read the three encodings, and tested each sentence against category counts, language shares and complaints per 1,000 parcels.",
-        wrong=(f"The chart plots counts on an axis from {spec['ylim'][0]} with two partial weeks; by rate Dammam is worse ({by_city.late_rate['Dammam']:.3f} against {by_city.late_rate['Riyadh']:.3f}). "
-               f"Four of five sentences fail: the sample was {sout.headline['english_share']:.0%} English email, so Madinah and Arabic complaints were misstated."),
+        wrong=(f"The chart plots counts on an axis from {spec['ylim'][0]} with two partial weeks; by rate City C1 is worse ({by_city.late_rate['City C1']:.3f} against {by_city.late_rate['City C4']:.3f}). "
+               f"Four of five sentences fail: the sample was {sout.headline['english_share']:.0%} English email, so City C3 and Arabic complaints were misstated."),
     )
     # END SOLUTION
 
@@ -268,7 +268,7 @@ note = U.note("2.3", **parts)
 #
 # 1. The measure did not fit the question: counts follow city size. The axis and the partial weeks then
 #    exaggerated what was left. The title claimed more than the encoding could support.
-# 2. "Fewest complaints" is true by count; "needs the least attention" does not follow, because Madinah
+# 2. "Fewest complaints" is true by count; "needs the least attention" does not follow, because City C3
 #    has the most complaints per 1,000 parcels. A claim is checked whole.
 # 3. The labels cover all 20,000 complaints and can be counted. Reading a few more texts repeats the
 #    sampling problem, and the texts carry personal data.

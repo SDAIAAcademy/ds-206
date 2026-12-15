@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 1 (Recompute it another way) · 25 min.
 #
-# Rafiq analysed Dammam by quarter in pandas and reports no clear deterioration. You first run his code
+# The assistant analysed City C1 by quarter in pandas and reports no clear deterioration. You first run its code
 # on six parcels whose answer you worked out by hand. Then you recompute the rate in SQL, from the
 # definitions and without an assistant, find a different number, and explain the whole gap: one cause per
 # row, until the two numbers meet.
@@ -35,7 +35,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -43,21 +43,21 @@ con = U.con()  # the first call builds the synthetic tables, once (about 20 seco
 # %% [markdown]
 # ## 1 · Run the assisted analysis and read its number
 #
-# The request was: "On-time rate for Dammam by quarter. Did the third quarter of 2026 get worse?"
+# The request was: "On-time rate for City C1 by quarter. Did the third quarter of 2026 get worse?"
 
 # %%
-reply = U.recorded("2.1", "dammam_quarters")
+reply = U.recorded("2.1", "c1_quarters")
 U.show(reply)
 out = U.run_reply(reply, con)
 print("\n" + out.result.round(4).to_string(index=False))
 theirs = out.headline["q3_2026"]
-print(f"\nRafiq's third quarter of 2026: {theirs:.4f}")
+print(f"\nThe assistant's third quarter of 2026: {theirs:.4f}")
 
 # %% [markdown]
 # ## 2 · Run the code on a small case whose answer you know
 #
-# Before you read Rafiq's code closely, build a case so small that you can work out the right answer by
-# hand, with the edge cases the definitions care about. Seven Dammam parcels, all promised by 18:00 local
+# Before you read the assistant's code closely, build a case so small that you can work out the right answer by
+# hand, with the edge cases the definitions care about. Seven City C1 parcels, all promised by 18:00 local
 # time on their day: six in August 2026 and one in May.
 #
 # | Parcel | Status | Delivered, local time |
@@ -82,7 +82,7 @@ known = duckdb.connect()
 local = pd.to_datetime(["2026-08-10 17:00", "2026-08-10 18:00", "2026-08-10 20:00", "2026-08-10 23:00"])
 known_deliveries = pd.DataFrame({
     "delivery_id": [1, 2, 3, 4, 5, 6, 7],
-    "city": ["Dammam"] * 7,
+    "city": ["City C1"] * 7,
     "status": ["delivered"] * 4 + ["failed", "cancelled", "delivered"],
     "promised_by": pd.to_datetime(["2026-08-10 18:00"] * 6 + ["2026-05-12 18:00"]),
 })
@@ -108,7 +108,7 @@ except NotImplementedError:
     expected = 0.4
 U.check(abs(expected - 0.4) < 1e-9, "by hand: 2 of 5 dispatched parcels on time, 40%")
 on_known = U.run_reply(reply, known)
-print(f"Rafiq's code on the known case, third quarter: {on_known.headline['q3_2026']:.2f}  (by hand: {expected:.2f})")
+print(f"The assistant's code on the known case, third quarter: {on_known.headline['q3_2026']:.2f}  (by hand: {expected:.2f})")
 U.check(on_known.headline["q3_2026"] == 0.75, "the code gives 0.75 on a case whose answer is 0.40")
 
 # %% [markdown]
@@ -121,14 +121,14 @@ U.check(on_known.headline["q3_2026"] == 0.75, "the code gives 0.75 on a case who
 # ## 3 · Recompute the rate yourself in SQL
 #
 # Close the reply. Open `data/docs/definitions.md` (the notebook printed it in Lab 1.1; `print(U.load("docs/definitions.md"))`
-# shows it again). Work from the `deliveries` table, not from Rafiq's code: a recomputation that copies the
+# shows it again). Work from the `deliveries` table, not from the assistant's code: a recomputation that copies the
 # first path's choices verifies nothing.
 #
 # ✏️ **Exercise** · Return a table with `quarter` (as `2025Q4` ... `2026Q3`), `deliveries` and `on_time_rate`
-# for Dammam: definition D-2, dispatched parcels, no test shipments, quarter of `created_at`.
+# for City C1: definition D-2, dispatched parcels, no test shipments, quarter of `created_at`.
 
 # %%
-def my_dammam() -> pd.DataFrame:
+def my_c1() -> pd.DataFrame:
     # BEGIN SOLUTION
     return U.q(con, """
         SELECT year(d.created_at) || 'Q' || quarter(d.created_at) AS quarter,
@@ -136,7 +136,7 @@ def my_dammam() -> pd.DataFrame:
                AVG(CASE WHEN d.delivered_at <= d.promised_by THEN 1.0 ELSE 0.0 END) AS on_time_rate
         FROM deliveries d
         JOIN customers c ON c.customer_id = d.customer_id
-        WHERE d.city = 'Dammam' AND c.segment <> 'TEST' AND d.status <> 'cancelled'
+        WHERE d.city = 'City C1' AND c.segment <> 'TEST' AND d.status <> 'cancelled'
         GROUP BY 1 ORDER BY 1
     """)
     # END SOLUTION
@@ -144,31 +144,31 @@ def my_dammam() -> pd.DataFrame:
 # %%
 # Check, with a safety net: the cells below still run when the exercise is not done yet
 try:
-    mine_table = my_dammam()
+    mine_table = my_c1()
 except NotImplementedError:
     mine_table = pd.DataFrame(U.load("reference/lab_2_1_mine.json"))
 U.keep("lab_2_1_mine.json", mine_table.to_dict("records"))
 print(mine_table.round(4).to_string(index=False))
-planted = U.reference("dammam_by_quarter")
+planted = U.reference("c1_by_quarter")
 for q, rate in zip(mine_table.quarter, mine_table.on_time_rate):
     U.check(abs(rate - planted[q]) < 1e-4, f"{q}: your {rate:.4f} equals the planted answer")
 mine = float(mine_table.set_index("quarter").on_time_rate["2026Q3"])
 gap = theirs - mine
-print(f"\nRafiq {theirs:.4f}, you {mine:.4f}: a gap of {gap * 100:.1f} points in the third quarter.")
-print(f"Change from the second quarter: Rafiq {(out.headline['q3_2026'] - out.headline['q2_2026']) * 100:+.1f} points, "
+print(f"\nThe assistant {theirs:.4f}, you {mine:.4f}: a gap of {gap * 100:.1f} points in the third quarter.")
+print(f"Change from the second quarter: the assistant {(out.headline['q3_2026'] - out.headline['q2_2026']) * 100:+.1f} points, "
       f"you {(mine - planted['2026Q2']) * 100:+.1f} points.")
 
 # %% [markdown]
-# **Look at** the two stories. Rafiq: steady, a dip of under three points. You: a fall of more than seven.
+# **Look at** the two stories. The assistant: steady, a dip of under three points. You: a fall of more than seven.
 # Two numbers that differ are not yet a finding. Until the gap is explained, you do not know which is wrong.
 
 # %% [markdown]
 # ## 4 · Reconcile the gap, one cause per row
 #
-# `variant()` reruns Rafiq's method for the third quarter with some of its choices replaced. With no
-# argument it reproduces Rafiq's number; with all four it follows `definitions.md`.
+# `variant()` reruns the assistant's method for the third quarter with some of its choices replaced. With no
+# argument it reproduces the assistant's number; with all four it follows `definitions.md`.
 #
-# | Argument | Rafiq's choice | Replaced by |
+# | Argument | The assistant's choice | Replaced by |
 # |---|---|---|
 # | `local_time` | compares `scan_time_utc` with the local promise | scan time plus three hours |
 # | `by_created` | quarter of the scan | quarter of `created_at` |
@@ -177,7 +177,7 @@ print(f"Change from the second quarter: Rafiq {(out.headline['q3_2026'] - out.he
 #
 # ✏️ **Exercise** · Return a table with one row per step, in the order of the table above, each row adding
 # one replacement to the ones before: columns `step`, `rate` and `delta` (the change from the row above,
-# 0 for the first row). The first row is Rafiq's number, the last must equal yours.
+# 0 for the first row). The first row is the assistant's number, the last must equal yours.
 
 # %%
 def variant(local_time=False, by_created=False, dispatched=False, drop_tests=False) -> float:
@@ -190,13 +190,13 @@ def variant(local_time=False, by_created=False, dispatched=False, drop_tests=Fal
         FROM deliveries d
         JOIN customers c ON c.customer_id = d.customer_id
         {join} scans s ON s.delivery_id = d.delivery_id AND s.outcome = 'delivered'
-        WHERE d.city = 'Dammam' AND {keep}
+        WHERE d.city = 'City C1' AND {keep}
           AND year({quarter_of}) || 'Q' || quarter({quarter_of}) = '2026Q3'"""))
 
 
 def reconcile() -> pd.DataFrame:
     # BEGIN SOLUTION
-    steps = [("Rafiq's method", {}),
+    steps = [("The assistant's method", {}),
              ("+ compare in local time", {"local_time": True}),
              ("+ quarter of created_at", {"local_time": True, "by_created": True}),
              ("+ every dispatched parcel", {"local_time": True, "by_created": True, "dispatched": True}),
@@ -214,7 +214,7 @@ except NotImplementedError:
     bridge = pd.DataFrame(U.load("reference/lab_2_1_bridge.json"))
 U.keep("lab_2_1_bridge.json", bridge.to_dict("records"))
 print(bridge.assign(rate=bridge.rate.round(4), points=(bridge.delta * 100).round(2)).drop(columns="delta").to_string(index=False))
-U.check(abs(bridge.rate.iloc[0] - theirs) < 1e-4, "the first row reproduces Rafiq's number")
+U.check(abs(bridge.rate.iloc[0] - theirs) < 1e-4, "the first row reproduces the assistant's number")
 U.check(abs(bridge.rate.iloc[-1] - mine) < 1e-4, "the last row equals your number")
 U.check(abs(bridge.delta.sum() - (mine - theirs)) < 1e-4, f"the rows explain the whole gap of {gap * 100:.1f} points, nothing is left over")
 biggest = bridge.loc[bridge.delta.abs().idxmax(), "step"]
@@ -222,7 +222,7 @@ print(f"\nThe largest cause: {biggest} ({bridge.delta.abs().max() * 100:.1f} poi
 
 # %% [markdown]
 # **Look at** the largest row. Parcels delivered in the three hours after the cut-off looked on time,
-# because a UTC scan was compared with a local promise. Dammam's problem in the third quarter is evening
+# because a UTC scan was compared with a local promise. City C1's problem in the third quarter is evening
 # deliveries. The one error in the method hid the one thing the director needed to see.
 
 # %% [markdown]
@@ -234,7 +234,7 @@ print(f"\nThe largest cause: {biggest} ({bridge.delta.abs().max() * 100:.1f} poi
 def my_note():
     # BEGIN SOLUTION
     return dict(
-        produced=f"A pandas analysis of Dammam by quarter: {theirs:.4f} on time in 2026Q3 and the sentence 'a dip of under three points'.",
+        produced=f"A pandas analysis of City C1 by quarter: {theirs:.4f} on time in 2026Q3 and the sentence 'a dip of under three points'.",
         checked=f"Ran the code on seven known parcels (0.75 against 0.40 by hand), recomputed in SQL from definitions.md without an assistant ({mine:.4f}), then reconciled the {gap * 100:.1f}-point gap in four steps until both numbers met.",
         wrong=f"UTC scan times against local promises ({bridge.delta.iloc[1] * 100:+.1f} points), undelivered parcels missing from the denominator ({bridge.delta.iloc[3] * 100:+.1f}); quarter and tests moved little. The real fall from Q2 is {(mine - planted['2026Q2']) * 100:.1f} points.",
     )
@@ -255,9 +255,9 @@ note = U.note("2.1", **parts)
 #
 # ## Check yourself
 #
-# 1. Your SQL gave a different number from Rafiq's pandas. Why is that not yet a result?
+# 1. Your SQL gave a different number from the assistant's pandas. Why is that not yet a result?
 # 2. Why does the reconciliation change one thing per row?
-# 3. Rafiq's code and yours used different engines. Was that what made your recomputation independent?
+# 3. The assistant's code and yours used different engines. Was that what made your recomputation independent?
 # 4. The known case had seven parcels. Why not seventy?
 #
 # <details><summary>Answers</summary>
@@ -274,4 +274,4 @@ note = U.note("2.1", **parts)
 #
 # ## Carry forward
 #
-# The Dammam fall is now a checked number. Lab 2.2 tests the first explanation for it: long routes.
+# The City C1 fall is now a checked number. Lab 2.2 tests the first explanation for it: long routes.

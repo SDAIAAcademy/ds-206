@@ -33,7 +33,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -41,13 +41,13 @@ con = U.con()  # the first call builds the synthetic tables, once (about 20 seco
 # %% [markdown]
 # ## 1 · List the assisted steps from the log
 #
-# The disclosure is written from the log, not from memory. The log is the one of the Dammam package.
+# The disclosure is written from the log, not from memory. The log is the one of the City C1 package.
 #
 # ✏️ **Exercise** · `assisted_steps(log)` returns one row per log record: `step`, `mode`, `model`, `sent`
 # (what the assistant was shown) and `verified` (`True` when the record has a non-empty `verified_by`).
 
 # %%
-log = U.load("packages/dammam_q3/run_log.jsonl")
+log = U.load("packages/c1_q3/run_log.jsonl")
 
 
 def assisted_steps(log: list[dict]) -> pd.DataFrame:
@@ -89,7 +89,7 @@ def my_paragraph() -> str:
     # BEGIN SOLUTION
     model = log[0]["model"]
     return (f"Method and disclosure. Three steps of this analysis were drafted by an AI coding assistant ({model}, temperature 0.2): "
-            "the quarterly on-time rate for Dammam, the comparison of long and short routes, and the weekly chart. "
+            "the quarterly on-time rate for City C1, the comparison of long and short routes, and the weekly chart. "
             "The assistant was shown table and column names only; no rows and no personal data left the notebook. "
             "The quarterly rate was recomputed in SQL without the assistant and reconciled; the route comparison was checked "
             "with row counts, an anti-join and a stated denominator. The weekly chart was not independently verified and is "
@@ -140,7 +140,7 @@ note = U.note("3.4", **parts)
 # %% [markdown]
 # ## 4 · Choose the capstone question and route its tables
 #
-# Six questions about Hudhud Parcel that this course has not answered. You have two hours tomorrow.
+# Six questions about the case organisation, a fictional courier company, that this course has not answered. You have two hours tomorrow.
 # Before you choose, see which tables each needs and where the policy lets them go.
 
 # %%

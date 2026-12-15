@@ -20,7 +20,7 @@ Science track; FN-106 owns classification and is recalled, not taught again.
   Lab 3.1 now routes tables to A-1, A-2 or none and tests the guard on eight known requests.
 - Day 3, session 2 retitled "Frozen inputs and run logs": `fingerprint-the-data` replaced by
   `freeze-the-inputs`; Lab 3.2 freezes the inputs to files named by SHA-256 and reruns from them.
-  `freeze` and `open_frozen` added to `labs/hudhud.py`; `capstone/package.py rerun` opens frozen inputs.
+  `freeze` and `open_frozen` added to the helper module; `capstone/package.py rerun` opens frozen inputs.
 - Day 3, session 3: relative paths and data dictionaries. New slides `paths-relative-to-the-package` and
   `a-dictionary-for-every-column`; the README drift slide retitled; removed
   `probably-right-is-not-reproduced` and `the-peers-part` (to notes). The supplied package gains
@@ -33,6 +33,12 @@ Science track; FN-106 owns classification and is recalled, not taught again.
   and relative paths.
 - Practice questions: 16 new exam-style items.
 - Pace: 2,543, 2,595 and 2,599 words on slides per teaching day (was 2,536, 2,709 and 3,245).
+- Case names: the case organisation is described ("a fictional courier company"), the assistant has no
+  name (recorded replies are labelled `recorded-assistant-1`), the four cities are coded City C1 to
+  City C4 (hubs, districts and devices follow), and merchants carry coded labels (Merchant M-0001).
+  The helper module is `labs/courier.py` (variables `COURIER_*`) and the supplied package is
+  `labs/data/packages/c1_q3`. Data, recorded replies, package, references and the two Day 2 charts
+  were regenerated; no number changed.
 
 ## 2027.2.0 (2026-11-24)
 

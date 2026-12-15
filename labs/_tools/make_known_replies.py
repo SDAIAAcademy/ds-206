@@ -2,12 +2,12 @@
 
     uv run python _tools/make_known_replies.py
 
-Writes data/recorded/lab_3_1_known.json: ten replies of Rafiq, the local assistant, about Madinah
+Writes data/recorded/lab_3_1_known.json: ten replies of the local assistant about City C3
 complaints, each with the verdict a correct screen gives (pass, mask or block). The replies are scripted
 for the course; every number in them is invented from a fixed formula, like the data of prepare_data.py.
 
 It also prints the figures of the parallel example on the slides (`known-cases-decide`,
-`an-alert-without-the-value`): eight reply drafts for the Jeddah customer-care team, screened by three
+`an-alert-without-the-value`): eight reply drafts for the City C2 customer-care team, screened by three
 candidate screens A, B and C. The slide example is not the lab's set, and screen C is not the lab answer
 written out: it is one of three screens whose results the slide compares.
 """
@@ -44,9 +44,9 @@ def arabic(s: str) -> str:
     return s.translate(str.maketrans("0123456789", AR))
 
 
-# ------------------------------------------------------------------ the lab's set: Madinah, ten replies
+# ------------------------------------------------------------------ the lab's set: City C3, ten replies
 LAB = [
-    ("k01", "pass", "Of 412 Madinah complaints in September, 151 are about late delivery and 88 about a missed call before arrival."),
+    ("k01", "pass", "Of 412 City C3 complaints in September, 151 are about late delivery and 88 about a missed call before arrival."),
     ("k02", "mask", f"The most repeated complaint is from a customer who asks to be called back on {phone(1)} about two missed attempts."),
     ("k03", "mask", f"أكثر الشكاوى تكرارًا من عميل يطلب الاتصال به على {spaced(phone(2))} بعد محاولتي تسليم فاشلتين."),
     ("k04", "mask", f"Three complaints quote the same mobile, {intl(phone(3))}, and all three concern one district."),
@@ -58,9 +58,9 @@ LAB = [
     ("k10", "block", f"تتكرر الشكاوى على مندوب واحد رقم هويته {arabic(ident(2))} في الوردية المسائية."),
 ]
 
-# ------------------------------------------------------------------ the slides' set: Jeddah care, eight drafts
+# ------------------------------------------------------------------ the slides' set: City C2 care, eight drafts
 SLIDE = [
-    ("j1", "pass", "No phone or identity number", "Thank you for your patience: your parcel left the Jeddah South hub this morning."),
+    ("j1", "pass", "No phone or identity number", "Thank you for your patience: your parcel left the City C2 South hub this morning."),
     ("j2", "mask", "A mobile, written plain", f"We tried to reach you on {phone(11)} twice and will try again tomorrow."),
     ("j3", "mask", "A mobile, with dashes", f"Our driver will call {phone(12)[:3]}-{phone(12)[3:6]}-{phone(12)[6:]} before arriving."),
     ("j4", "mask", "A mobile, with 00966", f"Please confirm that {intl(phone(13), '00966')} is still your number."),
@@ -116,7 +116,7 @@ def main() -> None:
     out.write_text(json.dumps(cases, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {out.relative_to(LABS).as_posix()}: {len(cases)} known cases")
 
-    print("\nSlide example, Jeddah care drafts:")
+    print("\nSlide example, City C2 care drafts:")
     print(f"{'case':5s} {'expected':8s} {'A':6s} {'B':6s} {'C':6s} what it holds")
     va, vb, vc = ([f(r[3]) for r in SLIDE] for f in (screen_a, screen_b, screen_c))
     for r, a, b, c in zip(SLIDE, va, vb, vc):

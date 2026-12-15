@@ -1,4 +1,4 @@
-"""Build the supplied package of Lab 3.3 and 3.4, data/packages/dammam_q3/, from the recorded replies.
+"""Build the supplied package of Lab 3.3 and 3.4, data/packages/c1_q3/, from the recorded replies.
 
     uv run python _tools/make_package.py
 
@@ -17,11 +17,11 @@ from pathlib import Path
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import hudhud as U  # noqa: E402
+import courier as U  # noqa: E402
 
-OUT = LABS / "data" / "packages" / "dammam_q3"
+OUT = LABS / "data" / "packages" / "c1_q3"
 STEPS = [
-    ("dammam_quarters", "assist", ["deliveries", "customers"], "recomputed in SQL from definitions.md without the assistant; reconciled to 0 points"),
+    ("c1_quarters", "assist", ["deliveries", "customers"], "recomputed in SQL from definitions.md without the assistant; reconciled to 0 points"),
     ("long_short", "assist", ["deliveries", "customers", "route_plans"], "row counts after each join and an anti-join against the scope; denominator stated"),
     ("weekly_chart", "delegate", ["deliveries", "customers"], ""),
 ]
@@ -41,24 +41,24 @@ def main() -> None:
     (OUT / "run_log.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in log), encoding="utf-8", newline="\n")
     h = {r["step"]: r["headline"] for r in log}
     numbers = [
-        {"name": "Dammam on-time rate, third quarter of 2026", "value": h["dammam_quarters"]["q3_2026"], "step": "dammam_quarters", "key": "q3_2026"},
-        {"name": "Dammam on-time rate, second quarter of 2026", "value": h["dammam_quarters"]["q2_2026"], "step": "dammam_quarters", "key": "q2_2026"},
-        {"name": "On-time rate on long routes, Dammam, July to September", "value": 0.6841, "step": "long_short", "key": "long"},
-        {"name": "Late-delivery complaints from Dammam per month since July", "value": 144, "step": None, "key": None},
+        {"name": "City C1 on-time rate, third quarter of 2026", "value": h["c1_quarters"]["q3_2026"], "step": "c1_quarters", "key": "q3_2026"},
+        {"name": "City C1 on-time rate, second quarter of 2026", "value": h["c1_quarters"]["q2_2026"], "step": "c1_quarters", "key": "q2_2026"},
+        {"name": "On-time rate on long routes, City C1, July to September", "value": 0.6841, "step": "long_short", "key": "long"},
+        {"name": "Late-delivery complaints from City C1 per month since July", "value": 144, "step": None, "key": None},
     ]
     (OUT / "headline.json").write_text(json.dumps(numbers, indent=1) + "\n", encoding="utf-8", newline="\n")
-    readme = f"""# Package: why Dammam is late since July
+    readme = f"""# Package: why City C1 is late since July
 
-Analyst: the operations analyst, Hudhud Parcel. Reviewed by: nobody yet. Rerun by: nobody yet.
+Analyst: the operations analyst of the courier company. Reviewed by: nobody yet. Rerun by: nobody yet.
 
 ## Headline numbers
 
 | Number | Value |
 |---|---|
-| Dammam on-time rate, third quarter of 2026 | {h['dammam_quarters']['q3_2026']:.1%} |
-| Dammam on-time rate, second quarter of 2026 | {h['dammam_quarters']['q2_2026']:.1%} |
-| On-time rate on long routes, Dammam, July to September | 68.4% |
-| Late-delivery complaints from Dammam per month since July | 144 |
+| City C1 on-time rate, third quarter of 2026 | {h['c1_quarters']['q3_2026']:.1%} |
+| City C1 on-time rate, second quarter of 2026 | {h['c1_quarters']['q2_2026']:.1%} |
+| On-time rate on long routes, City C1, July to September | 68.4% |
+| Late-delivery complaints from City C1 per month since July | 144 |
 
 ## Files
 
@@ -78,33 +78,33 @@ All data is synthetic.
     (OUT / "README.md").write_text(readme, encoding="utf-8", newline="\n")
     notes = """# Verification notes
 
-## dammam_quarters
+## c1_quarters
 
-**What the assistant produced.** Dammam by quarter under D-2: 79.7% in the second quarter of 2026, 72.3% in the third.
+**What the assistant produced.** City C1 by quarter under D-2: 79.7% in the second quarter of 2026, 72.3% in the third.
 **How it was checked.** Recomputed in SQL from definitions.md without the assistant; reconciled to 0 points.
 **What was wrong.** Nothing in this version. An earlier reply compared UTC scans with local promises (Lab 2.1).
 
 ## long_short
 
-**What the assistant produced.** On-time rate on long routes against short ones, Dammam, July to September.
+**What the assistant produced.** On-time rate on long routes against short ones, City C1, July to September.
 **How it was checked.** Row counts after each join, an anti-join against the scope, the denominator stated.
 **What was wrong.** An earlier version joined every plan version; this version takes the plan in force.
 
 ## weekly_chart
 
-**What the assistant produced.** A weekly late-rate chart for Riyadh and Dammam.
+**What the assistant produced.** A weekly late-rate chart for City C4 and City C1.
 **How it was checked.** Not checked yet.
 **What was wrong.** Unknown.
 """
     (OUT / "notes.md").write_text(notes, encoding="utf-8", newline="\n")
-    config = {"inputs": {"deliveries": "D:/ops-share/hudhud/exports/deliveries_2026-10-12.parquet",
+    config = {"inputs": {"deliveries": "D:/ops-share/courier/exports/deliveries_2026-10-12.parquet",
                          "customers": "inputs/customers_2026-10-12.parquet",
                          "route_plans": "../../shared/route_plans_2026-10-12.parquet"},
               "outputs": {"chart": "charts/weekly_late.png", "headline": "headline.json"}}
     (OUT / "config.json").write_text(json.dumps(config, indent=1) + "\n", encoding="utf-8", newline="\n")
     dictionary = [
         {"column": "deliveries.customer_id", "meaning": "The customer who sent the parcel; joins to customers", "unit": "id, C followed by five digits"},
-        {"column": "deliveries.city", "meaning": "City of the hub that delivers the parcel", "unit": "Riyadh, Jeddah, Dammam, Madinah"},
+        {"column": "deliveries.city", "meaning": "City of the hub that delivers the parcel", "unit": "City C1, City C2, City C3, City C4"},
         {"column": "deliveries.status", "meaning": "Last status of the parcel", "unit": "delivered, failed, returned, cancelled"},
         {"column": "deliveries.created_at", "meaning": "When the order was created", "unit": "local time (UTC+3)"},
         {"column": "deliveries.promised_by", "meaning": "The delivery time promised to the customer", "unit": ""},

@@ -1,4 +1,4 @@
-"""Write the recorded replies of Rafiq, the notebook assistant, into labs/data/recorded/.
+"""Write the recorded replies of the notebook assistant into labs/data/recorded/.
 
     uv run python _tools/make_recorded.py
 

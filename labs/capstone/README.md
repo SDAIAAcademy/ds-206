@@ -1,6 +1,6 @@
 # Capstone: the assisted analysis package
 
-You answer one new question about Hudhud Parcel with an assistant, in two hours, and hand over a package
+You answer one new question about a fictional courier company (the case organisation) with an assistant, in two hours, and hand over a package
 that a peer reruns. Then you defend it for eight minutes without the assistant.
 
 ## What you submit
@@ -13,7 +13,7 @@ transcript. Your peer's `rerun_log.md` is committed in it before your defence.
 
 `questions.json` lists six questions this course has not answered, with the tables each needs. Your
 choice from Lab 3.4 is in `artifacts/capstone/choice.json`. Your own question is welcome when your
-trainer has approved it: it must be answerable from the Hudhud tables in two hours and have one rate
+trainer has approved it: it must be answerable from the tables of the courier company in two hours and have one rate
 with a clear denominator.
 
 ## Two hours
@@ -74,7 +74,7 @@ uv run python capstone/package.py rerun  ../../my-package    # the peer runs thi
 An entry of `headline.json`:
 
 ```json
-{"name": "Second-attempt rate, cash on delivery, Riyadh", "value": 0.1234, "step": "cod_second_attempts", "key": "riyadh_cod"}
+{"name": "Second-attempt rate, cash on delivery, City C4", "value": 0.1234, "step": "cod_second_attempts", "key": "c4_cod"}
 ```
 
 `step` is the step's name in the log and `key` is the key of that step's `headline`. The value above

@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Setup check
 #
-# Run this notebook once before Day 1. It builds the synthetic tables of Hudhud Parcel, checks them
+# Run this notebook once before Day 1. It builds the synthetic tables of a fictional courier company (the case organisation), checks them
 # against the reference numbers of the course, and tells you whether a hosted model is reachable.
 #
 # No key is needed for the course: every lab also runs on recorded replies. The recorded replies are
@@ -26,7 +26,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -71,7 +71,7 @@ U.check(out.error == "" and out.result is not None, "the recorded reply ran in t
 #
 # Optional. Set `OPENROUTER_API_KEY` in the environment (in Colab: the key icon, then
 # `os.environ["OPENROUTER_API_KEY"] = userdata.get("OPENROUTER_API_KEY")`). The labs use a free hosted
-# model; `HUDHUD_MODEL` chooses another, and `HUDHUD_BASE_URL` points the helper at any service that
+# model; `COURIER_MODEL` chooses another, and `COURIER_BASE_URL` points the helper at any service that
 # speaks the same chat protocol, including a model served on your own machine.
 
 # %%

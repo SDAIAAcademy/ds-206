@@ -1,6 +1,6 @@
 [
  {"column": "deliveries.customer_id", "meaning": "The customer who sent the parcel; joins to customers", "unit": "id, C followed by five digits"},
- {"column": "deliveries.city", "meaning": "City of the hub that delivers the parcel", "unit": "Riyadh, Jeddah, Dammam, Madinah"},
+ {"column": "deliveries.city", "meaning": "City of the hub that delivers the parcel", "unit": "City C1, City C2, City C3, City C4"},
  {"column": "deliveries.status", "meaning": "Last status of the parcel", "unit": "delivered, failed, returned, cancelled"},
  {"column": "deliveries.created_at", "meaning": "When the order was created", "unit": "local time (UTC+3)"},
  {"column": "deliveries.promised_by", "meaning": "The delivery time promised to the customer", "unit": ""},

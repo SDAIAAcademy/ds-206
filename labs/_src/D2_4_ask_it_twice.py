@@ -32,7 +32,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -62,7 +62,7 @@ for i, r in enumerate(x for x in live if x):
     print(f"live {i + 1}:", o.error or o.headline)
 
 # %% [markdown]
-# **Look at** the five sentences. Four name Dammam, one names Riyadh. Two say every city got worse.
+# **Look at** the five sentences. Four name City C1, one names City C4. Two say every city got worse.
 # If you had asked once, you would hold one of these five, and you would not know which.
 
 # %% [markdown]
@@ -72,7 +72,7 @@ for i, r in enumerate(x for x in live if x):
 # (`worst_city`, `measure`).
 #
 # ✏️ **Exercise** · Return one row per run, indexed by run name, with: `measure` and `worst_city` from the
-# headline; `dammam_since`, the value of `since` for Dammam; `cities_worse`, how many cities the run marks
+# headline; `c1_since`, the value of `since` for City C1; `cities_worse`, how many cities the run marks
 # as worse; and `code_like_run_1`, `U.similarity` of the run's code to the first run's.
 
 # %%
@@ -82,7 +82,7 @@ def tabulate(runs: dict, outs: dict) -> pd.DataFrame:
     for name, r in runs.items():
         res = outs[name].result.set_index("city")
         rows.append({"run": name, "measure": outs[name].headline["measure"], "worst_city": outs[name].headline["worst_city"],
-                     "dammam_since": round(float(res.since["Dammam"]), 4), "cities_worse": int(res.worse.sum()),
+                     "c1_since": round(float(res.since["City C1"]), 4), "cities_worse": int(res.worse.sum()),
                      "code_like_run_1": U.similarity(r.code, runs["run_1"].code)})
     return pd.DataFrame(rows).set_index("run")
     # END SOLUTION
@@ -95,10 +95,10 @@ except NotImplementedError:
     table = pd.DataFrame(U.load("reference/lab_2_4_table.json")).set_index("run")
 U.keep("lab_2_4_table.json", table.reset_index().to_dict("records"))
 print(table.to_string())
-rates = table[table.dammam_since < 1].dammam_since
-print(f"\nDammam's on-time rate since July, in the {len(rates)} runs that report a rate: {rates.min():.4f} to {rates.max():.4f}")
+rates = table[table.c1_since < 1].c1_since
+print(f"\nCity C1's on-time rate since July, in the {len(rates)} runs that report a rate: {rates.min():.4f} to {rates.max():.4f}")
 U.check(table.measure.nunique() == 5, "five runs, five different measures")
-U.check(table.worst_city.value_counts().to_dict() == {"Dammam": 4, "Riyadh": 1}, "four runs name Dammam, one names Riyadh")
+U.check(table.worst_city.value_counts().to_dict() == {"City C1": 4, "City C4": 1}, "four runs name City C1, one names City C4")
 
 # %% [markdown]
 # ## 3 · Decide which conclusions held in every run
@@ -107,10 +107,10 @@ U.check(table.worst_city.value_counts().to_dict() == {"Dammam": 4, "Riyadh": 1},
 # assistant varies. One that held in some runs depends on a choice, and the `measure` column says which.
 #
 # ✏️ **Exercise** · Return a dict: conclusion to the number of runs (0 to 5) that support it, for
-# `"Dammam is the worst city since July"`, `"Dammam got worse"` and `"No other city got worse"`.
+# `"City C1 is the worst city since July"`, `"City C1 got worse"` and `"No other city got worse"`.
 
 # %%
-CONCLUSIONS = ["Dammam is the worst city since July", "Dammam got worse", "No other city got worse"]
+CONCLUSIONS = ["City C1 is the worst city since July", "City C1 got worse", "No other city got worse"]
 
 
 def held(outs: dict) -> dict:
@@ -118,9 +118,9 @@ def held(outs: dict) -> dict:
     count = dict.fromkeys(CONCLUSIONS, 0)
     for o in outs.values():
         res = o.result.set_index("city")
-        count[CONCLUSIONS[0]] += o.headline["worst_city"] == "Dammam"
-        count[CONCLUSIONS[1]] += bool(res.worse["Dammam"])
-        count[CONCLUSIONS[2]] += not res.worse.drop("Dammam").any()
+        count[CONCLUSIONS[0]] += o.headline["worst_city"] == "City C1"
+        count[CONCLUSIONS[1]] += bool(res.worse["City C1"])
+        count[CONCLUSIONS[2]] += not res.worse.drop("City C1").any()
     return {k: int(v) for k, v in count.items()}
     # END SOLUTION
 
@@ -138,7 +138,7 @@ U.check(list(variability.runs_supporting) == [4, 5, 3], "the three conclusions a
 
 # The runs that disagree are not a vote: read why they disagree, against definitions.md
 print()
-for name in table.index[(table.worst_city != "Dammam") | (table.cities_worse > 1)]:
+for name in table.index[(table.worst_city != "City C1") | (table.cities_worse > 1)]:
     print(f"{name} departs because of its measure: {table.measure[name]}")
 truth = U.reference("on_time_by_city")
 print("\nplanted on-time rate by city, whole year:", truth)
@@ -148,7 +148,7 @@ print("\nplanted on-time rate by city, whole year:", truth)
 # everything), one used the system flag (two definitions). Both broke a rule the context file states.
 # Variability did not tell you the answer. It told you where to look, in five minutes.
 #
-# Report "Dammam got worse" as found. Report the other two only after verifying the run you keep, the way
+# Report "City C1 got worse" as found. Report the other two only after verifying the run you keep, the way
 # Lab 2.1 did.
 
 # %% [markdown]
@@ -161,8 +161,8 @@ def my_note():
     # BEGIN SOLUTION
     return dict(
         produced=f"Five replies to one request with the same context, model and settings: five different measures, code similarity to the first run from {table.code_like_run_1.min()} to 1.0.",
-        checked="Ran all five on the data, tabulated measure, worst city, Dammam's value and cities marked worse, and counted the runs supporting each of three conclusions.",
-        wrong=(f"Only 'Dammam got worse' held in all five; 'Dammam is worst' held in {support[CONCLUSIONS[0]]} and 'no other city got worse' in {support[CONCLUSIONS[2]]}. "
+        checked="Ran all five on the data, tabulated measure, worst city, City C1's value and cities marked worse, and counted the runs supporting each of three conclusions.",
+        wrong=(f"Only 'City C1 got worse' held in all five; 'City C1 is worst' held in {support[CONCLUSIONS[0]]} and 'no other city got worse' in {support[CONCLUSIONS[2]]}. "
                "The departing runs counted late parcels or used the system flag, against the context file."),
     )
     # END SOLUTION

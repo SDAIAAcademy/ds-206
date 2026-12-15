@@ -38,9 +38,9 @@ Participants analyse data with a coding assistant or agent in a notebook and sta
 
 ## Case study
 
-**Hudhud Parcel (هدهد للطرود).** A fictional courier with hubs in Riyadh, Jeddah, Dammam and Madinah. Its operations director asks one question, "why are we late?", and an analyst answers it over three days with an assistant called Rafiq: Day 1 turns the request into a brief, Day 2 proves the assistant's numbers, Day 3 packages the work so that a peer can rerun it.
+**The case organisation: a courier company (شركة توصيل طرود).** A fictional courier company with hubs in four Saudi cities, labelled City C1 to City C4. Its operations director asks one question, "why are we late?", and an analyst answers it over three days with a coding assistant in the notebook: Day 1 turns the request into a brief, Day 2 proves the assistant's numbers, Day 3 packages the work so that a peer can rerun it.
 
-The data is synthetic, built on the participant's machine from a fixed seed, and describes nobody: 500,000 deliveries over one year, with scans, route plans, driver shifts and 20,000 complaint texts in Arabic and English. Ten problems are planted in it, among them a definition of "on time" that changed in April, scans uploaded twice and one real effect in Dammam; `labs/README.md` lists them for trainers.
+The data is synthetic, built on the participant's machine from a fixed seed, and describes nobody: 500,000 deliveries over one year, with scans, route plans, driver shifts and 20,000 complaint texts in Arabic and English. Ten problems are planted in it, among them a definition of "on time" that changed in April, scans uploaded twice and one real effect in City C1; `labs/README.md` lists them for trainers.
 
 **The assistant in the labs.** A request carries table and column names only, the reply is code, and the notebook runs it locally. Every lab runs in full without a key, on recorded replies that were scripted for the course and are labelled as such; with a key for a free hosted model, the same cells also show a live reply. No lab downloads or runs a model on the participant's machine.
 
@@ -139,6 +139,6 @@ Each line is a capability; the examples are interchangeable.
 ### How the national references are used
 
 - **Generative AI Guidelines for Government and for the Public (SDAIA):** the basis of Day 3: what may be entered into a generative AI tool, keeping a record of an assisted analysis, marking and verifying generated code, and disclosing assistance.
-- **Data Classification Policy (NDMO):** the four levels behind the data-handling table of Lab 3.1. The assistant policy of Hudhud Parcel is fictional, written for the course on top of these levels, and says so.
+- **Data Classification Policy (NDMO):** the four levels behind the data-handling table of Lab 3.1. The assistant policy of the courier company is fictional, written for the course on top of these levels, and says so.
 - **Personal Data Protection Law and its Implementing Regulation:** why complaint texts, phone numbers and driver records are treated as personal data in the labs. The course does not teach the law; FN-106 does.
 - **AI Ethics Principles (SDAIA):** accountability and transparency, which the course turns into two habits: the analyst signs every number, and every report says what an assistant did.

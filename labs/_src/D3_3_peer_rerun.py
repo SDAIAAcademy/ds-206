@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 3 (The peer rerun) · 25 min.
 #
-# You are the peer analyst. The operations analyst's package on Dammam claims four headline numbers. You rerun every
+# You are the peer analyst. The operations analyst's package on City C1 claims four headline numbers. You rerun every
 # logged step on your own copy of the data, compare with the claims, and trace each number to the step
 # that produced it. Two numbers match. One drifted from the README. One has no step at all. Then you read
 # the two files a rerun on another computer depends on: the paths of the inputs and the data dictionary.
@@ -35,7 +35,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import hudhud as U
+import courier as U
 
 pd.set_option("display.width", 160)
 con = U.con()  # the first call builds the synthetic tables, once (about 20 seconds)
@@ -43,14 +43,14 @@ con = U.con()  # the first call builds the synthetic tables, once (about 20 seco
 # %% [markdown]
 # ## 1 · Read the package's README and its log
 #
-# The package is in `data/packages/dammam_q3/`: a README with the headline numbers, `run_log.jsonl`,
+# The package is in `data/packages/c1_q3/`: a README with the headline numbers, `run_log.jsonl`,
 # `headline.json` (each number with the step and key it claims to come from), `notes.md`, `config.json`
 # (where the inputs are) and `data_dictionary.json` (what each column means).
 
 # %%
-print(U.load("packages/dammam_q3/README.md"))
-log = U.load("packages/dammam_q3/run_log.jsonl")
-claims = U.load("packages/dammam_q3/headline.json")
+print(U.load("packages/c1_q3/README.md"))
+log = U.load("packages/c1_q3/run_log.jsonl")
+claims = U.load("packages/c1_q3/headline.json")
 for rec in log:
     print(f"step {rec['seq']} · {rec['step']:16s} mode: {rec['mode']:9s} model: {rec['model']} {rec['settings']} "
           f"| gaps: {U.log_gaps(rec) or 'none'}")
@@ -146,8 +146,8 @@ print(f"\ndrift: the README says {drift.claimed:.4f}, the logged step gives {dri
 import json, re
 from pathlib import PurePosixPath
 
-config = U.load("packages/dammam_q3/config.json")
-dictionary = U.load("packages/dammam_q3/data_dictionary.json")
+config = U.load("packages/c1_q3/config.json")
+dictionary = U.load("packages/c1_q3/data_dictionary.json")
 ALIAS = {"d": "deliveries", "c": "customers", "p": "route_plans"}
 used = sorted({f"{ALIAS[a]}.{col}" for rec in log for a, col in re.findall(r"\b([dcp])\.([a-z_]+)", rec["code"])})
 print(json.dumps(config["inputs"], indent=1))

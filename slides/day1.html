@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome. Ask the room: who has put a number from an assistant into a report this month, and who recomputed it first? Count both hands. The gap between the two counts is the course. Rhythm of each day: four sessions, each about 25 minutes of concepts and a 25-minute lab on one case, Hudhud Parcel. Every lab ends with a three-sentence verification note. The pre-work quiz told you who needs a hand with joins: pair them now.</p></aside>
+  <aside class="notes"><p>Welcome. Ask the room: who has put a number from an assistant into a report this month, and who recomputed it first? Count both hands. The gap between the two counts is the course. Rhythm of each day: four sessions, each about 25 minutes of concepts and a 25-minute lab on one case: a fictional courier company in four Saudi cities (the case organisation). Every lab ends with a three-sentence verification note. The pre-work quiz told you who needs a hand with joins: pair them now.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -13,21 +13,21 @@
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Analyst</span>What is our on-time delivery rate?</div>
-      <div class="msg ai bad"><span class="who">Rafiq, assistant</span>Your on-time delivery rate is 85.3%. I joined deliveries to their delivery scans and averaged the on-time flag.</div>
+      <div class="msg ai bad"><span class="who">Assistant</span>Your on-time delivery rate is 85.3%. I joined deliveries to their delivery scans and averaged the on-time flag.</div>
     </div>
     <div class="stack">
-      <div class="stat"><div class="big">79.4%</div><div class="lbl">the rate under Hudhud's own written definition</div></div>
+      <div class="stat"><div class="big">79.4%</div><div class="lbl">the rate under the courier company's own written definition</div></div>
       <div class="card c-coral flat"><h4>No error was raised</h4><p class="small mb0">Valid SQL, a number between 0 and 1, a confident sentence. Six points from the answer.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Introduce the case: Hudhud Parcel, a fictional courier in Riyadh, Jeddah, Dammam and Madinah; 500,000 synthetic deliveries from October 2025 to September 2026. The operations director asks: late deliveries jumped since April, why, and which city do we fix first? You are the operations analyst. Rafiq is the assistant in your notebook. Both numbers on the slide are from Lab 1.1: 0.8533 from the recorded reply, 0.7942 under definition D-2 on dispatched parcels. Say plainly that Rafiq's replies in the labs are scripted for the course so the whole room checks the same code, and that with a key the same request also goes to a live free model.</p></aside>
+  <aside class="notes"><p>Introduce the case: the courier company, with hubs in four Saudi cities labelled City C1 to City C4; 500,000 synthetic deliveries from October 2025 to September 2026. The operations director asks: late deliveries jumped since April, why, and which city do we fix first? You are the operations analyst, with a coding assistant in your notebook. Both numbers on the slide are from Lab 1.1: 0.8533 from the recorded reply, 0.7942 under definition D-2 on dispatched parcels. Say plainly that the assistant's replies in the labs are scripted for the course so the whole room checks the same code, and that with a key the same request also goes to a live free model.</p></aside>
 </section>
 
 <section class="slide" id="five-quiet-places" data-lo="LO1 LO3" data-label="Five places">
   <div class="kicker">Where to look</div>
   <h2>An analysis goes wrong quietly in five places</h2>
   <table class="t small">
-    <tr><th>Place</th><th>The silent choice</th><th>At Hudhud</th></tr>
+    <tr><th>Place</th><th>The silent choice</th><th>At the courier company</th></tr>
     <tr><td><b>Definition</b></td><td>What the measure means</td><td>The on-time rule changed on 1 April 2026; the system flag follows whichever was in force</td></tr>
     <tr><td><b>Grain</b></td><td>What one row is, after each join</td><td>A scan can be uploaded twice; a route has several plan versions</td></tr>
     <tr><td><b>Filter</b></td><td>Which rows left, and why</td><td>Test shipments, cancelled orders, the last day of a period</td></tr>
@@ -102,7 +102,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>What do you know when the reply runs?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Rafiq returns a query for "share of parcels with a second delivery attempt". It runs without error and prints 0.11. What has been established?</p>
+    <p class="lead">The assistant returns a query for "share of parcels with a second delivery attempt". It runs without error and prints 0.11. What has been established?</p>
     <div class="opts">
       <div class="opt" data-why="Treats a plausible value as a verified one: 0.11 is plausible under several different denominators">That 11% is about right, since the value is plausible</div>
       <div class="opt" data-ok>That the query is valid SQL on these tables</div>
@@ -158,7 +158,7 @@
   <table class="t small">
     <tr><th>#</th><th>Step</th><th>Mode</th><th>#</th><th>Step</th><th>Mode</th></tr>
     <tr><td>1</td><td>Decide what late means</td><td><span class="pill c-coral">keep</span></td><td>6</td><td>Join route plans, long against short</td><td><span class="pill c-cyan">assist</span></td></tr>
-    <tr><td>2</td><td>Load and profile the tables</td><td><span class="pill c-teal">delegate</span></td><td>7</td><td>Cause or coincidence in Dammam</td><td><span class="pill c-coral">keep</span></td></tr>
+    <tr><td>2</td><td>Load and profile the tables</td><td><span class="pill c-teal">delegate</span></td><td>7</td><td>Cause or coincidence in City C1</td><td><span class="pill c-coral">keep</span></td></tr>
     <tr><td>3</td><td>Remove tests and duplicate scans</td><td><span class="pill c-cyan">assist</span></td><td>8</td><td>Summarise complaint categories</td><td><span class="pill c-cyan">assist</span></td></tr>
     <tr><td>4</td><td>Monthly on-time rate</td><td><span class="pill c-cyan">assist</span></td><td>9</td><td>Tidy the notebook</td><td><span class="pill c-teal">delegate</span></td></tr>
     <tr><td>5</td><td>Chart from the checked table</td><td><span class="pill c-teal">delegate</span></td><td>10</td><td>Recommend which city first</td><td><span class="pill c-coral">keep</span></td></tr>
