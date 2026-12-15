@@ -152,7 +152,7 @@ Lab 2.1 · 25 min
 
 Run an assistant's code on seven parcels whose answer you know, then recompute its on-time rate in SQL and reconcile the gap, one cause per row.
 
-[D2_1_recompute_in_sql.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb)
 
 - [ ] Run the assisted analysis and read its number (3 min)
 - [ ] Run the code on a small case whose answer you know (5 min)
@@ -307,7 +307,7 @@ Lab 2.2 · 25 min
 
 Find the seeded join and filter errors in an assisted analysis, and name the check that found each.
 
-[D2_2_joins_filters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_2_joins_filters.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_2_joins_filters.ipynb)
 
 - [ ] Run the assisted analysis and read its claim (4 min)
 - [ ] Count rows before and after each join (7 min)
@@ -419,7 +419,7 @@ Lab 2.3 · 25 min
 
 Check an assistant's chart and complaint summary against the data, claim by claim.
 
-[D2_3_charts_and_words.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_3_charts_and_words.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_3_charts_and_words.ipynb)
 
 - [ ] Recompute the charted series and read its encodings (8 min)
 - [ ] Redraw the chart from the checked table (4 min)
@@ -528,7 +528,7 @@ Lab 2.4 · 25 min
 
 Repeat one request five times; tabulate differences in code, numbers and conclusions.
 
-[D2_4_ask_it_twice.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_4_ask_it_twice.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_4_ask_it_twice.ipynb)
 
 - [ ] Run five replies to one fixed request (5 min)
 - [ ] Tabulate choices, code and numbers per run (8 min)

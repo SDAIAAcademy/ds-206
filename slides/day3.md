@@ -157,7 +157,7 @@ Lab 3.1 · 25 min
 
 Route ten tables and aggregates to an approved hosted assistant, an approved local one or none, prove one decision on the data and enforce all of them with a guard tested on known requests.
 
-[D3_1_which_data_where.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb)
 
 - [ ] Read the register of approved assistants and the table catalogue (5 min)
 - [ ] Route each table to an approved assistant, or to none (7 min)
@@ -288,7 +288,7 @@ Lab 3.2 · 25 min
 
 Freeze the inputs of one assisted step to files named by checksum, log its request, parameters, code and metrics, and rerun it from the log alone.
 
-[D3_2_run_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb)
 
 - [ ] Read an incomplete log and list what a rerun lacks (4 min)
 - [ ] Freeze the inputs and write the log record (10 min)
@@ -417,7 +417,7 @@ Lab 3.3 · 25 min
 
 Rerun a supplied package from its logs, check that the numbers match its README, and check its paths and data dictionary.
 
-[D3_3_peer_rerun.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb)
 
 - [ ] Read the package's README and its log (3 min)
 - [ ] Rerun every logged step on your data (6 min)
@@ -531,7 +531,7 @@ Lab 3.4 · 25 min
 
 Write the method and disclosure paragraph from the log, test it against the log, and choose the capstone question.
 
-[D3_4_disclosure.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb)
 
 - [ ] List the assisted steps from the log (5 min)
 - [ ] Write the method and disclosure paragraph (8 min)

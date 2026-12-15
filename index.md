@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-206/slides/day1.md
   - Name the five places where an assisted analysis goes wrong without an error
   - List the assumptions in an assistant's code, line by line
   - Test an assumption by changing it and reading how far the number moves
-  - [Lab 1.1: One line in, six assumptions out (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_1_one_line_request.ipynb)
+  - [Lab 1.1: One line in, six assumptions out](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_1_one_line_request.ipynb)
 - **Session 2: Delegate, assist or keep**
   - Distinguish delegating a step, being assisted on it and keeping it
   - Sort the steps of an analysis plan with a reason for each
   - Plan the checking time that assisted drafts need against the time available
-  - [Lab 1.2: Delegate, assist or keep (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_2_delegate_assist_keep.ipynb)
+  - [Lab 1.2: Delegate, assist or keep](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_2_delegate_assist_keep.ipynb)
 - **Session 3: The delegation brief**
   - Write the five parts of a delegation brief
   - Write acceptance checks that a reviewer can apply without asking the author
   - Turn a failed check into a precise follow-up request
-  - [Lab 1.3: A brief with acceptance checks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_3_delegation_brief.ipynb)
+  - [Lab 1.3: A brief with acceptance checks](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_3_delegation_brief.ipynb)
 - **Session 4: Context files for a project**
   - Decide what belongs in a project context file and what belongs in a brief
   - Write the definitions, checks and prohibitions of an analysis project as rules
   - Compare two runs of one brief on code, numbers and checks
-  - [Lab 1.4: A project context file (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_4_context_file.ipynb)
+  - [Lab 1.4: A project context file](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_4_context_file.ipynb)
 
 ### Day 2: Verify
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-206/slides/day2.md
   - Test an assistant's code on a small case whose answer you worked out by hand
   - Recompute a headline rate in SQL without an assistant
   - Reconcile two numbers by applying one difference at a time
-  - [Lab 2.1: Recompute and reconcile (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb)
+  - [Lab 2.1: Recompute and reconcile](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb)
 - **Session 2: Joins, filters and denominators**
   - Count rows before and after each join to find a fan-out
   - Find the rows a filter dropped with an anti-join
   - State the denominator of a rate in one sentence and test the code against it
-  - [Lab 2.2: Four seeded errors (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_2_joins_filters.ipynb)
+  - [Lab 2.2: Four seeded errors](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_2_joins_filters.ipynb)
 - **Session 3: Charts and words**
   - Read a chart's axis, measure and time window against the table behind it
   - Split a written summary into claims and test each with a query
   - Check that a summary does not misstate one city or language group
-  - [Lab 2.3: A chart and a summary against the data (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_3_charts_and_words.ipynb)
+  - [Lab 2.3: A chart and a summary against the data](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_3_charts_and_words.ipynb)
 - **Session 4: Ask it twice**
   - Explain why one request yields different analyses between runs
   - Tabulate the analytic choices, numbers and conclusions of repeated runs
   - Separate the conclusions that held in every run from those that did not
-  - [Lab 2.4: Five runs of one request (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_4_ask_it_twice.ipynb)
+  - [Lab 2.4: Five runs of one request](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_4_ask_it_twice.ipynb)
 
 ### Day 3: Reproduce and disclose
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-206/slides/day3.md
   - Check an assistant against the organisation's register before it receives anything
   - Route each table, at the level its owner set, to an approved assistant or to none
   - Enforce the routing with a guard tested on requests whose verdict is known
-  - [Lab 3.1: Approved assistants, routed and guarded (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb)
+  - [Lab 3.1: Approved assistants, routed and guarded](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb)
 - **Session 2: Frozen inputs and run logs**
   - List what a log record must hold for a step to be rerun
   - Freeze a step's inputs to files and reference each by its checksum
   - Rerun a logged step from the log line and the frozen files alone
-  - [Lab 3.2: Frozen inputs and a run log (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb)
+  - [Lab 3.2: Frozen inputs and a run log](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb)
 - **Session 3: The peer rerun**
   - Rerun a package from its log without asking its author
   - Classify each headline number as matched, drifted from the README or without a step
   - Find the paths and undefined columns that stop a rerun on another computer
-  - [Lab 3.3: Rerun a supplied package (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb)
+  - [Lab 3.3: Rerun a supplied package](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb)
 - **Session 4: Disclosing assistance**
   - Derive the assisted steps of an analysis from its log
   - Write a method and disclosure paragraph that the log supports
   - Choose a capstone question and route its tables before starting
-  - [Lab 3.4: Method, disclosure and the capstone question (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb)
+  - [Lab 3.4: Method, disclosure and the capstone question](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb)
 
 ### Capstone: Capstone: the assisted analysis package and its defence
 
@@ -183,4 +183,4 @@ An individual assisted analysis of a new question about the courier company, bui
 
 SDAIA Academy · Data Science Track · Analysis with AI Assistants: Delegate, Verify, Reproduce
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 32ba8da
+Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit 32ba8da

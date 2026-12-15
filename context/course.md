@@ -146,7 +146,7 @@ Lab 1.1 · 25 min
 
 Give an assistant a one-line request; list every assumption it made, then test three of them with one query each.
 
-[D1_1_one_line_request.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_1_one_line_request.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_1_one_line_request.ipynb)
 
 - [ ] Send the one-line request and run the reply (5 min)
 - [ ] List every assumption in the reply's code (8 min)
@@ -272,7 +272,7 @@ Lab 1.2 · 25 min
 
 Sort a ten-step plan into delegate, assist or keep, with reasons, and set the checking time the assisted steps need against the time available.
 
-[D1_2_delegate_assist_keep.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_2_delegate_assist_keep.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_2_delegate_assist_keep.ipynb)
 
 - [ ] Read the plan and the three questions (4 min)
 - [ ] Mark the ten steps, with a reason each (8 min)
@@ -394,7 +394,7 @@ Lab 1.3 · 25 min
 
 Write a brief with acceptance checks for three steps and run it: one check fails, one follow-up fixes it.
 
-[D1_3_delegation_brief.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_3_delegation_brief.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_3_delegation_brief.ipynb)
 
 - [ ] Complete the brief until it has no gaps (8 min)
 - [ ] Write three acceptance checks as functions (8 min)
@@ -509,7 +509,7 @@ Lab 1.4 · 25 min
 
 Add a project context file, rerun a brief and compare the outputs on code, numbers and acceptance checks.
 
-[D1_4_context_file.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_4_context_file.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D1_4_context_file.ipynb)
 
 - [ ] Read the starting context file and find its gaps (4 min)
 - [ ] Write the three missing sections (8 min)
@@ -672,7 +672,7 @@ Lab 2.1 · 25 min
 
 Run an assistant's code on seven parcels whose answer you know, then recompute its on-time rate in SQL and reconcile the gap, one cause per row.
 
-[D2_1_recompute_in_sql.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_1_recompute_in_sql.ipynb)
 
 - [ ] Run the assisted analysis and read its number (3 min)
 - [ ] Run the code on a small case whose answer you know (5 min)
@@ -827,7 +827,7 @@ Lab 2.2 · 25 min
 
 Find the seeded join and filter errors in an assisted analysis, and name the check that found each.
 
-[D2_2_joins_filters.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_2_joins_filters.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_2_joins_filters.ipynb)
 
 - [ ] Run the assisted analysis and read its claim (4 min)
 - [ ] Count rows before and after each join (7 min)
@@ -939,7 +939,7 @@ Lab 2.3 · 25 min
 
 Check an assistant's chart and complaint summary against the data, claim by claim.
 
-[D2_3_charts_and_words.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_3_charts_and_words.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_3_charts_and_words.ipynb)
 
 - [ ] Recompute the charted series and read its encodings (8 min)
 - [ ] Redraw the chart from the checked table (4 min)
@@ -1048,7 +1048,7 @@ Lab 2.4 · 25 min
 
 Repeat one request five times; tabulate differences in code, numbers and conclusions.
 
-[D2_4_ask_it_twice.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_4_ask_it_twice.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D2_4_ask_it_twice.ipynb)
 
 - [ ] Run five replies to one fixed request (5 min)
 - [ ] Tabulate choices, code and numbers per run (8 min)
@@ -1220,7 +1220,7 @@ Lab 3.1 · 25 min
 
 Route ten tables and aggregates to an approved hosted assistant, an approved local one or none, prove one decision on the data and enforce all of them with a guard tested on known requests.
 
-[D3_1_which_data_where.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_1_which_data_where.ipynb)
 
 - [ ] Read the register of approved assistants and the table catalogue (5 min)
 - [ ] Route each table to an approved assistant, or to none (7 min)
@@ -1351,7 +1351,7 @@ Lab 3.2 · 25 min
 
 Freeze the inputs of one assisted step to files named by checksum, log its request, parameters, code and metrics, and rerun it from the log alone.
 
-[D3_2_run_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_2_run_log.ipynb)
 
 - [ ] Read an incomplete log and list what a rerun lacks (4 min)
 - [ ] Freeze the inputs and write the log record (10 min)
@@ -1480,7 +1480,7 @@ Lab 3.3 · 25 min
 
 Rerun a supplied package from its logs, check that the numbers match its README, and check its paths and data dictionary.
 
-[D3_3_peer_rerun.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_3_peer_rerun.ipynb)
 
 - [ ] Read the package's README and its log (3 min)
 - [ ] Rerun every logged step on your data (6 min)
@@ -1594,7 +1594,7 @@ Lab 3.4 · 25 min
 
 Write the method and disclosure paragraph from the log, test it against the log, and choose the capstone question.
 
-[D3_4_disclosure.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-206/blob/main/labs/D3_4_disclosure.ipynb)
 
 - [ ] List the assisted steps from the log (5 min)
 - [ ] Write the method and disclosure paragraph (8 min)
