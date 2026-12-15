@@ -4,7 +4,7 @@
 # Day 2 · Session 1 (Recompute it another way) · 25 min.
 #
 # The assistant analysed City C1 by quarter in pandas and reports no clear deterioration. You first run its code
-# on six parcels whose answer you worked out by hand. Then you recompute the rate in SQL, from the
+# on seven parcels whose answer you worked out by hand. Then you recompute the rate in SQL, from the
 # definitions and without an assistant, find a different number, and explain the whole gap: one cause per
 # row, until the two numbers meet.
 #
