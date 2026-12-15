@@ -18,12 +18,12 @@ Participants analyse data with a coding assistant or agent in a notebook and sta
 
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
-| LO1 | Identify which analysis steps suit delegation and which need the analyst's own judgement, with a reason for each, given a ten-step plan for the courier's late-delivery question | Awareness | the plan marked delegate, assist or keep, at least eight of ten matching the reference |
+| LO1 | Identify which analysis steps suit delegation and which need the analyst's own judgement, with a reason for each and the checking time each delegated step needs, given a ten-step plan for the courier's late-delivery question | Awareness | the plan marked delegate, assist or keep, at least eight of ten matching the reference, with the checking time set against the time available |
 | LO2 | Prepare a delegation brief stating question, data, definitions, constraints and acceptance checks before the assistant runs, given the operations director's request and the delivery tables | Applied | a brief whose checks a reviewer can apply without asking the author |
-| LO3 | Test assisted analyses by recomputing headline numbers another way and checking joins, filters, denominators and chart encodings, given three assisted analyses with seeded errors | Applied | a verification note per analysis naming each error and the check that found it |
+| LO3 | Test assisted analyses by running their code on cases with known results, recomputing headline numbers another way and checking joins, filters, denominators and chart encodings, given three assisted analyses with seeded errors | Applied | a verification note per analysis naming each error and the check that found it |
 | LO4 | Measure run-to-run variability by repeating one request five times and comparing code, numbers and conclusions, given a fixed prompt, dataset and model settings | Applied | a variability table stating which conclusions held in every run |
-| LO5 | Classify analysis data by sensitivity and assign each table to a local assistant, a hosted assistant or neither, given the courier tables and the organisation's assistant policy | Applied | a data-handling table consistent with the classification policy |
-| LO6 | Deliver an assisted analysis package that another analyst can rerun and audit from logged prompts, code, data and verification notes, given a new question and a two-hour budget | Performance | a repository that a peer reruns to the same headline numbers, defended live |
+| LO5 | Route each table of an analysis to an approved local assistant, an approved hosted assistant or none, and enforce the routing before any request leaves, given the owners' classification levels, the register of approved assistants and the organisation's assistant policy | Applied | a data-handling table consistent with the policy and the register, and a guard that gives known requests their known verdicts |
+| LO6 | Deliver an assisted analysis package that another analyst can rerun and audit from logged prompts, parameters, code, metrics, frozen inputs referenced by checksum, relative paths, a data dictionary and verification notes, given a new question and a two-hour budget | Performance | a repository that a peer reruns to the same headline numbers, defended live |
 
 <!-- academy:units -->
 ## Units
@@ -67,9 +67,9 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 ## Capstone
 
-An assisted analysis package for a new question in a public repository with prompts, agent transcripts, code, verification notes and a README of headline numbers a peer reproduced; eight-minute defence
+An assisted analysis package for a new question in a public repository with prompts, agent transcripts, code, a data dictionary, verification notes and a README of headline numbers a peer reproduced; eight-minute defence
 
-**Submission:** a link to a public repository built from `labs/capstone/starter`, holding the brief, the context file, the run log and transcripts, the code, the verification notes, the variability table, the data-handling table and a README whose headline numbers are written from the log. A peer's rerun log is committed in it before the defence. The repository holds synthetic course data only. The brief, the two-hour plan and the scoring guide are in `labs/capstone/README.md`.
+**Submission:** a link to a public repository built from `labs/capstone/starter`, holding the brief, the context file, the run log and transcripts, the code, the verification notes, the variability table, the data-handling table, a data dictionary and a README whose headline numbers are written from the log, with every path relative to the repository. A peer's rerun log is committed in it before the defence. The repository holds synthetic course data only. The brief, the two-hour plan and the scoring guide are in `labs/capstone/README.md`.
 
 **Defence:** eight minutes without the assistant: five on the delegation choices and what verification found, then one headline number, chosen by the assessor, recomputed live.
 
@@ -78,7 +78,7 @@ An assisted analysis package for a new question in a public repository with prom
 - **Pre-work (two hours):** the setup check, an entry quiz on joins and group-bys, and an hour with the course assistant in tutor mode (the "Pre-work tutor" task of the Ask AI panel on the course page): `labs/prework/README.md`.
 - **AI use:** AI-off in the supervised check and in the first recomputation of each verification lab (Labs 2.1 to 2.3); AI-full in the delegation labs and the capstone, where every number is still defended without the assistant; AI-tutor in the pre-work. The labs README gives the mode of each lab.
 - **Follow-up task:** one assisted analysis at work or on open data, with a verification note for each headline number, sent to the trainer.
-- **Practice questions:** `assessments/bank.json`, 32 questions across the six outcomes, published on the practice page of the course site.
+- **Practice questions:** `assessments/bank.json`, 49 questions across the six outcomes, published on the practice page of the course site.
 - **The supervised check** (AI-off: find the errors in a printed assisted analysis and recompute two numbers in SQL) is an exam and is not in this repository.
 
 ## Prerequisites

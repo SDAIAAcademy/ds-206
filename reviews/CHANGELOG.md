@@ -39,6 +39,10 @@ Science track; FN-106 owns classification and is recalled, not taught again.
   The helper module is `labs/courier.py` (variables `COURIER_*`) and the supplied package is
   `labs/data/packages/c1_q3`. Data, recorded replies, package, references and the two Day 2 charts
   were regenerated; no number changed.
+- Review fixes: Lab 2.1's introduction says seven parcels, as its task does; the notes of Lab 3.1 expect
+  four of eight requests blocked, and those of the data dictionary slide fifteen columns read, as the
+  solution runs print. The README's outcome table, capstone text and question count (49) follow
+  `course.json`.
 
 ## 2027.2.0 (2026-11-24)
 
