@@ -87,7 +87,19 @@
     "encoding|encodes",
     "temperature",
     "seed",
-    "variability table|variability tables"
+    "variability table|variability tables",
+    "classification level|classification levels",
+    "personal data",
+    "approved assistant|approved assistants",
+    "schema|schemas",
+    "frozen input|frozen inputs",
+    "run log|run logs",
+    "checksum|checksums",
+    "reproduced|reproducible|reproducibility",
+    "drifted|drift",
+    "relative path|relative paths",
+    "data dictionary|data dictionaries",
+    "disclosure|disclosures"
   ],
   "case_study": {
     "name": "A fictional courier company",
