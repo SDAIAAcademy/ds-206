@@ -57,7 +57,7 @@ for rec in log:
 
 # %% [markdown]
 # **Look at** the gaps column before running anything. One step has no `verified_by`. That is not a
-# rerun problem; it is a disclosure problem, and Lab 3.4 returns to it.
+# rerun problem; it is a problem for what the report says about checks, and Lab 3.4 returns to it.
 
 # %% [markdown]
 # ## 2 · Rerun every logged step on your data
@@ -256,4 +256,4 @@ out_dir.mkdir(parents=True, exist_ok=True)
 # ## Carry forward
 #
 # `artifacts/lab_3_3/rerun_log.md` is the shape of the peer rerun log in the capstone. Lab 3.4 writes the
-# disclosure paragraph for this same package, from its log.
+# paragraph on the assistant's part for this same package, from its log.

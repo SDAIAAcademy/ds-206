@@ -271,7 +271,7 @@ note = U.note("2.3", **parts)
 # 2. "Fewest complaints" is true by count; "needs the least attention" does not follow, because City C3
 #    has the most complaints per 1,000 parcels. A claim is checked whole.
 # 3. The labels cover all 20,000 complaints and can be counted. Reading a few more texts repeats the
-#    sampling problem, and the texts carry personal data.
+#    sampling problem, and the texts carry customers' names and phone numbers.
 #
 # </details>
 #
