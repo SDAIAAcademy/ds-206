@@ -1,7 +1,7 @@
 ---
 course: "Analysis with AI Assistants: Delegate, Verify, Reproduce"
 code: "DS-206"
-version: "2027.3.0"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-206/index.html"
@@ -183,4 +183,4 @@ An individual assisted analysis of a new question about the courier company, bui
 
 SDAIA Academy · Data Science Track · Analysis with AI Assistants: Delegate, Verify, Reproduce
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit 32ba8da
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-16 · commit f134301

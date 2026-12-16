@@ -2,25 +2,25 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T08:39:18Z",
-    "version": "2027.3.0",
-    "commit": "32ba8da"
+    "at": "2026-12-16T13:16:33Z",
+    "version": "2027.4.0",
+    "commit": "f134301"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 4,
-    "slides": 135,
-    "words": 10302,
-    "notes": 119,
-    "notes_ratio": 0.88,
+    "slides": 137,
+    "words": 10358,
+    "notes": 122,
+    "notes_ratio": 0.89,
     "activities": 14,
     "styles": 21,
     "slide_minutes": null,
     "components": {
-      "cards": 76,
+      "cards": 75,
       "pills": 20,
-      "callouts": 52,
+      "callouts": 53,
       "tables": 31,
       "code": 11,
       "tokens": 0,
@@ -42,7 +42,7 @@
       "columns": 69,
       "images": 2,
       "drawings": 12,
-      "fragments": 0
+      "fragments": 361
     },
     "minutes": 600
   },
@@ -52,10 +52,10 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Delegate with intent",
-      "slides": 40,
-      "words": 3182,
-      "notes": 35,
-      "notes_ratio": 0.88,
+      "slides": 42,
+      "words": 3259,
+      "notes": 38,
+      "notes_ratio": 0.9,
       "activities": 4,
       "styles": 9,
       "slide_minutes": null,
@@ -84,7 +84,7 @@
         "columns": 21,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 106
       },
       "minutes": 200,
       "sessions": [
@@ -92,10 +92,10 @@
           "n": 1,
           "label": "Session 1",
           "title": "What assistants get wrong in analysis",
-          "slides": 9,
-          "words": 678,
-          "notes": 8,
-          "notes_ratio": 0.89,
+          "slides": 10,
+          "words": 748,
+          "notes": 9,
+          "notes_ratio": 0.9,
           "activities": 1,
           "styles": 6,
           "slide_minutes": null,
@@ -124,7 +124,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 23
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Delegate, assist or keep",
           "slides": 10,
-          "words": 794,
+          "words": 795,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -165,7 +165,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 32
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "The delegation brief",
           "slides": 9,
-          "words": 739,
+          "words": 742,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -206,7 +206,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 29
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Context files for a project",
           "slides": 10,
-          "words": 815,
+          "words": 806,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -247,7 +247,7 @@
             "columns": 7,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -260,7 +260,7 @@
       "label": "Day 2",
       "title": "Verify",
       "slides": 42,
-      "words": 3259,
+      "words": 3234,
       "notes": 37,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -291,7 +291,7 @@
         "columns": 26,
         "images": 2,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 129
       },
       "minutes": 200,
       "sessions": [
@@ -300,7 +300,7 @@
           "label": "Session 1",
           "title": "Recompute it another way",
           "slides": 9,
-          "words": 760,
+          "words": 737,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -331,7 +331,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Joins, filters and denominators",
           "slides": 10,
-          "words": 792,
+          "words": 796,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -350,7 +350,7 @@
           "components": {
             "cards": 10,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 4,
             "code": 3,
             "tokens": 0,
@@ -372,7 +372,7 @@
             "columns": 7,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 24
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "Charts and words",
           "slides": 9,
-          "words": 661,
+          "words": 646,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -391,7 +391,7 @@
           "components": {
             "cards": 5,
             "pills": 0,
-            "callouts": 4,
+            "callouts": 3,
             "tables": 2,
             "code": 1,
             "tokens": 0,
@@ -413,7 +413,7 @@
             "columns": 6,
             "images": 2,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 34
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Ask it twice",
           "slides": 11,
-          "words": 796,
+          "words": 805,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -454,7 +454,7 @@
             "columns": 7,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 45
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,16 +467,16 @@
       "label": "Day 3",
       "title": "Reproduce and disclose",
       "slides": 41,
-      "words": 3306,
+      "words": 3308,
       "notes": 36,
       "notes_ratio": 0.88,
       "activities": 5,
       "styles": 0,
       "slide_minutes": null,
       "components": {
-        "cards": 17,
+        "cards": 16,
         "pills": 10,
-        "callouts": 21,
+        "callouts": 22,
         "tables": 11,
         "code": 4,
         "tokens": 0,
@@ -498,7 +498,7 @@
         "columns": 19,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 121
       },
       "minutes": 200,
       "sessions": [
@@ -507,16 +507,16 @@
           "label": "Session 1",
           "title": "Approved assistants for confidential data",
           "slides": 8,
-          "words": 713,
+          "words": 695,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
-            "cards": 3,
+            "cards": 2,
             "pills": 10,
-            "callouts": 4,
+            "callouts": 5,
             "tables": 3,
             "code": 1,
             "tokens": 0,
@@ -538,7 +538,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Frozen inputs and run logs",
           "slides": 9,
-          "words": 719,
+          "words": 741,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -579,7 +579,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 26
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "The peer rerun",
           "slides": 10,
-          "words": 775,
+          "words": 776,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -620,7 +620,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 38
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Disclosing assistance",
           "slides": 11,
-          "words": 849,
+          "words": 846,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -661,7 +661,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 30
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,7 +674,7 @@
       "label": "Capstone",
       "title": "Capstone: the assisted analysis package and its defence",
       "slides": 12,
-      "words": 555,
+      "words": 557,
       "notes": 11,
       "notes_ratio": 0.92,
       "activities": 0,
@@ -705,7 +705,7 @@
         "columns": 3,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 5
       },
       "minutes": null,
       "sessions": []

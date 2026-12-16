@@ -1,7 +1,7 @@
 ---
 course: "Analysis with AI Assistants: Delegate, Verify, Reproduce"
 code: "DS-206"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -64,7 +64,7 @@ Course map: Day 2 of 3, session 1 of 4
 | The assistant, in pandas | 86.9% | 87.1% | 87.1% | 84.3% | "Steady, a dip of under three points" |
 | You, in SQL from the definitions | 79.6% | 80.0% | 79.7% | 72.3% | A fall of 7.4 points |
 
-> **Two numbers that differ are not yet a finding.** One of them is wrong, or both are. Until the gap is explained you do not know which.
+> **Two numbers that differ are not yet a finding:** one is wrong, or both, and until the gap is explained you do not know which.
 
 #### [day2#what-makes-a-path-independent] A second path verifies only what it does not share with the first
 
@@ -73,7 +73,7 @@ Course map: Day 2 of 3, session 1 of 4
 - **Independent.**
   - Starts from the written definitions
   - Starts from the base table, one row per parcel
-  - Written by you, before reading the first path's code closely
+  - Written by you, before reading the first path closely
 - **Not independent.**
   - The same query, translated to another engine
   - The same joined table, aggregated differently
@@ -83,7 +83,7 @@ Course map: Day 2 of 3, session 1 of 4
 
 #### [day2#known-case-first] Run the assistant's code on a case whose answer you know
 
-*Lab 2.1, before the recomputation*
+*Before the recomputation*
 
 | Seven City C1 parcels, promised by 18:00 | D-2 |
 | --- | --- |
@@ -94,48 +94,46 @@ Course map: Day 2 of 3, session 1 of 4
 | 7: delivered in May | other quarter |
 | By hand: 2 of 5. The code returns 3 of 4 | 40% / 75% |
 
-- Build the case before you read the code.
-- One row for each edge of the definition.
+- A known case: a few rows whose answer you work out by hand first.
 - Parcel 3 looks on time in UTC. Parcel 5 left the denominator.
-- Keep the case. Rerun it whenever the code changes.
+- Keep it; rerun it after every code change.
 
-#### [day2#reconcile-one-cause-per-row] Reconcile the gap one cause per row, until nothing is left
+#### [day2#reconcile-one-cause-per-row] Reconcile the gap one cause at a time
 
-*Lab 2.1, measured*
+*Explaining the gap*
 
 | City C1, third quarter of 2026 | On-time rate | Change |
 | --- | --- | --- |
 | The assistant's method | 84.28% |  |
-| + compare in local time, not UTC | 74.73% | *−9.54* |
+| + compare in local time, not UTC | 74.73% | −9.54 |
 | + quarter of `created_at`, not of the scan | 74.78% | +0.04 |
-| + every dispatched parcel, undelivered ones late | 72.46% | *−2.31* |
+| + every dispatched parcel, undelivered ones late | 72.46% | −2.31 |
 | + no test shipments | 72.26% | −0.21 |
 | Your SQL | 72.26% | 0 left |
 
-- Change **one** choice per row.
-- The first row reproduces their number; the last equals yours.
-- The changes add up to the whole gap: 12.0 points.
-- A remainder means an error nobody has found yet, possibly yours.
+- A table that moves from their number to yours, one changed choice per row, is a bridge.
+- The changes sum to the gap: 12.0 points.
+- A remainder is an error not yet found, possibly yours.
 
 #### [day2#the-error-hid-the-finding] One time-zone error hid the one thing the director needed
 
 *Why it mattered here*
 
-- **−7.4 points** City C1's on-time rate from the second to the third quarter of 2026, under D-2
+- **−7.4 points** City C1's on-time rate, second to third quarter of 2026, under D-2
 - **−2.8 points** the same change in the assisted analysis
 
-- **The mechanism.** A UTC scan time compared with a local promise makes every parcel delivered up to three hours after the cut-off look on time.
-- **The coincidence.** City C1's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.
+- **The mechanism.** Comparing a UTC scan time with a local promise makes parcels up to three hours late look on time.
+- **The coincidence.** City C1's new problem is evening deliveries just after the cut-off: the very parcels the error hides.
 
 #### [day2#first-recomputation-is-yours] The first recomputation is done without the assistant
 
-*The course's AI policy*
+*The assistant closed*
 
 - **Independence.** A second query from the same assistant shares its reading of the columns and its habits.
 - **Skill.** Finding what is wrong in code is the skill that erodes when unused.
-- **Accountability.** In the defence you recompute one headline number live, with no assistant. Practise here.
+- **Accountability.** In the capstone defence you recompute a number with the assistant closed. Practise here.
 
-> **After that** the assistant is welcome: to explain a measured gap, or to write the rows of a bridge you designed.
+> **After that** the assistant is welcome: to explain a measured gap, or draft the rows of your bridge.
 
 #### [day2#check-independent] Which recomputation is independent?
 
@@ -177,14 +175,14 @@ Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#reading-someone-elses-joins] You can write a safe join. Today you audit one you did not write
 
-*What you already know*
+*From writing to auditing*
 
-- **From SQL and Data Wrangling (FN-104).**
-  - Grain, keys and cardinality
-  - Filters and NULL
-  - Joins that do not double count
-  - Testing queries
-- **What changes with an assistant.**
+- **When you write the join.**
+  - You chose the grain
+  - You know which keys repeat
+  - You placed each filter
+  - You tested as you went
+- **When an assistant writes it.**
   - The query arrives complete and fluent
   - You did not make its choices
   - It joins tables you would have left out
@@ -192,16 +190,16 @@ Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#count-rows-around-each-join] Count rows and distinct keys after every join
 
-*Check 1 · Lab 2.2, measured*
+*Check 1 · Rows and keys*
 
 | Stage of the assisted query | Rows | Distinct parcels | Reading |
 | --- | --- | --- | --- |
 | deliveries, with its filters | 21,158 | 21,158 | One row is one parcel |
-| + join `route_plans` | 22,699 | 21,158 | *1,541 extra rows: plan versions* |
-| + left join `driver_shifts` | 23,778 | 21,158 | *More rows: split shifts* |
-| + `AND s.hours >= 8` | 21,620 | 20,164 | *994 parcels gone* |
+| + join `route_plans` | 22,699 | 21,158 | 1,541 extra rows: plan versions |
+| + left join `driver_shifts` | 23,778 | 21,158 | More rows: split shifts |
+| + `AND s.hours >= 8` | 21,620 | 20,164 | 994 parcels gone |
 
-> **The fastest check in analysis.** If rows and distinct keys differ, one parcel has become several rows, and every average after it is weighted wrongly.
+> **If rows and distinct keys differ,** a parcel has become several rows, and every later average is weighted wrongly.
 
 #### [day2#pick-the-row-you-mean] Several rows per key, and the join took them all
 
@@ -222,8 +220,8 @@ JOIN plan p
  AND p.route_id = s.route_id
 ```
 
-- **route_plans.** One row per version. A route replanned at midday has two or three.
-- **driver_shifts.** One row per shift. A driver on a split shift has two that day.
+- **route_plans.** One row per version; a replanned route has two or three.
+- **driver_shifts.** One row per shift. A split shift is two rows that day.
 - **Ask of every join.** What is one row on the right, and is the key unique there?
 
 #### [day2#left-join-made-inner] A condition on the right table turns a left join into an inner join
@@ -240,15 +238,19 @@ WHERE d.city = 'City C1'
   AND s.hours >= 8
 ```
 
-- **What it did.** Removed every parcel whose driver had no single shift of eight hours: 994 parcels on split-shift days.
+- **What it did.** Dropped every parcel whose driver had no eight-hour shift: 994 parcels on split-shift days.
 - **What nobody asked.** The reply said "kept full shifts". The request never mentioned shifts.
 
-#### [day2#anti-join-finds-the-missing] An anti-join against the scope names every missing row
+#### [day2#anti-join-finds-the-missing] Which parcels never reached the result?
 
-*Check 2 · Lab 2.2, measured*
+*Check 2 · Missing rows*
+
+> **Recap.** An anti-join keeps the rows of one table that have no match in another.
+
+The scope: every row the request's sentence covers, whatever the query's filters kept.
 
 ```sql
--- file: Which parcels of the scope are not in the result?
+-- file: Scope rows not in the result
 WITH scope AS (...),   -- from the sentence
      j AS (SELECT DISTINCT delivery_id
            FROM (...))  -- their joined rows
@@ -260,7 +262,7 @@ WHERE j.delivery_id IS NULL
 GROUP BY reason
 ```
 
-| Missing from the assisted result | Parcels |
+| Missing | Parcels |
 | --- | --- |
 | Driver on a split shift | 994 |
 | Never delivered: failed or returned | 688 |
@@ -280,11 +282,11 @@ GROUP BY reason
 | each counted once | rows equal distinct parcels |
 | the plan in force | the highest version only |
 
-> **No sentence, no rate.** The sentence goes into the report, under the number.
+> **No sentence, no rate:** it goes in the report, under the number.
 
-#### [day2#conclusion-survived-numbers-did-not] The conclusion survived. The numbers did not
+#### [day2#conclusion-survived-numbers-did-not] What survived the repair?
 
-*After the repair*
+*Long routes against short*
 
 | City C1, July to September 2026 | Short routes | Long routes | Gap | Counted |
 | --- | --- | --- | --- | --- |
@@ -292,7 +294,7 @@ GROUP BY reason
 | Corrected | 79.0% | 68.1% | 11.0 points | 22,082 parcels |
 
 - **What to say.** Parcels on routes above 60 planned stops are on time 11 points less often: 68.1% against 79.0%.
-- **What not to say.** "The direction was right." A report quotes rates, and both were over two points too high.
+- **What not to say.** "The direction was right." A report quotes rates; both were over two points high.
 
 #### [day2#check-fan-out] Which check finds it first?
 
@@ -332,7 +334,7 @@ Find the seeded join and filter errors in an assisted analysis, and name the che
 
 Course map: Day 2 of 3, session 3 of 4
 
-#### [day2#a-chart-is-three-encodings] Three encodings decide what a chart says
+#### [day2#a-chart-is-three-encodings] Three choices decide what a chart says
 
 *Reading a chart you did not draw*
 
@@ -340,17 +342,17 @@ Course map: Day 2 of 3, session 3 of 4
 - **The axis.** Where does it start? Is the scale the same for every series?
 - **The window.** Which periods are shown, and is each one complete?
 
-> **Read the code, not the picture:** the plot call states all three.
+How numbers become marks (measure and axis) is the chart's encoding. The plot call states all three: read the code, not the picture.
 
-#### [day2#same-data-two-charts] Same parcels, same weeks, opposite message
+#### [day2#same-data-two-charts] Same parcels, same weeks, two charts
 
-*Lab 2.3, drawn from the lab's run*
+*Two charts, one query*
 
 Figure: The assistant's chart: counts, an axis from 300, two partial weeks.
 
 Figure: Redrawn: rates, an axis from 0, complete weeks.
 
-#### [day2#count-or-rate] By count City C4 is the problem. By rate it is City C1
+#### [day2#count-or-rate] Which city is the problem?
 
 *The measure*
 
@@ -359,24 +361,23 @@ Figure: Redrawn: rates, an axis from 0, complete weeks.
 | Late parcels per week | 847 | 464 |
 | Share of dispatched parcels late | 20.3% | 27.7% |
 
-- The operations director asked **which city to fix first**.
-- A count answers "where are most of the late parcels?"
-- A rate answers "where is the service worst?"
-- Both are legitimate. The chart must say which it shows, and the title must not claim the other.
+- The director asked **which city to fix first**.
+- A count answers "where are most of the late parcels?" A rate answers "where is the service worst?"
+- Both are legitimate; the chart says which it shows, and its title claims nothing else.
 
 #### [day2#a-summary-is-a-list-of-claims] A summary is a list of claims, and each claim has a query
 
-*Words · Lab 2.3, measured*
+*Checking words*
 
 | The assistant's sentence | Verdict | All 20,000 complaints say |
 | --- | --- | --- |
-| Damaged parcels are the most common complaint, about half | *fails* | Late is first at 36%; damaged is 23% |
-| Most complaints are written in English | *fails* | 56% are in Arabic |
-| City C3 has the fewest complaints, so it needs the least attention | *fails* | Fewest by count, most per 1,000 parcels: 60.3 |
+| Damaged parcels are the most common complaint, about half | fails | Late is first at 36%; damaged is 23% |
+| Most complaints are written in English | fails | 56% are in Arabic |
+| City C3 has the fewest complaints, so it needs the least attention | fails | Fewest by count, most per 1,000 parcels: 60.3 |
 | Late-delivery complaints from City C1 rose after June | holds | From 94 to 144 a month |
-| Arabic and English complaints raise the same issues | *fails* | Late is 40% of Arabic complaints, 32% of English |
+| Arabic and English complaints raise the same issues | fails | Late: 40% of Arabic, 32% of English |
 
-#### [day2#what-the-summary-was-written-from] The summary was written from the first 500 rows
+#### [day2#what-the-summary-was-written-from] What was the summary written from?
 
 *Read the code before the words*
 
@@ -399,9 +400,9 @@ The export is sorted by channel, email first.
 
 > **A model cannot read 20,000 texts in one request, so something chose which ones it read.** Find out what.
 
-#### [day2#who-the-summary-misstated] The sample left out a city and a language
+#### [day2#who-the-summary-misstated] Whom did the summary misstate?
 
-*Responsible use*
+*Whose complaints counted*
 
 - **City C3.** Fewest complaints by count: 3,239. Most per 1,000 parcels: **60.3**, against 38 to 40 in the other three cities. The summary: "needs the least attention".
 - **Customers who write in Arabic.** 56% of all complaints. Late delivery is 40% of what they raise, against 32% for English. The summary: "the same issues in the same proportions".
@@ -445,43 +446,45 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 
 Course map: Day 2 of 3, session 4 of 4
 
-#### [day2#one-request-five-answers] One request, one context file, the same settings, five answers
+#### [day2#one-request-five-answers] One request, one context file, the same settings, five runs
 
-*Lab 2.4, measured*
+*Asking five times*
 
 | Run | What it measured | Worst city | City C1 since July | Cities "worse" | Code like run 1 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | D-2, dispatched parcels | City C1 | 72.3% | 1 | 1.00 |
 | 2 | D-2, delivered parcels | City C1 | 74.6% | 1 | 0.82 |
-| 3 | Late parcels per month | *City C4* | 2,042 a month | *4* | 0.37 |
-| 4 | The system flag | City C1 | 72.3% | *4* | 0.73 |
+| 3 | Late parcels per month | City C4 | 2,042 a month | 4 | 0.37 |
+| 4 | The system flag | City C1 | 72.3% | 4 | 0.73 |
 | 5 | D-2, against April to June only | City C1 | 72.3% | 1 | 0.73 |
 
-> **If you had asked once,** you would hold one of these five and would not know which.
+> **Asked once,** you would hold one of these five and not know which.
 
-#### [day2#why-runs-differ] Runs differ because the model samples and the request leaves room
+#### [day2#why-runs-differ] Why do five runs of one request differ?
 
 *Sources of variation*
 
-- **Sampling.** Each word is drawn at random. Temperature widens or narrows the draw; even zero rarely gives identical output.
+- **Random draws.** The reply is drawn at random, a word at a time. Its temperature setting widens or narrows the draw; a seed fixes it, where the service allows.
 - **Room in the request.** "Got worse" allows several measures and baselines. Each run picks one.
-- **A moving service.** A hosted model can be updated behind the same name. Next month's run is another run.
+- **A moving service.** A provider's model can change behind the same name: next month's run is another run.
 
-> **You control the middle one.** A brief that fixes the measure and the baseline removes most of the spread.
+> **You control the middle one:** a brief that fixes measure and baseline removes most of the spread.
 
 #### [day2#many-analysts-one-dataset] Twenty-nine teams, one data set, one question
 
 *Not only models*
 
-- **0.89 to 2.93** range of the estimated effect, as odds ratios, across the teams
-- **20 and 9** teams that found a significant effect, and teams that did not
-- **21** different combinations of covariates among 29 analyses
+- **0.89 to 2.93** range of the teams' estimated effects, where 1 means no effect
+- **20 and 9** teams that found an effect beyond chance, and teams that did not
+- **21** different sets of factors adjusted for, among 29 analyses
 
 > **The difference:** an analyst can be asked why. The assistant makes new choices on every run, silently.
 
 #### [day2#which-conclusions-held] Report as found only what held in every run
 
-*The variability table*
+*Five runs, three conclusions*
+
+A variability table counts, for each conclusion, the runs that support it.
 
 | Item | Value |
 | --- | --- |
@@ -490,7 +493,7 @@ Course map: Day 2 of 3, session 4 of 4
 | No other city got worse | 3 of 5 |
 
 - **Held in every run.** Robust to the choices the assistant varies. Still to be verified once.
-- **Held in some.** Depends on a choice. Find the choice before the conclusion goes anywhere.
+- **Held in some.** Depends on a choice: find it before the conclusion goes anywhere.
 
 #### [day2#disagreement-is-not-a-vote] Three of five is not "60% true"
 
@@ -501,10 +504,8 @@ Course map: Day 2 of 3, session 4 of 4
 | 3 | Counted late parcels per month | A growing company has more of everything |
 | 4 | Averaged the system flag | Two definitions before and after April |
 
-- A choice is right or wrong under the definitions. It is not outvoted.
-- Both departing runs broke a rule the context file states.
-- Variability told you **where to look**. The definitions told you who was right.
-- Then verify the run you keep, as in Lab 2.1.
+- A choice is right or wrong under the definitions, not outvoted; both departing runs broke a rule of the context file.
+- Variability told you **where to look**; the definitions told you who was right. Then verify the run you keep.
 
 #### [day2#stable-is-not-verified] Five identical answers can be identically wrong
 
@@ -560,4 +561,4 @@ Repeat one request five times; tabulate differences in code, numbers and conclus
 
 *Tomorrow · Day 3*
 
-Decide which tables may reach a hosted assistant, a local one or neither; log one assisted analysis so that it can be rerun; rerun a colleague's package from its log; write the method and disclosure paragraph; and choose your capstone question.
+Decide which tables may reach a hosted assistant, a local one or neither; log one assisted analysis so it can be rerun; rerun a colleague's work from its log; say in writing what the assistant did; and choose your capstone question.

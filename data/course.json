@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T08:39:18Z",
-    "version": "2027.3.0",
-    "commit": "32ba8da"
+    "at": "2026-12-16T13:16:33Z",
+    "version": "2027.4.0",
+    "commit": "f134301"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-206",
     "code": "DS-206",
-    "version": "2027.3.0",
+    "version": "2027.4.0",
     "title": "Analysis with AI Assistants: Delegate, Verify, Reproduce",
     "tagline": "Delegate analysis steps to an assistant, prove every number another way, and hand over work a peer can rerun",
     "description": "Participants analyse data with a coding assistant or agent in a notebook and stay accountable for every number. For a fictional courier company they decide which steps to delegate, brief the assistant with acceptance checks, prove results by recomputing key numbers another way, measure how answers vary between runs, decide which data may go to which assistant, and package an analysis that a peer reruns from logged prompts, code and data.",

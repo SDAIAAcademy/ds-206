@@ -58,14 +58,14 @@
         "Treats a plausible value as a verified one: 0.11 is plausible under several different denominators",
         "",
         "Assumes the assistant read the definitions: it saw column names, and nothing in the request stated a denominator",
-        "Confuses running once with being reproducible: a second run may choose another join or filter"
+        "Confuses running once with giving the same answer every time: a second run may choose another join or filter"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 10
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 12
     },
     {
       "id": "check-which-to-keep-q1",
@@ -99,9 +99,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 20
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 22
     },
     {
       "id": "check-acceptance-q1",
@@ -135,9 +135,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 29
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 31
     },
     {
       "id": "check-context-file-q1",
@@ -171,9 +171,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 37
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 39
     },
     {
       "id": "check-day1-review-q1",
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 3
     },
     {
@@ -238,13 +238,13 @@
         "Translating the same query keeps its join and its filters: both versions will agree, right or wrong",
         "The assistant's review shares its own reading of the tables; agreement with itself is not evidence",
         "",
-        "A different period answers a different question: a matching rate elsewhere says nothing about this number"
+        "A different city answers a different question: a matching rate elsewhere says nothing about this number"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 11
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 21
     },
     {
@@ -309,14 +309,14 @@
       "misconceptions": [
         "Checks only the first half: a correct count does not make the conclusion follow",
         "",
-        "More texts repeat the sampling problem and expose personal data; the labelled column covers every complaint",
+        "More texts repeat the sampling problem and expose customers' names and phone numbers; the labelled column covers every complaint",
         "A share of complaints is not a rate of the service: it moves when other categories move"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 30
     },
     {
@@ -351,8 +351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 39
     },
     {
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 3
     },
     {
@@ -415,7 +415,7 @@
       "displayMode": "full",
       "explanation": "P-5 lets an approved assistant see any schema, and P-4 lets A-1 take rows of Public data.",
       "misconceptions": [
-        "Assumes pseudonymous ids make rows Public: driver_shifts holds a person's working hours and stays Restricted",
+        "Assumes an id in place of a name makes rows Public: driver_shifts holds a person's working hours and stays Restricted",
         "A sample is rows: P-5 allows names of columns, not example values of a Restricted table",
         "A personal account is not in the register: under P-9 it receives nothing, not even a schema, whatever model it runs",
         ""
@@ -423,8 +423,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 10
     },
     {
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 19
     },
     {
@@ -495,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 29
     },
     {
@@ -531,8 +531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 38
     },
     {
@@ -543,7 +543,7 @@
         "Delegate it: a convention is a known right answer that the assistant can look up",
         "Keep it: the choice changes every later number and the analyst must defend it",
         "Delegate it, then ask the assistant to confirm the choice it made in a second request",
-        "Skip it: the system flag already encodes a definition, so no decision is needed"
+        "Skip it: the system flag already holds a definition, so no decision is needed"
       ],
       "key": {
         "indices": [
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-del-02",
@@ -595,15 +595,15 @@
       "explanation": "The input is already checked and a wrong chart shows when its axes and values are read against the table, so the step can be delegated.",
       "misconceptions": [
         "Confuses the importance of a step with whether an error in it is cheap to detect",
-        "The numbers were already checked; the chart needs its encoding read, not a recomputation",
+        "The numbers were already checked; the chart needs its axes read, not a recomputation",
         "",
         "Plot code is short and its output is inspected directly"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-del-03",
@@ -637,8 +637,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-del-04",
@@ -672,8 +672,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-del-05",
@@ -707,8 +707,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-brf-01",
@@ -742,8 +742,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-brf-02",
@@ -777,8 +777,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-brf-03",
@@ -812,8 +812,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-brf-04",
@@ -847,8 +847,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-brf-05",
@@ -882,8 +882,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-ver-01",
@@ -917,8 +917,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-ver-02",
@@ -952,8 +952,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-ver-03",
@@ -987,8 +987,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-ver-04",
@@ -1022,8 +1022,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-ver-05",
@@ -1057,8 +1057,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-ver-06",
@@ -1092,8 +1092,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-var-01",
@@ -1127,8 +1127,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-var-02",
@@ -1162,15 +1162,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-var-03",
       "type": "single",
       "prompt": "Which set of columns makes a variability table useful to a reviewer?",
       "options": [
-        "Run number, time taken, tokens used, cost of the run, whether the run finished",
+        "Run number, time taken, length of the reply, cost of the run, whether the run finished",
         "Run number, code length, model name, number of tables used, number of joins",
         "Run number, similarity score to the first run, temperature, seed, model name",
         "Run number, measure used, headline number, conclusion, supported by the data or not"
@@ -1197,8 +1197,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-var-04",
@@ -1232,8 +1232,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-var-05",
@@ -1267,8 +1267,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-dat-01",
@@ -1302,8 +1302,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-dat-02",
@@ -1311,7 +1311,7 @@
       "prompt": "For two days the labs sent requests about a Restricted table to a hosted model. Why was that within the policy?",
       "options": [
         "Only table and column names were sent; no row left the notebook",
-        "The data was pseudonymised first, so the rows were no longer personal",
+        "Names were replaced by codes first, so the rows were no longer personal",
         "Free hosted models do not store the prompts that they receive",
         "The table was reclassified as Public for the length of the course"
       ],
@@ -1330,15 +1330,15 @@
       "explanation": "The policy lets the schema of any table be shown; the model wrote code that ran locally on the rows.",
       "misconceptions": [
         "",
-        "Nothing was pseudonymised, and that would not open the hosted route",
+        "No names were replaced by codes, and that would not open the hosted route",
         "What a service stores is not something the analyst can rely on or verify",
         "The level did not change; what was sent did"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-dat-03",
@@ -1372,8 +1372,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-dat-04",
@@ -1407,8 +1407,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-dat-05",
@@ -1442,8 +1442,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-dat-06",
@@ -1477,8 +1477,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-rep-01",
@@ -1512,8 +1512,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-rep-02",
@@ -1547,8 +1547,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-rep-03",
@@ -1582,8 +1582,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-rep-04",
@@ -1617,8 +1617,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-rep-05",
@@ -1652,8 +1652,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-rep-06",
@@ -1687,8 +1687,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000
     },
     {
       "id": "q-del-06",
@@ -1722,9 +1722,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 9
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 11
     },
     {
       "id": "q-del-07",
@@ -1758,9 +1758,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 18
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 20
     },
     {
       "id": "q-del-08",
@@ -1794,9 +1794,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 18
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 20
     },
     {
       "id": "q-brf-06",
@@ -1830,9 +1830,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 24
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 26
     },
     {
       "id": "q-brf-07",
@@ -1866,9 +1866,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
-      "slide": 36
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
+      "slide": 38
     },
     {
       "id": "q-ver-07",
@@ -1902,8 +1902,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 7
     },
     {
@@ -1938,8 +1938,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 15
     },
     {
@@ -1974,8 +1974,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 26
     },
     {
@@ -2011,8 +2011,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 36
     },
     {
@@ -2047,8 +2047,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 5
     },
     {
@@ -2083,8 +2083,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 9
     },
     {
@@ -2092,7 +2092,7 @@
       "type": "single",
       "prompt": "An analyst logs a step that computes a monthly churn rate of 3.8% from the live subscriptions table. A month later, a peer reruns the logged code and gets 4.1%. The log holds the request, the model, the temperature, the code and the metric, but nothing about the data. Which logging practice would have let the peer explain the gap?",
       "options": [
-        "Freezing the step's inputs to files and logging each file's relative path and checksum",
+        "Freezing the step's inputs to files and logging each file's path and checksum",
         "Logging the assistant's full reply text, including its explanation of the churn rate",
         "Rerunning the step every month and logging the average of all the churn rates",
         "Logging the metric with four decimal places instead of one, so small changes show"
@@ -2119,8 +2119,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 15
     },
     {
@@ -2131,7 +2131,7 @@
         "The first step reran on other data, since its metric moved by 0.7 points from the log",
         "The second step should be rerun on the current table, so that it produces a metric",
         "The first step's code or environment differs; the second step's input changed after the run",
-        "Both steps are reproduced, because one gave a metric and the other stopped safely"
+        "Both steps passed, because one gave a metric and the other stopped safely"
       ],
       "key": {
         "indices": [
@@ -2150,13 +2150,13 @@
         "Matching checksums rule out a data change; the gap comes from somewhere else",
         "Rerunning on the current table defeats the frozen input and produces a number on other data",
         "",
-        "A different metric and a rerun that cannot start are two findings, not a reproduction"
+        "A different metric and a rerun that cannot start are two findings, not a pass"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 15
     },
     {
@@ -2192,8 +2192,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 27
     },
     {
@@ -2228,8 +2228,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 24
     },
     {
@@ -2264,8 +2264,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797323958000,
-      "updatedAt": 1797323958000,
+      "createdAt": 1797426993000,
+      "updatedAt": 1797426993000,
       "slide": 36
     }
   ]

@@ -95,4 +95,4 @@ only shows the shape; it is not an answer.
 | Verification notes | 30 | Every headline number recomputed another way; joins, filters and denominators checked; the errors found are named |
 | Variability and reproducibility | 25 | Five logged runs compared; the peer reaches every headline number from the log |
 | Data handling and disclosure | 15 | A handling table consistent with the policy; a paragraph the log supports, including what was not verified |
-| Findings | 15 | A direct answer to the question with its limits; a verified null result scores in full |
+| Findings | 15 | A direct answer to the question with its limits; a verified finding of no difference scores in full |

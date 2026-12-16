@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T08:39:18Z",
-    "version": "2027.3.0",
-    "commit": "32ba8da"
+    "at": "2026-12-16T13:16:33Z",
+    "version": "2027.4.0",
+    "commit": "f134301"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,8 +29,17 @@
     },
     {
       "deck": "day1",
-      "id": "s1",
+      "id": "course-map",
       "n": 3,
+      "session": 0,
+      "title": "The course at a glance",
+      "text": "Analysis with AI Assistants: Delegate, Verify, Reproduce The course at a glance Day 1 You are here Delegate with intent What assistants get wrong in analysis Lab 1.1 Delegate, assist or keep Lab 1.2 The delegation brief Lab 1.3 Context files for a project Lab 1.4 Day 2 Verify Recompute it another way Lab 2.1 Joins, filters and denominators Lab 2.2 Charts and words Lab 2.3 Ask it twice Lab 2.4 Day 3 Reproduce and disclose Approved assistants for confidential data Lab 3.1 Frozen inputs and run logs Lab 3.2 The peer rerun Lab 3.3 Disclosing assistance Lab 3.4 Capstone The assisted analysis package and its defence",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "s1",
+      "n": 4,
       "session": 1,
       "title": "What assistants get wrong in analysis",
       "text": "Session 1 What assistants get wrong in analysis Name the five places where an assisted analysis goes wrong without an error List the assumptions in an assistant's code, line by line Test an assumption by changing it and reading how far the number moves 01 Day 1 Delegate with intent You are here Day 2 Verify Day 3 Reproduce and disclose Capstone",
@@ -38,8 +47,17 @@
     },
     {
       "deck": "day1",
+      "id": "course-assumes",
+      "n": 5,
+      "session": 1,
+      "title": "Three ideas this course takes as known",
+      "text": "A refresher Three ideas this course takes as known The grain of a table is what one row stands for; every count and average rests on it. When a join key repeats on one side, one row becomes several: a fan-out. Stored times are often in Coordinated Universal Time (UTC), three hours behind Saudi local time.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
       "id": "it-ran-is-all-you-know",
-      "n": 4,
+      "n": 6,
       "session": 1,
       "title": "The code ran. That is all you know",
       "text": "The case The code ran. That is all you know AnalystWhat is our on-time delivery rate? AssistantYour on-time delivery rate is 85.3%. I joined deliveries to their delivery scans and averaged the on-time flag. 79.4% the rate under the courier company's own written definition No error was raised Valid SQL, a number between 0 and 1, a confident sentence. Six points from the answer.",
@@ -48,7 +66,7 @@
     {
       "deck": "day1",
       "id": "five-quiet-places",
-      "n": 5,
+      "n": 7,
       "session": 1,
       "title": "An analysis goes wrong quietly in five places",
       "text": "Where to look An analysis goes wrong quietly in five places Place The silent choice At the courier company Definition What the measure means The on-time rule changed on 1 April 2026; the system flag follows whichever was in force Grain What one row is, after each join A scan can be uploaded twice; a route has several plan versions Filter Which rows left, and why Test shipments, cancelled orders, the last day of a period Denominator Out of what Delivered parcels, or every parcel that left a hub? Time Which clock, which calendar Scan times are UTC, promises are local: three hours apart",
@@ -57,43 +75,43 @@
     {
       "deck": "day1",
       "id": "one-question-six-numbers",
-      "n": 6,
+      "n": 8,
       "session": 1,
-      "title": "One question, six numbers, 9.7 points apart",
-      "text": "Lab 1.1, measured One question, six numbers, 9.7 points apart D-1 all year, delivered only 89.2% The reply: flag, joined to scans 85.3% Flag, one row per parcel 83.9% Flag, tests removed 83.8% D-2 all year, delivered only 81.9% D-2 all year, dispatched 79.4% Every row runs. Each is \"the on-time rate\" under some reading. Only the last follows the written definition.",
+      "title": "One question, six numbers",
+      "text": "Six readings One question, six numbers D-1 is the on-time rule before 1 April 2026; D-2 is the rule since. D-1 all year, delivered only 89.2% The reply: flag, joined to scans 85.3% Flag, one row per parcel 83.9% Flag, tests removed 83.8% D-2 all year, delivered only 81.9% D-2 all year, dispatched 79.4% Every row runs, 9.7 points apart. Each is \"the on-time rate\" under some reading. Only the last follows the written definition.",
       "href": "../slides/day1.html#one-question-six-numbers"
     },
     {
       "deck": "day1",
       "id": "april-jump-is-the-ruler",
-      "n": 7,
+      "n": 9,
       "session": 1,
-      "title": "The April jump is a change of ruler, not of deliveries",
-      "text": "The director's question, first look The April jump is a change of ruler, not of deliveries On-time rate March 2026 April 2026 Dashboard tile (system flag) 89.4% 80.0% D-2 applied to both months 79.9% 79.8% What changed on 1 April On time now means by the promised hour, and a parcel never delivered counts as late. What an assistant sees A column named on_time_flag. Nothing in its name says it holds two rules.",
+      "title": "What made the April jump?",
+      "text": "The director's question, first look What made the April jump? On-time rate March 2026 April 2026 Dashboard tile (system flag) 89.4% 80.0% D-2 applied to both months 79.9% 79.8% What changed on 1 April On time now means by the promised hour, and a parcel never delivered counts as late. What an assistant sees A column named on_time_flag. Nothing in its name says it holds two rules.",
       "href": "../slides/day1.html#april-jump-is-the-ruler"
     },
     {
       "deck": "day1",
       "id": "agents-on-analysis-benchmarks",
-      "n": 8,
+      "n": 10,
       "session": 1,
-      "title": "Agents are weakest where analysis needs several steps and context",
-      "text": "Beyond one case Agents are weakest where analysis needs several steps and context 14.55% accuracy of the best agent on the hardest tasks of DABstep, over 450 multi-step data analysis tasks from a financial analytics platform BLADE, 12 research datasets Compared with expert analysts, language models were \"often limited to basic analyses\". What the hard tasks share Several steps, documentation that must be read, and one precise answer.",
+      "title": "Where do assistants fail most on analysis?",
+      "text": "Beyond one case Where do assistants fail most on analysis? An assistant that runs its own code, reads the output and goes on alone is an agent. 14.55% accuracy of the best agent on DABstep's hardest tasks, from over 450 multi-step analysis tasks of a financial analytics platform BLADE, 12 research datasets Compared with expert analysts, the models tested were \"often limited to basic analyses\". What the hard tasks share Several steps, documentation that must be read, and one precise answer.",
       "href": "../slides/day1.html#agents-on-analysis-benchmarks"
     },
     {
       "deck": "day1",
       "id": "read-the-code-as-choices",
-      "n": 9,
+      "n": 11,
       "session": 1,
       "title": "Read the reply as a list of choices, not as an answer",
-      "text": "The method of Lab 1.1 Read the reply as a list of choices, not as an answer 1 · The measure Which column or expression is averaged or counted? → 2 · Each join What is one row before it, and after it? → 3 · Each filter Which rows left? Which should have left and stayed? → 4 · The pool Which periods and groups are folded into one number? Then test. Change one choice, rerun, read how far the number moves. A choice that moves it is an assumption worth stating.",
+      "text": "A reading method Read the reply as a list of choices, not as an answer 1 · The measure Which column or expression is averaged or counted? → 2 · Each join What is one row before it, and after it? → 3 · Each filter Which rows left? Which should have left and stayed? → 4 · The pool Which periods and groups are folded into one number? Then test. Change one choice and rerun: a choice that moves the number is an assumption to state.",
       "href": "../slides/day1.html#read-the-code-as-choices"
     },
     {
       "deck": "day1",
       "id": "check-it-ran",
-      "n": 10,
+      "n": 12,
       "session": 1,
       "title": "What do you know when the reply runs?",
       "text": "Checkpoint What do you know when the reply runs? The assistant returns a query for \"share of parcels with a second delivery attempt\". It runs without error and prints 0.11. What has been established? That 11% is about right, since the value is plausible That the query is valid SQL on these tables That the denominator is dispatched parcels That a second run would print 0.11 again",
@@ -102,7 +120,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 11,
+      "n": 13,
       "session": 1,
       "title": "One line in, six assumptions out",
       "text": "Lab 1.1 · 25 min One line in, six assumptions out Give an assistant a one-line request; list every assumption it made, then test three of them with one query each. Open in Colab Send the one-line request and run the reply 5 min List every assumption in the reply's code 8 min Test three assumptions with one query each 8 min Write the verification note 4 min ✱ Stretch: Send the same line to your own assistant and compare its assumptions",
@@ -111,7 +129,7 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 12,
+      "n": 14,
       "session": 2,
       "title": "Delegate, assist or keep",
       "text": "Session 2 Delegate, assist or keep Distinguish delegating a step, being assisted on it and keeping it Sort the steps of an analysis plan with a reason for each Plan the checking time that assisted drafts need against the time available 02 Day 1 Delegate with intent You are here Day 2 Verify Day 3 Reproduce and disclose Capstone",
@@ -120,16 +138,16 @@
     {
       "deck": "day1",
       "id": "three-modes",
-      "n": 13,
+      "n": 15,
       "session": 2,
-      "title": "Every step of a plan is delegated, assisted or kept",
-      "text": "A vocabulary Every step of a plan is delegated, assisted or kept Delegate The assistant does the step. You check the result with a light check: a count, the axes, a diff. Profile the tables. Assist The assistant drafts. You do the part that decides the number, or you recompute it another way. The monthly on-time rate. Keep You do it. The assistant may criticise your draft; it does not decide. What \"late\" means this year.",
+      "title": "Each step of a plan goes one of three ways",
+      "text": "Sharing the work Each step of a plan goes one of three ways Delegate The assistant does the step. You check the result with a light check: a count, the axes, a diff. Profile the tables. Assist The assistant drafts. You do the part that decides the number, or you recompute it another way. The monthly on-time rate. Keep You do it. The assistant may criticise your draft; it does not decide. What \"late\" means this year.",
       "href": "../slides/day1.html#three-modes"
     },
     {
       "deck": "day1",
       "id": "three-questions-sort",
-      "n": 14,
+      "n": 16,
       "session": 2,
       "title": "Three questions sort most steps",
       "text": "A rule of thumb Three questions sort most steps Is judgement the product? A definition, a causal claim, a recommendation. Then keep. Is the result cheap to check? A count against the source, a chart you can read. Are the stakes high? Would a wrong result reach a decision before anyone noticed? def suggest(step): if step[\"judgement_is_the_product\"]: return \"keep\" if step[\"cheap_to_check\"] and not step[\"high_stakes\"]: return \"delegate\" return \"assist\" The rule moves the judgement, it does not remove it. Someone still decides what is cheap to check and what is high stakes.",
@@ -138,52 +156,52 @@
     {
       "deck": "day1",
       "id": "ten-steps-sorted",
-      "n": 15,
+      "n": 17,
       "session": 2,
-      "title": "Ten steps: three delegated, four assisted, three kept",
-      "text": "The late-delivery plan Ten steps: three delegated, four assisted, three kept # Step Mode # Step Mode 1 Decide what late means keep 6 Join route plans, long against short assist 2 Load and profile the tables delegate 7 Cause or coincidence in City C1 keep 3 Remove tests and duplicate scans assist 8 Summarise complaint categories assist 4 Monthly on-time rate assist 9 Tidy the notebook delegate 5 Chart from the checked table delegate 10 Recommend which city first keep",
+      "title": "The ten steps of the late-delivery plan, sorted",
+      "text": "One analyst's sort The ten steps of the late-delivery plan, sorted # Step Mode # Step Mode 1 Decide what late means keep 6 Join route plans, long against short assist 2 Load and profile the tables delegate 7 Cause or coincidence in City C1 keep 3 Remove tests and duplicate scans assist 8 Summarise complaint categories assist 4 Monthly on-time rate assist 9 Tidy the notebook delegate 5 Chart from the checked table delegate 10 Recommend which city first keep",
       "href": "../slides/day1.html#ten-steps-sorted"
     },
     {
       "deck": "day1",
       "id": "skill-formation-evidence",
-      "n": 16,
+      "n": 18,
       "session": 2,
-      "title": "Learners who delegated everything finished, and learned less",
-      "text": "Why \"keep\" exists Learners who delegated everything finished, and learned less 52 developers learning a new library, assigned at random to work with or without an assistant 17% lower score for the assisted group on a quiz of understanding, code reading and debugging 3 of 6 ways of using the assistant kept learning intact: the ones with cognitive engagement The skill that erodes is the one supervision needs. Reading code and finding what is wrong with it is exactly the work of Day 2.",
+      "title": "Learning a new library with and without an assistant",
+      "text": "Evidence on learning Learning a new library with and without an assistant 52 developers, assigned at random to work with or without one 17% lower quiz score for the assisted group: understanding, code reading, debugging 3 of 6 ways of using the assistant kept scores up: asking for explanations, or writing the code yourself The skill that erodes is the one supervision needs: reading code and finding what is wrong with it, the work of Day 2.",
       "href": "../slides/day1.html#skill-formation-evidence"
     },
     {
       "deck": "day1",
       "id": "felt-faster-measured-slower",
-      "n": 17,
+      "n": 19,
       "session": 2,
-      "title": "Feeling faster is not a measurement",
-      "text": "Your own sense of it Feeling faster is not a measurement Forecast before the tasks 24% faster Belief after the tasks 20% faster Measured 19% slower Sixteen experienced open-source developers, 246 tasks in their own projects, each task assigned at random to allow or forbid AI tools (early 2025).",
+      "title": "How did AI tools change developers' speed?",
+      "text": "Your own sense of it How did AI tools change developers' speed? Forecast before the tasks 24% faster Belief after the tasks 20% faster Measured 19% slower Sixteen experienced open-source developers, 246 tasks in their own projects, each task assigned at random to allow or forbid AI tools (early 2025).",
       "href": "../slides/day1.html#felt-faster-measured-slower"
     },
     {
       "deck": "day1",
       "id": "checking-time-is-planned",
-      "n": 18,
+      "n": 20,
       "session": 2,
       "title": "Plan the checking time before you delegate",
-      "text": "Verification capacity Plan the checking time before you delegate This week's assisted drafts Drafts Minutes each Minutes Profiles and charts: a count, the axes 8 5 40 Rates: recomputed another way 5 25 125 Text summaries: each claim queried 3 30 90 Checks needed, against 3 hours set aside 255 A faster draft does not shorten its check. 255 minutes needed, 180 available: 75 short. Close the gap honestly: more time, fewer drafts, or say what is unchecked. Never by calling an assisted step \"delegated\" to make its check lighter.",
+      "text": "Time to check Plan the checking time before you delegate This week's assisted drafts Drafts Minutes each Minutes Profiles and charts: a count, the axes 8 5 40 Rates: recomputed another way 5 25 125 Text summaries: each claim queried 3 30 90 Checks needed, against 3 hours set aside 255 The checking you can do in the time you have is your verification capacity: 180 minutes here, 75 short. A faster draft does not shorten its check. Close the gap honestly: more time, fewer drafts, or say what is unchecked; never by relabelling a step \"delegated\".",
       "href": "../slides/day1.html#checking-time-is-planned"
     },
     {
       "deck": "day1",
       "id": "keep-is-not-a-ban",
-      "n": 19,
+      "n": 21,
       "session": 2,
       "title": "On a kept step the assistant argues; you decide",
-      "text": "Using the assistant on a kept step On a kept step the assistant argues; you decide YouI will apply D-2 to the whole year. Give me the three strongest objections a board member could raise. Assistant1. The dashboard showed D-1 numbers for six months. 2. Staff were measured on D-1 then. 3. D-2 needs the promised hour, which older exports may lack. Ask for objections , missing cases, a second reading. Do not ask \"which definition should I use?\" The decision and its reason are written by you, in your words. If you cannot defend it without the assistant, it was not kept.",
+      "text": "Using it on a kept step On a kept step the assistant argues; you decide YouI will apply D-2 to the whole year. Give me the three strongest objections a board member could raise. Assistant1. The dashboard showed D-1 numbers for six months. 2. Staff were measured on D-1 then. 3. D-2 needs the promised hour, which older exports may lack. Ask for objections , missing cases, a second reading. Do not ask \"which definition should I use?\" The decision and its reason are written by you, in your words. If you cannot defend it without the assistant, it was not kept.",
       "href": "../slides/day1.html#keep-is-not-a-ban"
     },
     {
       "deck": "day1",
       "id": "check-which-to-keep",
-      "n": 20,
+      "n": 22,
       "session": 2,
       "title": "Which step does the analyst keep?",
       "text": "Checkpoint Which step does the analyst keep? The customer care lead asks whether express parcels get more complaints. Four steps follow. Which one is kept? Counting complaints and parcels per service Drawing a bar chart of the two rates Drafting the query for complaints per 1,000 parcels Deciding whether complaints are counted per parcel or per customer",
@@ -192,7 +210,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 21,
+      "n": 23,
       "session": 2,
       "title": "Delegate, assist or keep",
       "text": "Lab 1.2 · 25 min Delegate, assist or keep Sort a ten-step plan into delegate, assist or keep, with reasons, and set the checking time the assisted steps need against the time available. Open in Colab Read the plan and the three questions 4 min Mark the ten steps, with a reason each 8 min Write the rule as a function and compare 6 min Plan the checking time against the time you have 4 min Write the note: the check for each delegated step 3 min ✱ Stretch: Sort the steps of an analysis you did last month",
@@ -201,7 +219,7 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 22,
+      "n": 24,
       "session": 3,
       "title": "The delegation brief",
       "text": "Session 3 The delegation brief Write the five parts of a delegation brief Write acceptance checks that a reviewer can apply without asking the author Turn a failed check into a precise follow-up request 03 Day 1 Delegate with intent You are here Day 2 Verify Day 3 Reproduce and disclose Capstone",
@@ -210,16 +228,16 @@
     {
       "deck": "day1",
       "id": "brief-five-parts",
-      "n": 23,
+      "n": 25,
       "session": 3,
-      "title": "A brief has five parts, written before the assistant runs",
-      "text": "The delegation brief A brief has five parts, written before the assistant runs For the operations director: the monthly on-time rate, October 2025 to September 2026, as a table and one chart. Use deliveries (one row per parcel) and customers. Month is the month of created_at. Do not join scans. On time is D-2 for every month: delivered_at at or before promised_by; a dispatched parcel never delivered is late. One query per step. No test shipments, no cancelled orders. Stop after each step and show its row count. Twelve rows, 2025-10 to 2026-09. Deliveries sum to the dispatched, non-test parcels. No month moves more than 5 points. QuestionDataDefinitionsConstraintsAcceptance checks",
+      "title": "A delegation brief states five things before the assistant runs",
+      "text": "The brief A delegation brief states five things before the assistant runs For the operations director: the monthly on-time rate, October 2025 to September 2026, as a table and one chart. Use deliveries (one row per parcel) and customers. Month is the month of created_at. Do not join scans. On time is D-2 for every month: delivered_at at or before promised_by; a dispatched parcel never delivered is late. One query per step. No test shipments, no cancelled orders. Stop after each step and show its row count. Twelve rows, 2025-10 to 2026-09. Deliveries sum to the dispatched, non-test parcels. No month moves more than 5 points. QuestionDataDefinitionsConstraintsChecks Its last part, the acceptance checks, says when the result is right.",
       "href": "../slides/day1.html#brief-five-parts"
     },
     {
       "deck": "day1",
       "id": "check-or-wish",
-      "n": 24,
+      "n": 26,
       "session": 3,
       "title": "An acceptance check names a number, a count or a condition",
       "text": "The fifth part An acceptance check names a number, a count or a condition A wish A check a reviewer can apply The numbers should look reasonable Every rate is between 0 and 1; no month differs from the one before by more than 5 points Make sure nothing is double counted The working table has one row per delivery_id Cover the whole year Exactly 12 rows, 2025-10 to 2026-09 Use the right parcels Deliveries sum to the dispatched, non-test parcels, counted by me The test of a check. Could a colleague apply it to the output without asking you a question?",
@@ -228,34 +246,34 @@
     {
       "deck": "day1",
       "id": "expected-comes-from-you",
-      "n": 25,
+      "n": 27,
       "session": 3,
-      "title": "The expected value comes from your query, never from the reply",
-      "text": "Independence The expected value comes from your query, never from the reply def check_total(result): expected = U.one(con, \"\"\" SELECT COUNT(*) FROM deliveries d JOIN customers c ON c.customer_id = d.customer_id WHERE c.segment <> 'TEST' AND d.status <> 'cancelled'\"\"\") got = int(result[\"deliveries\"].sum()) return got == expected, (got, expected) A check that cannot fail \"Ask the assistant to confirm its total\" compares the answer with itself. Small, and yours Five lines of SQL you wrote and understand are worth more than fifty you read.",
+      "title": "The expected total comes from your query, never from the reply",
+      "text": "Independence The expected total comes from your query, never from the reply def check_total(result): expected = U.one(con, \"\"\" SELECT COUNT(*) FROM deliveries d JOIN customers c ON c.customer_id = d.customer_id WHERE c.segment <> 'TEST' AND d.status <> 'cancelled'\"\"\") got = int(result[\"deliveries\"].sum()) return got == expected, (got, expected) A check that cannot fail \"Ask the assistant to confirm its total\" compares the answer with itself. Small, and yours Five lines of SQL you wrote and understand are worth more than fifty you read.",
       "href": "../slides/day1.html#expected-comes-from-you"
     },
     {
       "deck": "day1",
       "id": "small-steps-with-checkpoints",
-      "n": 26,
+      "n": 28,
       "session": 3,
-      "title": "Small steps with a stop after each find errors while they are small",
-      "text": "Constraints that pay Small steps with a stop after each find errors while they are small Step 1 · Working table stop: rows, tests removed, cancelled removed → Step 2 · Monthly rate stop: 12 rows, the total, the range → Step 3 · Chart stop: axis from zero, rates not counts Stepwise An error is found one step after it is made, with one query to read. All at once An agent that runs ten steps hands you ten steps of code and one number.",
+      "title": "Small steps with a stop after each catch errors early",
+      "text": "Constraints that pay Small steps with a stop after each catch errors early Step 1 · Working table stop: rows, tests removed, cancelled removed → Step 2 · Monthly rate stop: 12 rows, the total, the range → Step 3 · Chart stop: axis from zero, rates not counts Stepwise An error is found one step after it is made, with one query to read. All at once An agent that runs ten steps hands you ten steps of code and one number.",
       "href": "../slides/day1.html#small-steps-with-checkpoints"
     },
     {
       "deck": "day1",
       "id": "first-reply-fails-one-check",
-      "n": 27,
+      "n": 29,
       "session": 3,
-      "title": "The first reply said the right words and failed one check",
-      "text": "Lab 1.3, measured The first reply said the right words and failed one check Check First reply After one follow-up Total equals dispatched parcels 496,046 against 486,078 486,078 Twelve months pass pass Rates in range, no 5-point jump pass pass Yearly on-time rate 77.8% 79.4% Its sentence was correct. \"Under D-2, without test shipments.\" The 9,968 cancelled orders in the denominator were visible only to the check.",
+      "title": "The first reply against its three checks",
+      "text": "The first reply The first reply against its three checks Check First reply After one follow-up Total equals dispatched parcels 496,046 against 486,078 486,078 Twelve months pass pass Rates in range, no 5-point jump pass pass Yearly on-time rate 77.8% 79.4% Its sentence was correct. \"Under D-2, without test shipments.\" The 9,968 cancelled orders in the denominator were visible only to the check.",
       "href": "../slides/day1.html#first-reply-fails-one-check"
     },
     {
       "deck": "day1",
       "id": "follow-up-names-the-check",
-      "n": 28,
+      "n": 30,
       "session": 3,
       "title": "A follow-up names the check, the number it saw and the rule",
       "text": "When a check fails A follow-up names the check, the number it saw and the rule VagueThis looks too low. Are you sure? Please double-check everything. AssistantYou are right to question it. I have reviewed the query and it is correct. The rate is 77.8%. PreciseCheck 1 failed: the deliveries add up to more than the dispatched parcels. Cancelled orders are in no rate. Fix step 2. AssistantI had left cancelled orders in the denominator. They are removed; the total equals the dispatched parcels.",
@@ -264,7 +282,7 @@
     {
       "deck": "day1",
       "id": "check-acceptance",
-      "n": 29,
+      "n": 31,
       "session": 3,
       "title": "Which line is an acceptance check?",
       "text": "Checkpoint Which line is an acceptance check? A brief asks for late deliveries per city for the year. Which line can the analytics lead apply to the result without asking the author anything? Four rows, one per city, and the late counts sum to my own count of late dispatched parcels Be careful not to double count parcels with several scans Use one query per step and stop after each step Have the assistant confirm that its totals are correct",
@@ -273,7 +291,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 30,
+      "n": 32,
       "session": 3,
       "title": "A brief with acceptance checks",
       "text": "Lab 1.3 · 25 min A brief with acceptance checks Write a brief with acceptance checks for three steps and run it: one check fails, one follow-up fixes it. Open in Colab Complete the brief until it has no gaps 8 min Write three acceptance checks as functions 8 min Run the brief, apply the checks, follow up once 5 min Write the verification note 4 min ✱ Stretch: Add a check that would have caught the flag's two definitions",
@@ -282,7 +300,7 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 31,
+      "n": 33,
       "session": 4,
       "title": "Context files for a project",
       "text": "Session 4 Context files for a project Decide what belongs in a project context file and what belongs in a brief Write the definitions, checks and prohibitions of an analysis project as rules Compare two runs of one brief on code, numbers and checks 04 Day 1 Delegate with intent You are here Day 2 Verify Day 3 Reproduce and disclose Capstone",
@@ -291,16 +309,16 @@
     {
       "deck": "day1",
       "id": "context-file-is-a-readme-for-agents",
-      "n": 32,
+      "n": 34,
       "session": 4,
       "title": "A context file tells every request what the project already knows",
-      "text": "Project context A context file tells every request what the project already knows A plain text file in the project that the assistant reads before every request. One open convention is AGENTS.md: \"a README for agents\". Written for software projects: build steps, tests, code style. An analysis project needs different sections. Section For an analysis project Data Tables, what one row is, what the assistant may see Definitions Measures, denominators, exclusions, time Conventions Engine, style, what a result looks like Checks What to run and show before answering Do not Joins and outputs that are never right here",
+      "text": "Project context A context file tells every request what the project already knows A plain text file in the project that the assistant reads before every request. One open convention is AGENTS.md: \"a README for agents\". Written for software projects; an analysis project needs other sections. Section For an analysis project Data Tables, what one row is, what the assistant may see Definitions Measures, denominators, exclusions, time Conventions Engine, style, what a result looks like Checks What to run and show before answering Do not Joins and outputs that are never right here",
       "href": "../slides/day1.html#context-file-is-a-readme-for-agents"
     },
     {
       "deck": "day1",
       "id": "file-or-brief",
-      "n": 33,
+      "n": 35,
       "session": 4,
       "title": "The file holds what is true for every request; the brief holds this one",
       "text": "What goes where The file holds what is true for every request; the brief holds this one In the context file On time is D-2 for every month Cancelled orders and test shipments are in no rate Scan times are UTC Never join scans to count parcels In the brief The director's question and her deadline The steps of this task The acceptance checks of this result What to stop and show Neither holds rows or secrets. A context file is sent with every request, to whatever model is configured.",
@@ -309,25 +327,25 @@
     {
       "deck": "day1",
       "id": "rules-not-essays",
-      "n": 34,
+      "n": 36,
       "session": 4,
       "title": "Write rules a reply can be held to, not explanations",
-      "text": "How to write it Write rules a reply can be held to, not explanations ## Definitions - On time is D-2 for every month: delivered_at <= promised_by. - A dispatched parcel never delivered is late. - Never use on_time_flag across months. - Denominator: dispatched parcels (delivered, failed or returned). - A parcel belongs to the month of created_at. ## Do not - Do not join scans to count parcels. One fact per line, in the words of the columns. Each line can be checked against a reply. Short: long files are followed less well and cost tokens on every request. It has an owner and a date, like any definition.",
+      "text": "How to write it Write rules a reply can be held to, not explanations ## Definitions - On time is D-2 for every month: delivered_at <= promised_by. - A dispatched parcel never delivered is late. - Never use on_time_flag across months. - Denominator: dispatched parcels (delivered, failed or returned). - A parcel belongs to the month of created_at. ## Do not - Do not join scans to count parcels. One fact per line, in the words of the columns. Each line can be checked against a reply. Short: long files are followed less well, and every request carries them. It has an owner and a date, like any definition.",
       "href": "../slides/day1.html#rules-not-essays"
     },
     {
       "deck": "day1",
       "id": "same-brief-two-runs",
-      "n": 35,
+      "n": 37,
       "session": 4,
       "title": "One short brief, with and without the file",
-      "text": "Lab 1.4, measured One short brief, with and without the file \"Monthly on-time rate for the operations director, whole year.\" Yearly rate Off by Checks passed Without the context file 86.7% 7.3 points 2 of 3 With the context file 81.9% 2.5 points 2 of 3 Written definition, recomputed 79.4% 0 3 of 3 Without UTC scan times against local promises, test shipments kept, a join to scans. With All of that fixed. One rule of the file ignored: delivered parcels only.",
+      "text": "What the file changed One short brief, with and without the file \"Monthly on-time rate for the operations director, whole year.\" Yearly rate Off by Checks passed Without the context file 86.7% 7.3 points 2 of 3 With the context file 81.9% 2.5 points 2 of 3 Written definition, recomputed 79.4% 0 3 of 3 Without UTC scan times against local promises, test shipments kept, a join to scans. With All of that fixed. One rule of the file ignored: delivered parcels only.",
       "href": "../slides/day1.html#same-brief-two-runs"
     },
     {
       "deck": "day1",
       "id": "context-is-not-verification",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "A context file lowers the number of errors. It finds none",
       "text": "The limit A context file lowers the number of errors. It finds none What it did Three of four errors did not happen. That is real, and cheap. What it cannot do Tell you whether a given reply followed it. The file stated the denominator rule; the reply broke it. Close the loop. Every error that verification finds becomes a line in the file, or a check in the brief, or both. The file is the project's memory of its own mistakes.",
@@ -336,7 +354,7 @@
     {
       "deck": "day1",
       "id": "check-context-file",
-      "n": 37,
+      "n": 39,
       "session": 4,
       "title": "What does the context file change?",
       "text": "Checkpoint What does the context file change? Your project's context file states the on-time definition and the denominator. A reply arrives that says it followed both. What do you do with the reply's number? Report it, since the file was in place and the reply cites it Add a stricter line to the file, then report the number Apply the acceptance checks to it, exactly as without the file Discard it and write the query yourself from the start",
@@ -345,7 +363,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "A project context file",
       "text": "Lab 1.4 · 25 min A project context file Add a project context file, rerun a brief and compare the outputs on code, numbers and acceptance checks. Open in Colab Read the starting context file and find its gaps 4 min Write the three missing sections 8 min Rerun the brief without and with the file; compare 9 min Write the verification note 4 min ✱ Stretch: Add the check the remaining error would fail by name",
@@ -354,16 +372,16 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "Decide before the run what you hand over and how you will know",
-      "text": "Day 1 recap Decide before the run what you hand over and how you will know Read for choices A reply that runs has proved its syntax. The measure, the grain, the filters and the denominator are choices to list and test. Delegate, assist, keep Sort steps by whether you can check them cheaply, whether judgement is the product and what is at stake. Brief and context State definitions and acceptance checks first. A context file lowers errors; only a check on the output finds them.",
+      "text": "Day 1 recap Decide before the run what you hand over and how you will know Read for choices A reply that runs proves its syntax. Its measure, grain, filters and denominator are choices to list and test. Delegate, assist, keep Sort steps by whether you can check them cheaply, whether judgement is the product and what is at stake. Brief and context State definitions and acceptance checks first. A context file lowers errors; only a check on the output finds them.",
       "href": "../slides/day1.html#wrap-up"
     },
     {
       "deck": "day1",
       "id": "next",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "Verify: the errors that got through",
       "text": "Tomorrow · Day 2 Verify: the errors that got through Recompute a headline rate in SQL without the assistant and reconcile the gap, find four seeded errors in an assisted analysis, check a chart and a complaint summary against the data, and run one request five times.",
@@ -411,7 +429,7 @@
       "n": 5,
       "session": 1,
       "title": "Two analyses of one city tell two stories",
-      "text": "City C1, by quarter Two analyses of one city tell two stories On-time rate, City C1 2025 Q4 2026 Q1 2026 Q2 2026 Q3 The story The assistant, in pandas 86.9% 87.1% 87.1% 84.3% \"Steady, a dip of under three points\" You, in SQL from the definitions 79.6% 80.0% 79.7% 72.3% A fall of 7.4 points Two numbers that differ are not yet a finding. One of them is wrong, or both are. Until the gap is explained you do not know which.",
+      "text": "City C1, by quarter Two analyses of one city tell two stories On-time rate, City C1 2025 Q4 2026 Q1 2026 Q2 2026 Q3 The story The assistant, in pandas 86.9% 87.1% 87.1% 84.3% \"Steady, a dip of under three points\" You, in SQL from the definitions 79.6% 80.0% 79.7% 72.3% A fall of 7.4 points Two numbers that differ are not yet a finding: one is wrong, or both, and until the gap is explained you do not know which.",
       "href": "../slides/day2.html#two-stories-one-city"
     },
     {
@@ -420,7 +438,7 @@
       "n": 6,
       "session": 1,
       "title": "A second path verifies only what it does not share with the first",
-      "text": "Recompute another way A second path verifies only what it does not share with the first Independent Starts from the written definitions Starts from the base table, one row per parcel Written by you, before reading the first path's code closely Not independent The same query, translated to another engine The same joined table, aggregated differently The assistant asked to \"double-check\" its own answer Share the question and the data. Share nothing else.",
+      "text": "Recompute another way A second path verifies only what it does not share with the first Independent Starts from the written definitions Starts from the base table, one row per parcel Written by you, before reading the first path closely Not independent The same query, translated to another engine The same joined table, aggregated differently The assistant asked to \"double-check\" its own answer Share the question and the data. Share nothing else.",
       "href": "../slides/day2.html#what-makes-a-path-independent"
     },
     {
@@ -429,7 +447,7 @@
       "n": 7,
       "session": 1,
       "title": "Run the assistant's code on a case whose answer you know",
-      "text": "Lab 2.1, before the recomputation Run the assistant's code on a case whose answer you know Seven City C1 parcels, promised by 18:00 D-2 1 and 2: delivered at 17:00 and 18:00 on time 3 and 4: delivered two and five hours late late 5: failed, never delivered late 6: cancelled before dispatch out 7: delivered in May other quarter By hand: 2 of 5. The code returns 3 of 4 40% / 75% Build the case before you read the code. One row for each edge of the definition. Parcel 3 looks on time in UTC. Parcel 5 left the denominator. Keep the case. Rerun it whenever the code changes.",
+      "text": "Before the recomputation Run the assistant's code on a case whose answer you know Seven City C1 parcels, promised by 18:00 D-2 1 and 2: delivered at 17:00 and 18:00 on time 3 and 4: delivered two and five hours late late 5: failed, never delivered late 6: cancelled before dispatch out 7: delivered in May other quarter By hand: 2 of 5. The code returns 3 of 4 40% / 75% A known case: a few rows whose answer you work out by hand first. Parcel 3 looks on time in UTC. Parcel 5 left the denominator. Keep it; rerun it after every code change.",
       "href": "../slides/day2.html#known-case-first"
     },
     {
@@ -437,8 +455,8 @@
       "id": "reconcile-one-cause-per-row",
       "n": 8,
       "session": 1,
-      "title": "Reconcile the gap one cause per row, until nothing is left",
-      "text": "Lab 2.1, measured Reconcile the gap one cause per row, until nothing is left City C1, third quarter of 2026 On-time rate Change The assistant's method 84.28% + compare in local time, not UTC 74.73% −9.54 + quarter of created_at, not of the scan 74.78% +0.04 + every dispatched parcel, undelivered ones late 72.46% −2.31 + no test shipments 72.26% −0.21 Your SQL 72.26% 0 left Change one choice per row. The first row reproduces their number; the last equals yours. The changes add up to the whole gap: 12.0 points. A remainder means an error nobody has found yet, possibly yours.",
+      "title": "Reconcile the gap one cause at a time",
+      "text": "Explaining the gap Reconcile the gap one cause at a time City C1, third quarter of 2026 On-time rate Change The assistant's method 84.28% + compare in local time, not UTC 74.73% −9.54 + quarter of created_at, not of the scan 74.78% +0.04 + every dispatched parcel, undelivered ones late 72.46% −2.31 + no test shipments 72.26% −0.21 Your SQL 72.26% 0 left A table that moves from their number to yours, one changed choice per row, is a bridge. The changes sum to the gap: 12.0 points. A remainder is an error not yet found, possibly yours.",
       "href": "../slides/day2.html#reconcile-one-cause-per-row"
     },
     {
@@ -447,7 +465,7 @@
       "n": 9,
       "session": 1,
       "title": "One time-zone error hid the one thing the director needed",
-      "text": "Why it mattered here One time-zone error hid the one thing the director needed −7.4 points City C1's on-time rate from the second to the third quarter of 2026, under D-2 −2.8 points the same change in the assisted analysis The mechanism A UTC scan time compared with a local promise makes every parcel delivered up to three hours after the cut-off look on time. The coincidence City C1's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.",
+      "text": "Why it mattered here One time-zone error hid the one thing the director needed −7.4 points City C1's on-time rate, second to third quarter of 2026, under D-2 −2.8 points the same change in the assisted analysis The mechanism Comparing a UTC scan time with a local promise makes parcels up to three hours late look on time. The coincidence City C1's new problem is evening deliveries just after the cut-off: the very parcels the error hides.",
       "href": "../slides/day2.html#the-error-hid-the-finding"
     },
     {
@@ -456,7 +474,7 @@
       "n": 10,
       "session": 1,
       "title": "The first recomputation is done without the assistant",
-      "text": "The course's AI policy The first recomputation is done without the assistant Independence A second query from the same assistant shares its reading of the columns and its habits. Skill Finding what is wrong in code is the skill that erodes when unused. Accountability In the defence you recompute one headline number live, with no assistant. Practise here. After that the assistant is welcome: to explain a measured gap, or to write the rows of a bridge you designed.",
+      "text": "The assistant closed The first recomputation is done without the assistant Independence A second query from the same assistant shares its reading of the columns and its habits. Skill Finding what is wrong in code is the skill that erodes when unused. Accountability In the capstone defence you recompute a number with the assistant closed. Practise here. After that the assistant is welcome: to explain a measured gap, or draft the rows of your bridge.",
       "href": "../slides/day2.html#first-recomputation-is-yours"
     },
     {
@@ -492,7 +510,7 @@
       "n": 14,
       "session": 2,
       "title": "You can write a safe join. Today you audit one you did not write",
-      "text": "What you already know You can write a safe join. Today you audit one you did not write From SQL and Data Wrangling (FN-104) Grain, keys and cardinality Filters and NULL Joins that do not double count Testing queries What changes with an assistant The query arrives complete and fluent You did not make its choices It joins tables you would have left out Its sentence describes the intent, not the code",
+      "text": "From writing to auditing You can write a safe join. Today you audit one you did not write When you write the join You chose the grain You know which keys repeat You placed each filter You tested as you went When an assistant writes it The query arrives complete and fluent You did not make its choices It joins tables you would have left out Its sentence describes the intent, not the code",
       "href": "../slides/day2.html#reading-someone-elses-joins"
     },
     {
@@ -501,7 +519,7 @@
       "n": 15,
       "session": 2,
       "title": "Count rows and distinct keys after every join",
-      "text": "Check 1 · Lab 2.2, measured Count rows and distinct keys after every join Stage of the assisted query Rows Distinct parcels Reading deliveries, with its filters 21,158 21,158 One row is one parcel + join route_plans 22,699 21,158 1,541 extra rows: plan versions + left join driver_shifts 23,778 21,158 More rows: split shifts + AND s.hours >= 8 21,620 20,164 994 parcels gone The fastest check in analysis. If rows and distinct keys differ, one parcel has become several rows, and every average after it is weighted wrongly.",
+      "text": "Check 1 · Rows and keys Count rows and distinct keys after every join Stage of the assisted query Rows Distinct parcels Reading deliveries, with its filters 21,158 21,158 One row is one parcel + join route_plans 22,699 21,158 1,541 extra rows: plan versions + left join driver_shifts 23,778 21,158 More rows: split shifts + AND s.hours >= 8 21,620 20,164 994 parcels gone If rows and distinct keys differ, a parcel has become several rows, and every later average is weighted wrongly.",
       "href": "../slides/day2.html#count-rows-around-each-join"
     },
     {
@@ -510,7 +528,7 @@
       "n": 16,
       "session": 2,
       "title": "Several rows per key, and the join took them all",
-      "text": "Two fan-outs, one cause Several rows per key, and the join took them all WITH plan AS ( SELECT * FROM route_plans QUALIFY version = MAX(version) OVER ( PARTITION BY hub_id, plan_date, route_id) ) FROM scope s JOIN plan p ON p.hub_id = s.hub_id AND p.plan_date = s.route_date AND p.route_id = s.route_id route_plans One row per version. A route replanned at midday has two or three. driver_shifts One row per shift. A driver on a split shift has two that day. Ask of every join What is one row on the right, and is the key unique there?",
+      "text": "Two fan-outs, one cause Several rows per key, and the join took them all WITH plan AS ( SELECT * FROM route_plans QUALIFY version = MAX(version) OVER ( PARTITION BY hub_id, plan_date, route_id) ) FROM scope s JOIN plan p ON p.hub_id = s.hub_id AND p.plan_date = s.route_date AND p.route_id = s.route_id route_plans One row per version; a replanned route has two or three. driver_shifts One row per shift. A split shift is two rows that day. Ask of every join What is one row on the right, and is the key unique there?",
       "href": "../slides/day2.html#pick-the-row-you-mean"
     },
     {
@@ -519,7 +537,7 @@
       "n": 17,
       "session": 2,
       "title": "A condition on the right table turns a left join into an inner join",
-      "text": "A filter in the wrong place A condition on the right table turns a left join into an inner join LEFT JOIN driver_shifts s ON s.driver_id = d.driver_id AND s.shift_date = d.route_date WHERE d.city = 'City C1' AND d.status = 'delivered' AND s.hours >= 8 What it did Removed every parcel whose driver had no single shift of eight hours: 994 parcels on split-shift days. What nobody asked The reply said \"kept full shifts\". The request never mentioned shifts.",
+      "text": "A filter in the wrong place A condition on the right table turns a left join into an inner join LEFT JOIN driver_shifts s ON s.driver_id = d.driver_id AND s.shift_date = d.route_date WHERE d.city = 'City C1' AND d.status = 'delivered' AND s.hours >= 8 What it did Dropped every parcel whose driver had no eight-hour shift: 994 parcels on split-shift days. What nobody asked The reply said \"kept full shifts\". The request never mentioned shifts.",
       "href": "../slides/day2.html#left-join-made-inner"
     },
     {
@@ -527,8 +545,8 @@
       "id": "anti-join-finds-the-missing",
       "n": 18,
       "session": 2,
-      "title": "An anti-join against the scope names every missing row",
-      "text": "Check 2 · Lab 2.2, measured An anti-join against the scope names every missing row WITH scope AS (...), -- from the sentence j AS (SELECT DISTINCT delivery_id FROM (...)) -- their joined rows SELECT reason, COUNT(*) AS parcels FROM scope LEFT JOIN j ON j.delivery_id = scope.delivery_id WHERE j.delivery_id IS NULL GROUP BY reason Missing from the assisted result Parcels Driver on a split shift 994 Never delivered: failed or returned 688 Created on the last day 236 Of 22,082 in scope 1,918",
+      "title": "Which parcels never reached the result?",
+      "text": "Check 2 · Missing rows Which parcels never reached the result? Recap. An anti-join keeps the rows of one table that have no match in another. The scope: every row the request's sentence covers, whatever the query's filters kept. WITH scope AS (...), -- from the sentence j AS (SELECT DISTINCT delivery_id FROM (...)) -- their joined rows SELECT reason, COUNT(*) AS parcels FROM scope LEFT JOIN j ON j.delivery_id = scope.delivery_id WHERE j.delivery_id IS NULL GROUP BY reason Missing Parcels Driver on a split shift 994 Never delivered: failed or returned 688 Created on the last day 236 Of 22,082 in scope 1,918",
       "href": "../slides/day2.html#anti-join-finds-the-missing"
     },
     {
@@ -537,7 +555,7 @@
       "n": 19,
       "session": 2,
       "title": "Say the denominator as a sentence, then test the code against it",
-      "text": "Check 3 Say the denominator as a sentence, then test the code against it The sentence Dispatched City C1 parcels created in the three months, each counted once, classified by the plan in force on its route and day. Words of the sentence What the code must show dispatched delivered, failed and returned; not cancelled created in the three months from 1 July up to, not including, 1 October each counted once rows equal distinct parcels the plan in force the highest version only No sentence, no rate. The sentence goes into the report, under the number.",
+      "text": "Check 3 Say the denominator as a sentence, then test the code against it The sentence Dispatched City C1 parcels created in the three months, each counted once, classified by the plan in force on its route and day. Words of the sentence What the code must show dispatched delivered, failed and returned; not cancelled created in the three months from 1 July up to, not including, 1 October each counted once rows equal distinct parcels the plan in force the highest version only No sentence, no rate: it goes in the report, under the number.",
       "href": "../slides/day2.html#say-the-denominator"
     },
     {
@@ -545,8 +563,8 @@
       "id": "conclusion-survived-numbers-did-not",
       "n": 20,
       "session": 2,
-      "title": "The conclusion survived. The numbers did not",
-      "text": "After the repair The conclusion survived. The numbers did not City C1, July to September 2026 Short routes Long routes Gap Counted Assisted query, four errors 81.4% 70.3% 11.1 points 21,620 rows Corrected 79.0% 68.1% 11.0 points 22,082 parcels What to say Parcels on routes above 60 planned stops are on time 11 points less often: 68.1% against 79.0%. What not to say \"The direction was right.\" A report quotes rates, and both were over two points too high.",
+      "title": "What survived the repair?",
+      "text": "Long routes against short What survived the repair? City C1, July to September 2026 Short routes Long routes Gap Counted Assisted query, four errors 81.4% 70.3% 11.1 points 21,620 rows Corrected 79.0% 68.1% 11.0 points 22,082 parcels What to say Parcels on routes above 60 planned stops are on time 11 points less often: 68.1% against 79.0%. What not to say \"The direction was right.\" A report quotes rates; both were over two points high.",
       "href": "../slides/day2.html#conclusion-survived-numbers-did-not"
     },
     {
@@ -581,8 +599,8 @@
       "id": "a-chart-is-three-encodings",
       "n": 24,
       "session": 3,
-      "title": "Three encodings decide what a chart says",
-      "text": "Reading a chart you did not draw Three encodings decide what a chart says The measure What is on the y axis: a count or a rate? Of what, out of what? The axis Where does it start? Is the scale the same for every series? The window Which periods are shown, and is each one complete? Read the code, not the picture: the plot call states all three.",
+      "title": "Three choices decide what a chart says",
+      "text": "Reading a chart you did not draw Three choices decide what a chart says The measure What is on the y axis: a count or a rate? Of what, out of what? The axis Where does it start? Is the scale the same for every series? The window Which periods are shown, and is each one complete? How numbers become marks (measure and axis) is the chart's encoding. The plot call states all three: read the code, not the picture.",
       "href": "../slides/day2.html#a-chart-is-three-encodings"
     },
     {
@@ -590,8 +608,8 @@
       "id": "same-data-two-charts",
       "n": 25,
       "session": 3,
-      "title": "Same parcels, same weeks, opposite message",
-      "text": "Lab 2.3, drawn from the lab's run Same parcels, same weeks, opposite message The assistant's chart: counts, an axis from 300, two partial weeks. Redrawn: rates, an axis from 0, complete weeks.",
+      "title": "Same parcels, same weeks, two charts",
+      "text": "Two charts, one query Same parcels, same weeks, two charts The assistant's chart: counts, an axis from 300, two partial weeks. Redrawn: rates, an axis from 0, complete weeks.",
       "href": "../slides/day2.html#same-data-two-charts"
     },
     {
@@ -599,8 +617,8 @@
       "id": "count-or-rate",
       "n": 26,
       "session": 3,
-      "title": "By count City C4 is the problem. By rate it is City C1",
-      "text": "The measure By count City C4 is the problem. By rate it is City C1 Complete weeks since July City C4 City C1 Late parcels per week 847 464 Share of dispatched parcels late 20.3% 27.7% The operations director asked which city to fix first. A count answers \"where are most of the late parcels?\" A rate answers \"where is the service worst?\" Both are legitimate. The chart must say which it shows, and the title must not claim the other.",
+      "title": "Which city is the problem?",
+      "text": "The measure Which city is the problem? Complete weeks since July City C4 City C1 Late parcels per week 847 464 Share of dispatched parcels late 20.3% 27.7% The director asked which city to fix first. A count answers \"where are most of the late parcels?\" A rate answers \"where is the service worst?\" Both are legitimate; the chart says which it shows, and its title claims nothing else.",
       "href": "../slides/day2.html#count-or-rate"
     },
     {
@@ -609,7 +627,7 @@
       "n": 27,
       "session": 3,
       "title": "A summary is a list of claims, and each claim has a query",
-      "text": "Words · Lab 2.3, measured A summary is a list of claims, and each claim has a query The assistant's sentence Verdict All 20,000 complaints say Damaged parcels are the most common complaint, about half fails Late is first at 36%; damaged is 23% Most complaints are written in English fails 56% are in Arabic City C3 has the fewest complaints, so it needs the least attention fails Fewest by count, most per 1,000 parcels: 60.3 Late-delivery complaints from City C1 rose after June holds From 94 to 144 a month Arabic and English complaints raise the same issues fails Late is 40% of Arabic complaints, 32% of English",
+      "text": "Checking words A summary is a list of claims, and each claim has a query The assistant's sentence Verdict All 20,000 complaints say Damaged parcels are the most common complaint, about half fails Late is first at 36%; damaged is 23% Most complaints are written in English fails 56% are in Arabic City C3 has the fewest complaints, so it needs the least attention fails Fewest by count, most per 1,000 parcels: 60.3 Late-delivery complaints from City C1 rose after June holds From 94 to 144 a month Arabic and English complaints raise the same issues fails Late: 40% of Arabic, 32% of English",
       "href": "../slides/day2.html#a-summary-is-a-list-of-claims"
     },
     {
@@ -617,8 +635,8 @@
       "id": "what-the-summary-was-written-from",
       "n": 28,
       "session": 3,
-      "title": "The summary was written from the first 500 rows",
-      "text": "Read the code before the words The summary was written from the first 500 rows sample = con.sql(\"\"\" SELECT city, language, category, text FROM complaints LIMIT 500 \"\"\").df() The export is sorted by channel, email first. English, first 500 92% English, all complaints 44% Damaged, first 500 51% Damaged, all complaints 23% A model cannot read 20,000 texts in one request, so something chose which ones it read. Find out what.",
+      "title": "What was the summary written from?",
+      "text": "Read the code before the words What was the summary written from? sample = con.sql(\"\"\" SELECT city, language, category, text FROM complaints LIMIT 500 \"\"\").df() The export is sorted by channel, email first. English, first 500 92% English, all complaints 44% Damaged, first 500 51% Damaged, all complaints 23% A model cannot read 20,000 texts in one request, so something chose which ones it read. Find out what.",
       "href": "../slides/day2.html#what-the-summary-was-written-from"
     },
     {
@@ -626,8 +644,8 @@
       "id": "who-the-summary-misstated",
       "n": 29,
       "session": 3,
-      "title": "The sample left out a city and a language",
-      "text": "Responsible use The sample left out a city and a language City C3 Fewest complaints by count: 3,239. Most per 1,000 parcels: 60.3, against 38 to 40 in the other three cities. The summary: \"needs the least attention\". Customers who write in Arabic 56% of all complaints. Late delivery is 40% of what they raise, against 32% for English. The summary: \"the same issues in the same proportions\". Break every claim down by city and by language before it leaves your notebook.",
+      "title": "Whom did the summary misstate?",
+      "text": "Whose complaints counted Whom did the summary misstate? City C3 Fewest complaints by count: 3,239. Most per 1,000 parcels: 60.3, against 38 to 40 in the other three cities. The summary: \"needs the least attention\". Customers who write in Arabic 56% of all complaints. Late delivery is 40% of what they raise, against 32% for English. The summary: \"the same issues in the same proportions\". Break every claim down by city and by language before it leaves your notebook.",
       "href": "../slides/day2.html#who-the-summary-misstated"
     },
     {
@@ -662,8 +680,8 @@
       "id": "one-request-five-answers",
       "n": 33,
       "session": 4,
-      "title": "One request, one context file, the same settings, five answers",
-      "text": "Lab 2.4, measured One request, one context file, the same settings, five answers Run What it measured Worst city City C1 since July Cities \"worse\" Code like run 1 1 D-2, dispatched parcels City C1 72.3% 1 1.00 2 D-2, delivered parcels City C1 74.6% 1 0.82 3 Late parcels per month City C4 2,042 a month 4 0.37 4 The system flag City C1 72.3% 4 0.73 5 D-2, against April to June only City C1 72.3% 1 0.73 If you had asked once, you would hold one of these five and would not know which.",
+      "title": "One request, one context file, the same settings, five runs",
+      "text": "Asking five times One request, one context file, the same settings, five runs Run What it measured Worst city City C1 since July Cities \"worse\" Code like run 1 1 D-2, dispatched parcels City C1 72.3% 1 1.00 2 D-2, delivered parcels City C1 74.6% 1 0.82 3 Late parcels per month City C4 2,042 a month 4 0.37 4 The system flag City C1 72.3% 4 0.73 5 D-2, against April to June only City C1 72.3% 1 0.73 Asked once, you would hold one of these five and not know which.",
       "href": "../slides/day2.html#one-request-five-answers"
     },
     {
@@ -671,8 +689,8 @@
       "id": "why-runs-differ",
       "n": 34,
       "session": 4,
-      "title": "Runs differ because the model samples and the request leaves room",
-      "text": "Sources of variation Runs differ because the model samples and the request leaves room Sampling Each word is drawn at random. Temperature widens or narrows the draw; even zero rarely gives identical output. Room in the request \"Got worse\" allows several measures and baselines. Each run picks one. A moving service A hosted model can be updated behind the same name. Next month's run is another run. You control the middle one. A brief that fixes the measure and the baseline removes most of the spread.",
+      "title": "Why do five runs of one request differ?",
+      "text": "Sources of variation Why do five runs of one request differ? Random draws The reply is drawn at random, a word at a time. Its temperature setting widens or narrows the draw; a seed fixes it, where the service allows. Room in the request \"Got worse\" allows several measures and baselines. Each run picks one. A moving service A provider's model can change behind the same name: next month's run is another run. You control the middle one: a brief that fixes measure and baseline removes most of the spread.",
       "href": "../slides/day2.html#why-runs-differ"
     },
     {
@@ -681,7 +699,7 @@
       "n": 35,
       "session": 4,
       "title": "Twenty-nine teams, one data set, one question",
-      "text": "Not only models Twenty-nine teams, one data set, one question 0.89 to 2.93 range of the estimated effect, as odds ratios, across the teams 20 and 9 teams that found a significant effect, and teams that did not 21 different combinations of covariates among 29 analyses The difference: an analyst can be asked why. The assistant makes new choices on every run, silently.",
+      "text": "Not only models Twenty-nine teams, one data set, one question 0.89 to 2.93 range of the teams' estimated effects, where 1 means no effect 20 and 9 teams that found an effect beyond chance, and teams that did not 21 different sets of factors adjusted for, among 29 analyses The difference: an analyst can be asked why. The assistant makes new choices on every run, silently.",
       "href": "../slides/day2.html#many-analysts-one-dataset"
     },
     {
@@ -690,7 +708,7 @@
       "n": 36,
       "session": 4,
       "title": "Report as found only what held in every run",
-      "text": "The variability table Report as found only what held in every run City C1 got worse 5 of 5 City C1 is the worst city since July 4 of 5 No other city got worse 3 of 5 Held in every run Robust to the choices the assistant varies. Still to be verified once. Held in some Depends on a choice. Find the choice before the conclusion goes anywhere.",
+      "text": "Five runs, three conclusions Report as found only what held in every run A variability table counts, for each conclusion, the runs that support it. City C1 got worse 5 of 5 City C1 is the worst city since July 4 of 5 No other city got worse 3 of 5 Held in every run Robust to the choices the assistant varies. Still to be verified once. Held in some Depends on a choice: find it before the conclusion goes anywhere.",
       "href": "../slides/day2.html#which-conclusions-held"
     },
     {
@@ -699,7 +717,7 @@
       "n": 37,
       "session": 4,
       "title": "Three of five is not \"60% true\"",
-      "text": "Reading the disagreement Three of five is not \"60% true\" Run Why it departed Under the definitions 3 Counted late parcels per month A growing company has more of everything 4 Averaged the system flag Two definitions before and after April A choice is right or wrong under the definitions. It is not outvoted. Both departing runs broke a rule the context file states. Variability told you where to look. The definitions told you who was right. Then verify the run you keep, as in Lab 2.1.",
+      "text": "Reading the disagreement Three of five is not \"60% true\" Run Why it departed Under the definitions 3 Counted late parcels per month A growing company has more of everything 4 Averaged the system flag Two definitions before and after April A choice is right or wrong under the definitions, not outvoted; both departing runs broke a rule of the context file. Variability told you where to look; the definitions told you who was right. Then verify the run you keep.",
       "href": "../slides/day2.html#disagreement-is-not-a-vote"
     },
     {
@@ -744,7 +762,7 @@
       "n": 42,
       "session": 4,
       "title": "Reproduce and disclose",
-      "text": "Tomorrow · Day 3 Reproduce and disclose Decide which tables may reach a hosted assistant, a local one or neither; log one assisted analysis so that it can be rerun; rerun a colleague's package from its log; write the method and disclosure paragraph; and choose your capstone question.",
+      "text": "Tomorrow · Day 3 Reproduce and disclose Decide which tables may reach a hosted assistant, a local one or neither; log one assisted analysis so it can be rerun; rerun a colleague's work from its log; say in writing what the assistant did; and choose your capstone question.",
       "href": "../slides/day2.html#next"
     },
     {
@@ -788,8 +806,8 @@
       "id": "approved-assistants",
       "n": 5,
       "session": 1,
-      "title": "The owner sets the level. The register names the assistant that may take it",
-      "text": "From FN-106 to one analysis The owner sets the level. The register names the assistant that may take it From Responsible Data and AI Practice (FN-106) Four national levels, set by the data owner Generative AI tools: Public data only Hosted, run by you, or none Register Runs on Rows up to A-1 hosted, under contract the provider, in the Kingdom Public A-2 local The courier company's machines Restricted Anything else unknown nothing, not even a schema Approval is of a service, not a model. The same model under a personal account is not A-1.",
+      "title": "Which assistant may see which table?",
+      "text": "Before any request Which assistant may see which table? Recap. Each table's owner gives it a classification level, a decision about handling made once: Public, Restricted, Secret or Top Secret. An approved assistant is a service the company's register clears for a level, after checking where it runs and what it keeps. Register Runs on Rows up to A-1 hosted, under contract the provider, in the Kingdom Public A-2 local The courier company's machines Restricted Anything else unknown nothing, not even column names Approval is of a service, not a model. The same model under a personal account is not A-1.",
       "href": "../slides/day3.html#approved-assistants"
     },
     {
@@ -798,7 +816,7 @@
       "n": 6,
       "session": 1,
       "title": "Ten items: A-1, A-2 or no assistant",
-      "text": "Lab 3.1, the reference result Ten items: A-1, A-2 or no assistant Item Level Personal Rows to Item Level Personal Rows to hubs Public no A-1 deliveries Restricted yes A-2 customers Restricted yes A-2 scans Restricted yes A-2 drivers Restricted yes none complaints Restricted yes A-2 driver_shifts Restricted yes A-2 on-time by city and month Public no A-1 route_plans Restricted no A-2 complaints by district Restricted yes A-2 The course's main table is Restricted. Every request you sent in two days was about deliveries. The next slide says why that was allowed.",
+      "text": "One analyst's routing Ten items: A-1, A-2 or no assistant Recap. Personal data is anything that can identify a person, directly or not. Item Level Personal Rows to Item Level Personal Rows to hubs Public no A-1 deliveries Restricted yes A-2 customers Restricted yes A-2 scans Restricted yes A-2 drivers Restricted yes none complaints Restricted yes A-2 driver_shifts Restricted yes A-2 on-time by city and month Public no A-1 route_plans Restricted no A-2 complaints by district Restricted yes A-2",
       "href": "../slides/day3.html#the-data-handling-table"
     },
     {
@@ -807,7 +825,7 @@
       "n": 7,
       "session": 1,
       "title": "The assistant wrote code about data it never saw",
-      "text": "Rule P-5 The assistant wrote code about data it never saw What left the notebook in every lab The request The context file Table and column names with their types What sends rows without your noticing \"Here are the first five rows, what is wrong?\" An error message that quotes a value An example in the context file An agent allowed to run queries and read their output An agent with a database connection reads rows by design. For Restricted tables that agent is A-2, or it gets no connection.",
+      "text": "What leaves the notebook The assistant wrote code about data it never saw What left the notebook in every lab The request The context file The schema: table and column names with their types What sends rows unnoticed \"Here are the first five rows, what is wrong?\" An error message that quotes a value An example in the context file An agent that runs queries and reads the output An agent with a database connection reads rows by design: for Restricted tables it is A-2, or has no connection.",
       "href": "../slides/day3.html#schema-is-not-rows"
     },
     {
@@ -815,8 +833,8 @@
       "id": "free-text-carries-people",
       "n": 8,
       "session": 1,
-      "title": "A third of the complaint texts carry a phone number",
-      "text": "Lab 3.1, measured A third of the complaint texts carry a phone number 31.5% of 20,000 complaint texts contain a mobile number: about 6,300 texts 155 of them in the 500 texts that the summary of Lab 2.3 read A pattern finds numbers. No pattern lists every name. Masking lowers the harm of a leak. It does not change the table's level. Texts written by customers stay with A-2, or are read by people. The labels in category can be counted without reading a text.",
+      "title": "How many complaint texts carry a phone number?",
+      "text": "Text written by customers How many complaint texts carry a phone number? 31.5% of 20,000 complaint texts contain a mobile number: about 6,300 155 of them in the 500 texts that the summary of Lab 2.3 read A pattern finds numbers. No pattern lists every name. Masking, hiding a value behind a placeholder, lowers the harm of a leak, not the table's level. Texts written by customers stay with A-2, or are read by people.",
       "href": "../slides/day3.html#free-text-carries-people"
     },
     {
@@ -861,7 +879,7 @@
       "n": 13,
       "session": 2,
       "title": "A rerun needs nine things from every assisted step",
-      "text": "The run log A rerun needs nine things from every assisted step Field Why a peer needs it Field Why a peer needs it step To match it to a number in the report code The thing that is rerun request Word for word: what was asked data The frozen inputs, by checksum context A hash of the context file in force metrics What the step produced then model Name and version: services change verified by The check, or its absence parameters Temperature, a seed if supported Logged by the notebook, not typed afterwards.",
+      "text": "What a rerun needs A rerun needs nine things from every assisted step Field Why a peer needs it Field Why a peer needs it step Matches it to a number in the report code What is rerun request Word for word: what was asked data Each frozen input: a copy saved once, never edited context The context file's version in force metrics What the step produced then model Name and version: services change verified by The check, or its absence parameters Temperature, a seed if supported Together they make the run log, written by the notebook as each step runs.",
       "href": "../slides/day3.html#what-a-rerun-needs"
     },
     {
@@ -870,7 +888,7 @@
       "n": 14,
       "session": 2,
       "title": "Each line made sense on the day it was written",
-      "text": "Lab 3.2, the supplied log Each line made sense on the day it was written Step What the log says What a rerun lacks monthly_rate A request, a query, \"the notebook assistant\" Parameters, context, the data, any check by_city The request is \"same but by city\" The code, context, the data; verified by \"looked right\" chart The code is \"see notebook cell 14\" Request, context, parameters, data, metrics, check \"Same but by city\" means something only inside one conversation. A log line stands alone.",
+      "text": "A log from a normal week Each line made sense on the day it was written Step What the log says What a rerun lacks monthly_rate A request, a query, \"the notebook assistant\" Parameters, context, the data, any check by_city The request is \"same but by city\" The code, context, the data; verified by \"looked right\" chart The code is \"see notebook cell 14\" Request, context, parameters, data, metrics, check \"Same but by city\" means something only inside one conversation. A log line stands alone.",
       "href": "../slides/day3.html#a-log-that-cannot-be-rerun"
     },
     {
@@ -878,8 +896,8 @@
       "id": "freeze-the-inputs",
       "n": 15,
       "session": 2,
-      "title": "Freeze the inputs to files and name each by its checksum",
-      "text": "Was it this data? Freeze the inputs to files and name each by its checksum def freeze(tables, folder): out = {} for t in tables: path = folder / \"inputs\" / f\"{t}.parquet\" con.sql(f\"COPY (SELECT * FROM {t} ORDER BY 1)\" f\" TO '{path.as_posix()}' (FORMAT parquet)\") out[t] = {\"file\": f\"inputs/{t}.parquet\", \"sha256\": sha256(path.read_bytes())[:16]} return out The peer's rerun Checksum So Same number same Reproduced Another number same The code or the environment differs Does not start different Not the data the step ran on",
+      "title": "Freeze the inputs, and name each file by its bytes",
+      "text": "Was it this data? Freeze the inputs, and name each file by its bytes def freeze(tables, folder): out = {} for t in tables: path = folder / \"inputs\" / f\"{t}.parquet\" con.sql(f\"COPY (SELECT * FROM {t} ORDER BY 1)\" f\" TO '{path.as_posix()}' (FORMAT parquet)\") out[t] = {\"file\": f\"inputs/{t}.parquet\", \"sha256\": sha256(path.read_bytes())[:16]} return out A checksum, or fingerprint, is a short code computed from the data: change one value and it changes. The peer's rerun Checksum So Same number same The step repeats Another number same The code or the environment differs Does not start different Not the data the step ran on",
       "href": "../slides/day3.html#freeze-the-inputs"
     },
     {
@@ -888,7 +906,7 @@
       "n": 16,
       "session": 2,
       "title": "One line per step, complete on its own",
-      "text": "Lab 3.2, the record you write One line per step, complete on its own {\"step\": \"monthly_rate\", \"request\": \"Follow the brief below. Do step 2: the monthly on-time rate.\", \"context_sha\": \"a699f7c0c555\", \"model\": \"google/gemma-4-31b-it:free\", \"settings\": {\"temperature\": 0.7}, \"code\": \"result = con.sql(\\\"\\\"\\\"SELECT strftime(d.created_at, '%Y-%m') AS month, ...\", \"data\": {\"deliveries\": {\"file\": \"inputs/deliveries.parquet\", \"rows\": 500000, \"sha256\": \"8b454d4a0d8ee18c\"}, \"customers\": {\"file\": \"inputs/customers.parquet\", \"rows\": 3005, \"sha256\": \"bd32d5424335cb71\"}}, \"headline\": {\"on_time_rate\": 0.7942}, \"verified_by\": \"three acceptance checks passed (3 of 3): total, months, rates\"}",
+      "text": "One record One line per step, complete on its own {\"step\": \"monthly_rate\", \"request\": \"Follow the brief below. Do step 2: the monthly on-time rate.\", \"context_sha\": \"a699f7c0c555\", \"model\": \"google/gemma-4-31b-it:free\", \"settings\": {\"temperature\": 0.7}, \"code\": \"result = con.sql(\\\"\\\"\\\"SELECT strftime(d.created_at, '%Y-%m') AS month, ...\", \"data\": {\"deliveries\": {\"file\": \"inputs/deliveries.parquet\", \"rows\": 500000, \"sha256\": \"8b454d4a0d8ee18c\"}, \"customers\": {\"file\": \"inputs/customers.parquet\", \"rows\": 3005, \"sha256\": \"bd32d5424335cb71\"}}, \"headline\": {\"on_time_rate\": 0.7942}, \"verified_by\": \"three acceptance checks passed (3 of 3): total, months, rates\"}",
       "href": "../slides/day3.html#one-log-record"
     },
     {
@@ -897,7 +915,7 @@
       "n": 17,
       "session": 2,
       "title": "Prove the log by rerunning from the line and the frozen files alone",
-      "text": "The test of a log Prove the log by rerunning from the line and the frozen files alone 1 · Read the line back from the file, not from memory → 2 · Open the inputs checksums first, or stop → 3 · Run its code on the frozen files → 4 · Compare metrics 0.7942 and 0.7942 You are your own first peer. If you cannot rerun your step from its log line today, nobody will next month.",
+      "text": "The test of a log Prove the log by rerunning from the line and the frozen files alone 1 · Read the line back from the file, not from memory → 2 · Open the inputs checksums first, or stop → 3 · Run its code on the frozen files → 4 · Compare metrics 0.7942 and 0.7942 You are your own first peer: if you cannot rerun your step from its line today, nobody will next month.",
       "href": "../slides/day3.html#rerun-from-the-line-alone"
     },
     {
@@ -942,7 +960,7 @@
       "n": 22,
       "session": 3,
       "title": "Reproduced: a peer reaches the headline numbers from the package alone",
-      "text": "A definition Reproduced: a peer reaches the headline numbers from the package alone A peer Someone who did not do the work and does not share your notebook's memory. The headline numbers The ones in the README and the report: what a reader will quote. From the package alone The log, the code and the data. No question to the author, no \"run cell 14 first\". Reproduced is not correct. A rerun shows where the numbers come from; the verification notes argue that they are right.",
+      "text": "A definition Reproduced: a peer reaches the headline numbers from the package alone A peer Someone who did not do the work or share your notebook. The headline numbers Those in the README and report: what a reader will quote. From the package alone The log, the code and the data. No question to the author, no \"run cell 14 first\". Reproduced is not correct. A rerun shows where the numbers come from; verification notes argue they are right.",
       "href": "../slides/day3.html#reproduced-means"
     },
     {
@@ -951,7 +969,7 @@
       "n": 23,
       "session": 3,
       "title": "The package of an assisted analysis",
-      "text": "What is in the repository The package of an assisted analysis File Holds From README.md The question, the headline numbers, the disclosure Today brief.md, AGENTS.md What was delegated and under which rules Day 1 run_log.jsonl, transcripts/ Every assisted step; the conversations Today inputs/, config.json Frozen inputs; paths relative to the package Today data_dictionary.md Meaning and unit of each column the code reads Today headline.json Each headline number with its step and key Today notes.md, variability.md Verification notes; five runs of one request Day 2 data_handling.md, rerun_log.md Each table's assistant; the peer's rerun Today",
+      "text": "What is in the repository The package of an assisted analysis File Holds From README.md The question, the headline numbers, what the assistant did Today brief.md, AGENTS.md What was delegated and under which rules Day 1 run_log.jsonl, transcripts/ Every assisted step; the conversations Today inputs/, config.json Frozen inputs and where each one is Today data_dictionary.md Meaning and unit of each column the code reads Today headline.json Each headline number with its step and key Today notes.md, variability.md Verification notes; five runs of one request Day 2 data_handling.md, rerun_log.md Each table's assistant; the peer's rerun Today",
       "href": "../slides/day3.html#anatomy-of-a-package"
     },
     {
@@ -960,7 +978,7 @@
       "n": 24,
       "session": 3,
       "title": "Every headline number ends in one of three states",
-      "text": "Tracing Every headline number ends in one of three states Matched A logged step produces it, and the rerun gives the same value. Drifted A logged step claims to produce it, and the rerun gives another value. The text and the code have parted. No step Nothing in the log produces it. It was typed, copied or computed somewhere else. Trace backwards from each number a reader will quote to the log line that made it.",
+      "text": "Tracing Every headline number ends in one of three states Matched A logged step produces it, and the rerun gives the same value. Drifted A logged step claims to produce it, and the rerun gives another value. The text and the code have parted. No step Nothing in the log produces it: it was typed, copied or computed elsewhere. Trace each quoted number back to the log line that made it.",
       "href": "../slides/day3.html#three-outcomes-for-a-number"
     },
     {
@@ -968,8 +986,8 @@
       "id": "the-rerun-of-the-c1-package",
       "n": 25,
       "session": 3,
-      "title": "Three steps rerun. Two of four numbers are reproduced",
-      "text": "Lab 3.3, measured Three steps rerun. Two of four numbers are reproduced Headline number in the README Claimed Rerun Status City C1 on-time rate, third quarter of 2026 72.26% 72.26% matched City C1 on-time rate, second quarter of 2026 79.67% 79.67% matched On-time rate on long routes, July to September 68.41% 68.05% drifted Late complaints from City C1 per month since July 144 no step All three logged steps reran to their logged headline, on data with matching fingerprints. The package is still not reproduced: readers quote the README.",
+      "title": "Which README numbers does the rerun reach?",
+      "text": "Tracing the README Which README numbers does the rerun reach? Headline number in the README Claimed Rerun Status City C1 on-time rate, third quarter of 2026 72.26% 72.26% matched City C1 on-time rate, second quarter of 2026 79.67% 79.67% matched On-time rate on long routes, July to September 68.41% 68.05% drifted Late complaints from City C1 per month since July 144 no step All three logged steps reran to their logged values, on matching fingerprints. Still not reproduced: readers quote the README.",
       "href": "../slides/day3.html#the-rerun-of-the-c1-package"
     },
     {
@@ -978,7 +996,7 @@
       "n": 26,
       "session": 3,
       "title": "Numbers in the README are written by the log, not typed",
-      "text": "Preventing README drift Numbers in the README are written by the log, not typed {\"name\": \"On-time rate on long routes\", \"value\": 0.6805, \"step\": \"long_short\", \"key\": \"long\"} Each headline number names its step and key. The README table is generated from this file. A number with no step cannot be entered. A change to a query changes the README in the same commit. Drift is a process problem. Remove the typing and the drift goes with it.",
+      "text": "Preventing README drift Numbers in the README are written by the log, not typed {\"name\": \"On-time rate on long routes\", \"value\": 0.6805, \"step\": \"long_short\", \"key\": \"long\"} Each headline number names its step and key; one with no step cannot be entered. The README table is generated from this file. A changed query changes the README with it. Drift is a process problem. Remove the typing and the drift goes with it.",
       "href": "../slides/day3.html#numbers-in-text-come-from-the-log"
     },
     {
@@ -987,7 +1005,7 @@
       "n": 27,
       "session": 3,
       "title": "A path must work on the peer's computer, not only on yours",
-      "text": "Lab 3.3, config.json A path must work on the peer's computer, not only on yours Input Path in the package On the peer's computer deliveries D:/ops-share/courier/exports/… fails: a drive on the author's machine customers inputs/customers_2026-10-12.parquet opens route_plans ../../shared/route_plans_….parquet fails: outside the package Every path is relative to the package and stays inside it. Your own rerun cannot find this error. A fresh copy can.",
+      "text": "Paths A path must work on the peer's computer, not only on yours Input Path in the package On the peer's computer deliveries D:/ops-share/courier/exports/… fails: a drive on the author's machine customers inputs/customers_2026-10-12.parquet opens route_plans ../../shared/route_plans_….parquet fails: outside the package A path from the root of a drive is an absolute path; a relative path starts from a folder, here the package's top folder. Every path is relative to the package and stays inside it. Only a fresh copy finds it.",
       "href": "../slides/day3.html#paths-relative-to-the-package"
     },
     {
@@ -996,7 +1014,7 @@
       "n": 28,
       "session": 3,
       "title": "Define every column the logged code reads",
-      "text": "Lab 3.3, data_dictionary.json Define every column the logged code reads Column the code reads The dictionary says delivered_at local time (UTC+3) promised_by no unit segment TEST is excluded from every rate planned_stops no entry Meaning and unit, or the allowed values. promised_by: local time or UTC? Lab 2.1's question. planned_stops decides a long route, more than 60. No file says so.",
+      "text": "Column meanings Define every column the logged code reads Column the code reads The dictionary says delivered_at local time (UTC+3) promised_by no unit segment TEST is excluded from every rate planned_stops no entry A data dictionary gives each column its meaning and unit, or its allowed values. promised_by: local time or UTC? Lab 2.1's question. planned_stops decides a long route, more than 60. No file says so.",
       "href": "../slides/day3.html#a-dictionary-for-every-column"
     },
     {
@@ -1031,8 +1049,8 @@
       "id": "why-a-report-says-so",
       "n": 32,
       "session": 4,
-      "title": "A disclosure lets the reader decide how much to rely on each part",
-      "text": "Disclosure A disclosure lets the reader decide how much to rely on each part Which numbers did an assistant touch? What was it shown? How was each one checked, and which were not? Who answers for them? For government entities The national guidelines ask them to be transparent about content created with generative AI. For anyone who writes code with it The guidelines for the public advise marking generated code as such, and verifying it.",
+      "title": "What does a reader need to know about the assistant's part?",
+      "text": "Saying what the assistant did What does a reader need to know about the assistant's part? Which numbers did an assistant touch? What was it shown? How was each one checked, and which were not? Who answers for them? The report's disclosure answers these, so readers know how far to trust each part. For government entities National guidelines ask them to be open about content made with generative AI. For anyone who writes code with it Guidelines for the public advise marking generated code, and verifying it.",
       "href": "../slides/day3.html#why-a-report-says-so"
     },
     {
@@ -1041,7 +1059,7 @@
       "n": 33,
       "session": 4,
       "title": "Five things, in one paragraph",
-      "text": "What it states Five things, in one paragraph Part The question it answers From Tool Which assistant, which model, which settings? The log Steps What did it draft or produce? The log Data seen Schema, aggregates or rows, and of what level? The data-handling table Verification How was each step checked? Which was not? The verification notes Accountability Who decided, and who signs? You Four of the five come from files you already have.",
+      "text": "What it states Five things, in one paragraph Part The question it answers From Tool Which assistant, which model, which settings? The log Steps What did it draft or produce? The log Data seen Schema, aggregates or rows, and of what level? The data-handling table Verification How was each step checked? Which was not? The verification notes Accountability Who decided, and who signs? You Four of the five come from files you have.",
       "href": "../slides/day3.html#five-parts-of-a-disclosure"
     },
     {
@@ -1049,8 +1067,8 @@
       "id": "the-draft-against-the-log",
       "n": 34,
       "session": 4,
-      "title": "Two sentences, eight problems",
-      "text": "Lab 3.4, the draft found in the package Two sentences, eight problems The draftAI tools were used for minor formatting in this analysis. All numbers were verified by the analyst. Names no assistant and no model Names no step Does not say what the assistant saw Does not say who is accountable Calls assistance on headline numbers \"minor\" Claims all numbers verified: the chart step has no check The second sentence is false, and the log proves it.",
+      "title": "Where does this draft fail?",
+      "text": "A draft to check Where does this draft fail? The draftAI tools were used for minor formatting in this analysis. All numbers were verified by the analyst. Names no assistant and no model Names no step Does not say what the assistant saw Does not say who is accountable Calls assistance on headline numbers \"minor\" Claims all numbers verified: the chart step has no check The second sentence is false, and the log proves it.",
       "href": "../slides/day3.html#the-draft-against-the-log"
     },
     {
@@ -1104,7 +1122,7 @@
       "n": 40,
       "session": 4,
       "title": "Leave behind what a colleague needs to stand where you stood",
-      "text": "Day 3 recap Leave behind what a colleague needs to stand where you stood Route first: the owner sets the level, the register names the assistant, a guard enforces both. Freeze and log: inputs by checksum; request, model, parameters, code, metrics, check. Reproduced: a peer reaches the README's numbers from the package alone, with relative paths and a data dictionary. Disclose the tool, the steps, the data seen, the checks, what was not checked, and who signs. Delegate, verify, reproduce. The assistant drafts; you own what you sign.",
+      "text": "Day 3 recap Leave behind what a colleague needs to stand where you stood Route first: the owner sets the level, the register names the assistant, a guard enforces both. Freeze and log: inputs by checksum; request, model, parameters, code, metrics, check. Reproduced: a peer reaches the README's numbers from the package alone. Disclose the tool, the steps, the data seen, the checks and who signs. Delegate, verify, reproduce. The assistant drafts; you own what you sign.",
       "href": "../slides/day3.html#wrap-up"
     },
     {
@@ -1113,7 +1131,7 @@
       "n": 41,
       "session": 4,
       "title": "Two hours to build the package, eight minutes to defend it",
-      "text": "Tomorrow · Capstone Two hours to build the package, eight minutes to defend it Start from labs/capstone. Brief, delegate, verify, repeat five times, log, disclose. A peer reruns your package. In the defence you recompute one headline number, chosen by the assessor, without the assistant.",
+      "text": "Tomorrow · Capstone Two hours to build the package, eight minutes to defend it Start from labs/capstone. Brief, delegate, verify, repeat five times, log, disclose. A peer reruns your package. In the defence, with the assistant closed, you recompute a headline number the assessor picks.",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1203,7 +1221,7 @@
       "n": 10,
       "session": 0,
       "title": "What the packages showed",
-      "text": "Trainer review What the packages showed Strongest patterns Checks that found something, and disclosures that said what was not verified. Common gaps Numbers with no step, denominators left unstated, steps logged from memory. One surprise A conclusion that did not hold in five runs, or a null result that did.",
+      "text": "Trainer review What the packages showed Strongest patterns Checks that found something, and disclosures that said what was not verified. Common gaps Numbers with no step, denominators left unstated, steps logged from memory. One surprise A conclusion that did not hold in five runs, or a finding of no difference that did.",
       "href": "../slides/capstone.html#review"
     },
     {

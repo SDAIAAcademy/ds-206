@@ -1,7 +1,7 @@
 ---
 course: "Analysis with AI Assistants: Delegate, Verify, Reproduce"
 code: "DS-206"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,26 +55,27 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 Course map: Day 3 of 3, session 1 of 4
 
-#### [day3#approved-assistants] The owner sets the level. The register names the assistant that may take it
+#### [day3#approved-assistants] Which assistant may see which table?
 
-*From FN-106 to one analysis*
+*Before any request*
 
-- **From Responsible Data and AI Practice (FN-106).**
-  - Four national levels, set by the data owner
-  - Generative AI tools: Public data only
-  - Hosted, run by you, or none
+> **Recap.** Each table's owner gives it a classification level, a decision about handling made once: Public, Restricted, Secret or Top Secret.
+
+An approved assistant is a service the company's register clears for a level, after checking where it runs and what it keeps.
 
 | Register | Runs on | Rows up to |
 | --- | --- | --- |
 | A-1 hosted, under contract | the provider, in the Kingdom | Public |
 | A-2 local | The courier company's machines | Restricted |
-| Anything else | unknown | *nothing, not even a schema* |
+| Anything else | unknown | *nothing, not even column names* |
 
 > **Approval is of a service, not a model.** The same model under a personal account is not A-1.
 
 #### [day3#the-data-handling-table] Ten items: A-1, A-2 or no assistant
 
-*Lab 3.1, the reference result*
+*One analyst's routing*
+
+> **Recap.** Personal data is anything that can identify a person, directly or not.
 
 | Item | Level | Personal | Rows to | Item | Level | Personal | Rows to |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -84,35 +85,32 @@ Course map: Day 3 of 3, session 1 of 4
 | driver_shifts | Restricted | yes | A-2 | on-time by city and month | Public | no | A-1 |
 | route_plans | Restricted | no | A-2 | complaints by district | Restricted | yes | A-2 |
 
-> **The course's main table is Restricted.** Every request you sent in two days was about `deliveries`. The next slide says why that was allowed.
-
 #### [day3#schema-is-not-rows] The assistant wrote code about data it never saw
 
-*Rule P-5*
+*What leaves the notebook*
 
 - **What left the notebook in every lab.**
   - The request
   - The context file
-  - Table and column names with their types
-- **What sends rows without your noticing.**
+  - The schema: table and column names with their types
+- **What sends rows unnoticed.**
   - "Here are the first five rows, what is wrong?"
   - An error message that quotes a value
   - An example in the context file
-  - An agent allowed to run queries and read their output
+  - An agent that runs queries and reads the output
 
-> **An agent with a database connection reads rows by design.** For Restricted tables that agent is A-2, or it gets no connection.
+> **An agent with a database connection reads rows by design:** for Restricted tables it is A-2, or has no connection.
 
-#### [day3#free-text-carries-people] A third of the complaint texts carry a phone number
+#### [day3#free-text-carries-people] How many complaint texts carry a phone number?
 
-*Lab 3.1, measured*
+*Text written by customers*
 
-- **31.5%** of 20,000 complaint texts contain a mobile number: about 6,300 texts
+- **31.5%** of 20,000 complaint texts contain a mobile number: about 6,300
 - **155** of them in the 500 texts that the summary of Lab 2.3 read
 
 - A pattern finds numbers. **No pattern lists every name.**
-- Masking lowers the harm of a leak. It does not change the table's level.
+- Masking, hiding a value behind a placeholder, lowers the harm of a leak, not the table's level.
 - Texts written by customers stay with **A-2**, or are read by people.
-- The labels in `category` can be counted without reading a text.
 
 #### [day3#a-guard-before-every-request] A guard runs before every request, tested on known verdicts
 
@@ -182,21 +180,21 @@ Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#what-a-rerun-needs] A rerun needs nine things from every assisted step
 
-*The run log*
+*What a rerun needs*
 
 | Field | Why a peer needs it | Field | Why a peer needs it |
 | --- | --- | --- | --- |
-| **step** | To match it to a number in the report | **code** | The thing that is rerun |
-| **request** | Word for word: what was asked | **data** | The frozen inputs, by checksum |
-| **context** | A hash of the context file in force | **metrics** | What the step produced then |
+| **step** | Matches it to a number in the report | **code** | What is rerun |
+| **request** | Word for word: what was asked | **data** | Each frozen input: a copy saved once, never edited |
+| **context** | The context file's version in force | **metrics** | What the step produced then |
 | **model** | Name and version: services change | **verified by** | The check, or its absence |
 | **parameters** | Temperature, a seed if supported |  |  |
 
-> **Logged by the notebook, not typed afterwards.**
+> Together they make the run log, **written by the notebook as each step runs.**
 
 #### [day3#a-log-that-cannot-be-rerun] Each line made sense on the day it was written
 
-*Lab 3.2, the supplied log*
+*A log from a normal week*
 
 | Step | What the log says | What a rerun lacks |
 | --- | --- | --- |
@@ -206,7 +204,7 @@ Course map: Day 3 of 3, session 2 of 4
 
 > **"Same but by city" means something only inside one conversation.** A log line stands alone.
 
-#### [day3#freeze-the-inputs] Freeze the inputs to files and name each by its checksum
+#### [day3#freeze-the-inputs] Freeze the inputs, and name each file by its bytes
 
 *Was it this data?*
 
@@ -223,15 +221,17 @@ def freeze(tables, folder):
     return out
 ```
 
+A checksum, or fingerprint, is a short code computed from the data: change one value and it changes.
+
 | The peer's rerun | Checksum | So |
 | --- | --- | --- |
-| Same number | same | Reproduced |
+| Same number | same | The step repeats |
 | Another number | same | The code or the environment differs |
 | Does not start | different | Not the data the step ran on |
 
 #### [day3#one-log-record] One line per step, complete on its own
 
-*Lab 3.2, the record you write*
+*One record*
 
 ```json
 // file: run_log.jsonl · one line, shown on several
@@ -256,7 +256,7 @@ def freeze(tables, folder):
 3. **3 · Run its code** on the frozen files
 4. **4 · Compare metrics** 0.7942 and 0.7942
 
-> **You are your own first peer.** If you cannot rerun your step from its log line today, nobody will next month.
+> **You are your own first peer:** if you cannot rerun your step from its line today, nobody will next month.
 
 #### [day3#a-log-is-published] A log must be safe to publish
 
@@ -316,11 +316,11 @@ Course map: Day 3 of 3, session 3 of 4
 
 *A definition*
 
-- **A peer.** Someone who did not do the work and does not share your notebook's memory.
-- **The headline numbers.** The ones in the README and the report: what a reader will quote.
+- **A peer.** Someone who did not do the work or share your notebook.
+- **The headline numbers.** Those in the README and report: what a reader will quote.
 - **From the package alone.** The log, the code and the data. No question to the author, no "run cell 14 first".
 
-> **Reproduced is not correct.** A rerun shows where the numbers come from; the verification notes argue that they are right.
+> **Reproduced is not correct.** A rerun shows where the numbers come from; verification notes argue they are right.
 
 #### [day3#anatomy-of-a-package] The package of an assisted analysis
 
@@ -328,10 +328,10 @@ Course map: Day 3 of 3, session 3 of 4
 
 | File | Holds | From |
 | --- | --- | --- |
-| `README.md` | The question, the headline numbers, the disclosure | Today |
+| `README.md` | The question, the headline numbers, what the assistant did | Today |
 | `brief.md`, `AGENTS.md` | What was delegated and under which rules | Day 1 |
 | `run_log.jsonl`, `transcripts/` | Every assisted step; the conversations | Today |
-| `inputs/`, `config.json` | Frozen inputs; paths relative to the package | Today |
+| `inputs/`, `config.json` | Frozen inputs and where each one is | Today |
 | `data_dictionary.md` | Meaning and unit of each column the code reads | Today |
 | `headline.json` | Each headline number with its step and key | Today |
 | `notes.md`, `variability.md` | Verification notes; five runs of one request | Day 2 |
@@ -343,13 +343,13 @@ Course map: Day 3 of 3, session 3 of 4
 
 - **Matched.** A logged step produces it, and the rerun gives the same value.
 - **Drifted.** A logged step claims to produce it, and the rerun gives another value. The text and the code have parted.
-- **No step.** Nothing in the log produces it. It was typed, copied or computed somewhere else.
+- **No step.** Nothing in the log produces it: it was typed, copied or computed elsewhere.
 
-> **Trace backwards** from each number a reader will quote to the log line that made it.
+> **Trace each quoted number back** to the log line that made it.
 
-#### [day3#the-rerun-of-the-c1-package] Three steps rerun. Two of four numbers are reproduced
+#### [day3#the-rerun-of-the-c1-package] Which README numbers does the rerun reach?
 
-*Lab 3.3, measured*
+*Tracing the README*
 
 | Headline number in the README | Claimed | Rerun | Status |
 | --- | --- | --- | --- |
@@ -358,7 +358,7 @@ Course map: Day 3 of 3, session 3 of 4
 | On-time rate on long routes, July to September | 68.41% | 68.05% | *drifted* |
 | Late complaints from City C1 per month since July | 144 |  | *no step* |
 
-> **All three logged steps reran to their logged headline, on data with matching fingerprints.** The package is still not reproduced: readers quote the README.
+> **All three logged steps reran to their logged values, on matching fingerprints.** Still not reproduced: readers quote the README.
 
 #### [day3#numbers-in-text-come-from-the-log] Numbers in the README are written by the log, not typed
 
@@ -372,16 +372,15 @@ Course map: Day 3 of 3, session 3 of 4
  "key": "long"}
 ```
 
-- Each headline number names its **step** and **key**.
+- Each headline number names its **step** and **key**; one with no step cannot be entered.
 - The README table is generated from this file.
-- A number with no step cannot be entered.
-- A change to a query changes the README in the same commit.
+- A changed query changes the README with it.
 
 > **Drift is a process problem.** Remove the typing and the drift goes with it.
 
 #### [day3#paths-relative-to-the-package] A path must work on the peer's computer, not only on yours
 
-*Lab 3.3, config.json*
+*Paths*
 
 | Input | Path in the package | On the peer's computer |
 | --- | --- | --- |
@@ -389,11 +388,13 @@ Course map: Day 3 of 3, session 3 of 4
 | customers | `inputs/customers_2026-10-12.parquet` | opens |
 | route_plans | `../../shared/route_plans_….parquet` | *fails: outside the package* |
 
-> **Every path is relative to the package and stays inside it.** Your own rerun cannot find this error. A fresh copy can.
+A path from the root of a drive is an absolute path; a relative path starts from a folder, here the package's top folder.
+
+> **Every path is relative to the package and stays inside it.** Only a fresh copy finds it.
 
 #### [day3#a-dictionary-for-every-column] Define every column the logged code reads
 
-*Lab 3.3, data_dictionary.json*
+*Column meanings*
 
 | Column the code reads | The dictionary says |
 | --- | --- |
@@ -402,7 +403,7 @@ Course map: Day 3 of 3, session 3 of 4
 | `segment` | TEST is excluded from every rate |
 | `planned_stops` | *no entry* |
 
-- Meaning and unit, or the allowed values.
+- A data dictionary gives each column its meaning and unit, or its allowed values.
 - `promised_by`: local time or UTC? Lab 2.1's question.
 - `planned_stops` decides a long route, more than 60. No file says so.
 
@@ -444,17 +445,16 @@ Rerun a supplied package from its logs, check that the numbers match its README,
 
 Course map: Day 3 of 3, session 4 of 4
 
-#### [day3#why-a-report-says-so] A disclosure lets the reader decide how much to rely on each part
+#### [day3#why-a-report-says-so] What does a reader need to know about the assistant's part?
 
-*Disclosure*
+*Saying what the assistant did*
 
-- Which numbers did an assistant touch?
-- What was it shown?
-- How was each one checked, and which were not?
-- Who answers for them?
+- Which numbers did an assistant touch? What was it shown?
+- How was each one checked, and which were not? Who answers for them?
+- The report's disclosure answers these, so readers know how far to trust each part.
 
-- **For government entities.** The national guidelines ask them to be transparent about content created with generative AI.
-- **For anyone who writes code with it.** The guidelines for the public advise marking generated code as such, and verifying it.
+- **For government entities.** National guidelines ask them to be open about content made with generative AI.
+- **For anyone who writes code with it.** Guidelines for the public advise marking generated code, and verifying it.
 
 #### [day3#five-parts-of-a-disclosure] Five things, in one paragraph
 
@@ -468,11 +468,11 @@ Course map: Day 3 of 3, session 4 of 4
 | **Verification** | How was each step checked? Which was not? | The verification notes |
 | **Accountability** | Who decided, and who signs? | You |
 
-> **Four of the five come from files you already have.**
+> **Four of the five come from files you have.**
 
-#### [day3#the-draft-against-the-log] Two sentences, eight problems
+#### [day3#the-draft-against-the-log] Where does this draft fail?
 
-*Lab 3.4, the draft found in the package*
+*A draft to check*
 
 **The draft (weak example):** AI tools were used for minor formatting in this analysis. All numbers were verified by the analyst.
 
@@ -554,8 +554,8 @@ Write the method and disclosure paragraph from the log, test it against the log,
 - **Route first:** the owner sets the level, the register names the assistant, a guard enforces both.
 - **Freeze and log:** inputs by checksum; request, model, parameters, code, metrics, check.
 
-- **Reproduced:** a peer reaches the README's numbers from the package alone, with relative paths and a data dictionary.
-- **Disclose** the tool, the steps, the data seen, the checks, what was not checked, and who signs.
+- **Reproduced:** a peer reaches the README's numbers from the package alone.
+- **Disclose** the tool, the steps, the data seen, the checks and who signs.
 
 > **Delegate, verify, reproduce.** The assistant drafts; you own what you sign.
 
@@ -563,4 +563,4 @@ Write the method and disclosure paragraph from the log, test it against the log,
 
 *Tomorrow · Capstone*
 
-Start from labs/capstone. Brief, delegate, verify, repeat five times, log, disclose. A peer reruns your package. In the defence you recompute one headline number, chosen by the assessor, without the assistant.
+Start from labs/capstone. Brief, delegate, verify, repeat five times, log, disclose. A peer reruns your package. In the defence, with the assistant closed, you recompute a headline number the assessor picks.

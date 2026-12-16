@@ -1,7 +1,7 @@
 ---
 course: "Analysis with AI Assistants: Delegate, Verify, Reproduce"
 code: "DS-206"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "capstone"
 day: 4
 language: "en"
@@ -107,7 +107,7 @@ Clone your colleague's repository. Run `capstone/package.py rerun`. Ask nothing.
 
 - **Strongest patterns.** Checks that found something, and disclosures that said what was not verified.
 - **Common gaps.** Numbers with no step, denominators left unstated, steps logged from memory.
-- **One surprise.** A conclusion that did not hold in five runs, or a null result that did.
+- **One surprise.** A conclusion that did not hold in five runs, or a finding of no difference that did.
 
 #### [capstone#what-next] Keep going
 

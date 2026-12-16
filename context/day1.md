@@ -1,7 +1,7 @@
 ---
 course: "Analysis with AI Assistants: Delegate, Verify, Reproduce"
 code: "DS-206"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,6 +32,10 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - **Session 3 · The delegation brief**: A brief states the question, the data, the definitions, the constraints and the checks before the assistant runs
 - **Session 4 · Context files for a project**: A context file carries what holds for every request in a project; it lowers the number of errors and finds none
 
+#### [day1#course-map] The course at a glance
+
+*Analysis with AI Assistants: Delegate, Verify, Reproduce*
+
 ### Session 1: What assistants get wrong in analysis
 
 #### [day1#s1] What assistants get wrong in analysis
@@ -43,6 +47,14 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Test an assumption by changing it and reading how far the number moves
 
 Course map: Day 1 of 3, session 1 of 4
+
+#### [day1#course-assumes] Three ideas this course takes as known
+
+*A refresher*
+
+- The grain of a table is what one row stands for; every count and average rests on it.
+- When a join key repeats on one side, one row becomes several: a fan-out.
+- Stored times are often in Coordinated Universal Time (UTC), three hours behind Saudi local time.
 
 #### [day1#it-ran-is-all-you-know] The code ran. That is all you know
 
@@ -68,9 +80,11 @@ Course map: Day 1 of 3, session 1 of 4
 | **Denominator** | Out of what | Delivered parcels, or every parcel that left a hub? |
 | **Time** | Which clock, which calendar | Scan times are UTC, promises are local: three hours apart |
 
-#### [day1#one-question-six-numbers] One question, six numbers, 9.7 points apart
+#### [day1#one-question-six-numbers] One question, six numbers
 
-*Lab 1.1, measured*
+*Six readings*
+
+D-1 is the on-time rule before 1 April 2026; D-2 is the rule since.
 
 | Item | Value |
 | --- | --- |
@@ -81,9 +95,9 @@ Course map: Day 1 of 3, session 1 of 4
 | D-2 all year, delivered only | 81.9% |
 | D-2 all year, dispatched | 79.4% |
 
-> **Every row runs.** Each is "the on-time rate" under some reading. Only the last follows the written definition.
+> **Every row runs, 9.7 points apart.** Each is "the on-time rate" under some reading. Only the last follows the written definition.
 
-#### [day1#april-jump-is-the-ruler] The April jump is a change of ruler, not of deliveries
+#### [day1#april-jump-is-the-ruler] What made the April jump?
 
 *The director's question, first look*
 
@@ -95,25 +109,27 @@ Course map: Day 1 of 3, session 1 of 4
 - **What changed on 1 April.** On time now means by the promised hour, and a parcel never delivered counts as late.
 - **What an assistant sees.** A column named `on_time_flag`. Nothing in its name says it holds two rules.
 
-#### [day1#agents-on-analysis-benchmarks] Agents are weakest where analysis needs several steps and context
+#### [day1#agents-on-analysis-benchmarks] Where do assistants fail most on analysis?
 
 *Beyond one case*
 
-**14.55%** accuracy of the best agent on the hardest tasks of DABstep, over 450 multi-step data analysis tasks from a financial analytics platform
+An assistant that runs its own code, reads the output and goes on alone is an agent.
 
-- **BLADE, 12 research datasets.** Compared with expert analysts, language models were "often limited to basic analyses".
+**14.55%** accuracy of the best agent on DABstep's hardest tasks, from over 450 multi-step analysis tasks of a financial analytics platform
+
+- **BLADE, 12 research datasets.** Compared with expert analysts, the models tested were "often limited to basic analyses".
 - **What the hard tasks share.** Several steps, documentation that must be read, and one precise answer.
 
 #### [day1#read-the-code-as-choices] Read the reply as a list of choices, not as an answer
 
-*The method of Lab 1.1*
+*A reading method*
 
 1. **1 · The measure** Which column or expression is averaged or counted?
 2. **2 · Each join** What is one row before it, and after it?
 3. **3 · Each filter** Which rows left? Which should have left and stayed?
 4. **4 · The pool** Which periods and groups are folded into one number?
 
-> **Then test.** Change one choice, rerun, read how far the number moves. A choice that moves it is an assumption worth stating.
+> **Then test.** Change one choice and rerun: a choice that moves the number is an assumption to state.
 
 #### [day1#check-it-ran] What do you know when the reply runs?
 
@@ -152,9 +168,9 @@ Give an assistant a one-line request; list every assumption it made, then test t
 
 Course map: Day 1 of 3, session 2 of 4
 
-#### [day1#three-modes] Every step of a plan is delegated, assisted or kept
+#### [day1#three-modes] Each step of a plan goes one of three ways
 
-*A vocabulary*
+*Sharing the work*
 
 - **Delegate.** The assistant does the step. You check the result with a light check: a count, the axes, a diff. **Profile the tables.**
 - **Assist.** The assistant drafts. You do the part that decides the number, or you recompute it another way. **The monthly on-time rate.**
@@ -180,9 +196,9 @@ def suggest(step):
 
 > **The rule moves the judgement, it does not remove it.** Someone still decides what is cheap to check and what is high stakes.
 
-#### [day1#ten-steps-sorted] Ten steps: three delegated, four assisted, three kept
+#### [day1#ten-steps-sorted] The ten steps of the late-delivery plan, sorted
 
-*The late-delivery plan*
+*One analyst's sort*
 
 | # | Step | Mode | # | Step | Mode |
 | --- | --- | --- | --- | --- | --- |
@@ -192,17 +208,17 @@ def suggest(step):
 | 4 | Monthly on-time rate | assist | 9 | Tidy the notebook | delegate |
 | 5 | Chart from the checked table | delegate | 10 | Recommend which city first | keep |
 
-#### [day1#skill-formation-evidence] Learners who delegated everything finished, and learned less
+#### [day1#skill-formation-evidence] Learning a new library with and without an assistant
 
-*Why "keep" exists*
+*Evidence on learning*
 
-- **52** developers learning a new library, assigned at random to work with or without an assistant
-- **17%** lower score for the assisted group on a quiz of understanding, code reading and debugging
-- **3 of 6** ways of using the assistant kept learning intact: the ones with cognitive engagement
+- **52** developers, assigned at random to work with or without one
+- **17%** lower quiz score for the assisted group: understanding, code reading, debugging
+- **3 of 6** ways of using the assistant kept scores up: asking for explanations, or writing the code yourself
 
-> **The skill that erodes is the one supervision needs.** Reading code and finding what is wrong with it is exactly the work of Day 2.
+> **The skill that erodes is the one supervision needs:** reading code and finding what is wrong with it, the work of Day 2.
 
-#### [day1#felt-faster-measured-slower] Feeling faster is not a measurement
+#### [day1#felt-faster-measured-slower] How did AI tools change developers' speed?
 
 *Your own sense of it*
 
@@ -216,7 +232,7 @@ Sixteen experienced open-source developers, 246 tasks in their own projects, eac
 
 #### [day1#checking-time-is-planned] Plan the checking time before you delegate
 
-*Verification capacity*
+*Time to check*
 
 | This week's assisted drafts | Drafts | Minutes each | Minutes |
 | --- | --- | --- | --- |
@@ -225,14 +241,13 @@ Sixteen experienced open-source developers, 246 tasks in their own projects, eac
 | Text summaries: each claim queried | 3 | 30 | 90 |
 | Checks needed, against 3 hours set aside |  |  | 255 |
 
+- The checking you can do in the time you have is your verification capacity: 180 minutes here, 75 short.
 - A faster draft does not shorten its check.
-- 255 minutes needed, 180 available: 75 short.
-- Close the gap honestly: more time, fewer drafts, or say what is unchecked.
-- Never by calling an assisted step "delegated" to make its check lighter.
+- Close the gap honestly: more time, fewer drafts, or say what is unchecked; never by relabelling a step "delegated".
 
 #### [day1#keep-is-not-a-ban] On a kept step the assistant argues; you decide
 
-*Using the assistant on a kept step*
+*Using it on a kept step*
 
 **You:** I will apply D-2 to the whole year. Give me the three strongest objections a board member could raise.
 
@@ -281,9 +296,9 @@ Sort a ten-step plan into delegate, assist or keep, with reasons, and set the ch
 
 Course map: Day 1 of 3, session 3 of 4
 
-#### [day1#brief-five-parts] A brief has five parts, written before the assistant runs
+#### [day1#brief-five-parts] A delegation brief states five things before the assistant runs
 
-*The delegation brief*
+*The brief*
 
 Prompt for Notebook assistant:
 
@@ -295,7 +310,9 @@ One query per step. No test shipments, no cancelled orders. Stop after each step
 Twelve rows, 2025-10 to 2026-09. Deliveries sum to the dispatched, non-test parcels. No month moves more than 5 points.
 ```
 
-Question · Data · Definitions · Constraints · Acceptance checks
+Question · Data · Definitions · Constraints · Checks
+
+Its last part, the acceptance checks, says when the result is right.
 
 #### [day1#check-or-wish] An acceptance check names a number, a count or a condition
 
@@ -310,7 +327,7 @@ Question · Data · Definitions · Constraints · Acceptance checks
 
 > **The test of a check.** Could a colleague apply it to the output without asking you a question?
 
-#### [day1#expected-comes-from-you] The expected value comes from your query, never from the reply
+#### [day1#expected-comes-from-you] The expected total comes from your query, never from the reply
 
 *Independence*
 
@@ -331,7 +348,7 @@ def check_total(result):
 - **A check that cannot fail.** "Ask the assistant to confirm its total" compares the answer with itself.
 - **Small, and yours.** Five lines of SQL you wrote and understand are worth more than fifty you read.
 
-#### [day1#small-steps-with-checkpoints] Small steps with a stop after each find errors while they are small
+#### [day1#small-steps-with-checkpoints] Small steps with a stop after each catch errors early
 
 *Constraints that pay*
 
@@ -342,9 +359,9 @@ def check_total(result):
 - **Stepwise.** An error is found one step after it is made, with one query to read.
 - **All at once.** An agent that runs ten steps hands you ten steps of code and one number.
 
-#### [day1#first-reply-fails-one-check] The first reply said the right words and failed one check
+#### [day1#first-reply-fails-one-check] The first reply against its three checks
 
-*Lab 1.3, measured*
+*The first reply*
 
 | Check | First reply | After one follow-up |
 | --- | --- | --- |
@@ -410,8 +427,7 @@ Course map: Day 1 of 3, session 4 of 4
 
 - A plain text file in the project that the assistant reads **before every request**.
 - One open convention is `AGENTS.md`: "a README for agents".
-- Written for software projects: build steps, tests, code style.
-- An analysis project needs different sections.
+- Written for software projects; an analysis project needs other sections.
 
 | Section | For an analysis project |
 | --- | --- |
@@ -459,12 +475,12 @@ Course map: Day 1 of 3, session 4 of 4
 
 - One fact per line, in the words of the columns.
 - Each line can be checked against a reply.
-- Short: long files are followed less well and cost tokens on every request.
+- Short: long files are followed less well, and every request carries them.
 - It has an owner and a date, like any definition.
 
 #### [day1#same-brief-two-runs] One short brief, with and without the file
 
-*Lab 1.4, measured*
+*What the file changed*
 
 | "Monthly on-time rate for the operations director, whole year." | Yearly rate | Off by | Checks passed |
 | --- | --- | --- | --- |
@@ -513,7 +529,7 @@ Add a project context file, rerun a brief and compare the outputs on code, numbe
 
 *Day 1 recap*
 
-- **Read for choices.** A reply that runs has proved its syntax. The measure, the grain, the filters and the denominator are choices to list and test.
+- **Read for choices.** A reply that runs proves its syntax. Its measure, grain, filters and denominator are choices to list and test.
 - **Delegate, assist, keep.** Sort steps by whether you can check them cheaply, whether judgement is the product and what is at stake.
 - **Brief and context.** State definitions and acceptance checks first. A context file lowers errors; only a check on the output finds them.
 

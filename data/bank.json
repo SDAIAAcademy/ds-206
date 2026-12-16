@@ -6,7 +6,7 @@
     "code": "DS-206",
     "title": "Analysis with AI Assistants: Delegate, Verify, Reproduce",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -27,7 +27,7 @@
         "Treats a plausible value as a verified one: 0.11 is plausible under several different denominators",
         "",
         "Assumes the assistant read the definitions: it saw column names, and nothing in the request stated a denominator",
-        "Confuses running once with being reproducible: a second run may choose another join or filter"
+        "Confuses running once with giving the same answer every time: a second run may choose another join or filter"
       ],
       "lo": [
         "LO1"
@@ -176,7 +176,7 @@
         "Translating the same query keeps its join and its filters: both versions will agree, right or wrong",
         "The assistant's review shares its own reading of the tables; agreement with itself is not evidence",
         "",
-        "A different period answers a different question: a matching rate elsewhere says nothing about this number"
+        "A different city answers a different question: a matching rate elsewhere says nothing about this number"
       ],
       "lo": [
         "LO3"
@@ -235,7 +235,7 @@
       "misconceptions": [
         "Checks only the first half: a correct count does not make the conclusion follow",
         "",
-        "More texts repeat the sampling problem and expose personal data; the labelled column covers every complaint",
+        "More texts repeat the sampling problem and expose customers' names and phone numbers; the labelled column covers every complaint",
         "A share of complaints is not a rate of the service: it moves when other categories move"
       ],
       "lo": [
@@ -322,7 +322,7 @@
       ],
       "explanation": "P-5 lets an approved assistant see any schema, and P-4 lets A-1 take rows of Public data.",
       "misconceptions": [
-        "Assumes pseudonymous ids make rows Public: driver_shifts holds a person's working hours and stays Restricted",
+        "Assumes an id in place of a name makes rows Public: driver_shifts holds a person's working hours and stays Restricted",
         "A sample is rows: P-5 allows names of columns, not example values of a Restricted table",
         "A personal account is not in the register: under P-9 it receives nothing, not even a schema, whatever model it runs",
         ""
@@ -435,7 +435,7 @@
         "Delegate it: a convention is a known right answer that the assistant can look up",
         "Keep it: the choice changes every later number and the analyst must defend it",
         "Delegate it, then ask the assistant to confirm the choice it made in a second request",
-        "Skip it: the system flag already encodes a definition, so no decision is needed"
+        "Skip it: the system flag already holds a definition, so no decision is needed"
       ],
       "correct": [
         1
@@ -473,7 +473,7 @@
       "explanation": "The input is already checked and a wrong chart shows when its axes and values are read against the table, so the step can be delegated.",
       "misconceptions": [
         "Confuses the importance of a step with whether an error in it is cheap to detect",
-        "The numbers were already checked; the chart needs its encoding read, not a recomputation",
+        "The numbers were already checked; the chart needs its axes read, not a recomputation",
         "",
         "Plot code is short and its output is inspected directly"
       ],
@@ -972,7 +972,7 @@
       "type": "single",
       "prompt": "Which set of columns makes a variability table useful to a reviewer?",
       "options": [
-        "Run number, time taken, tokens used, cost of the run, whether the run finished",
+        "Run number, time taken, length of the reply, cost of the run, whether the run finished",
         "Run number, code length, model name, number of tables used, number of joins",
         "Run number, similarity score to the first run, temperature, seed, model name",
         "Run number, measure used, headline number, conclusion, supported by the data or not"
@@ -1093,7 +1093,7 @@
       "prompt": "For two days the labs sent requests about a Restricted table to a hosted model. Why was that within the policy?",
       "options": [
         "Only table and column names were sent; no row left the notebook",
-        "The data was pseudonymised first, so the rows were no longer personal",
+        "Names were replaced by codes first, so the rows were no longer personal",
         "Free hosted models do not store the prompts that they receive",
         "The table was reclassified as Public for the length of the course"
       ],
@@ -1103,7 +1103,7 @@
       "explanation": "The policy lets the schema of any table be shown; the model wrote code that ran locally on the rows.",
       "misconceptions": [
         "",
-        "Nothing was pseudonymised, and that would not open the hosted route",
+        "No names were replaced by codes, and that would not open the hosted route",
         "What a service stores is not something the analyst can rely on or verify",
         "The level did not change; what was sent did"
       ],
@@ -1764,7 +1764,7 @@
       "type": "single",
       "prompt": "An analyst logs a step that computes a monthly churn rate of 3.8% from the live subscriptions table. A month later, a peer reruns the logged code and gets 4.1%. The log holds the request, the model, the temperature, the code and the metric, but nothing about the data. Which logging practice would have let the peer explain the gap?",
       "options": [
-        "Freezing the step's inputs to files and logging each file's relative path and checksum",
+        "Freezing the step's inputs to files and logging each file's path and checksum",
         "Logging the assistant's full reply text, including its explanation of the churn rate",
         "Rerunning the step every month and logging the average of all the churn rates",
         "Logging the metric with four decimal places instead of one, so small changes show"
@@ -1798,7 +1798,7 @@
         "The first step reran on other data, since its metric moved by 0.7 points from the log",
         "The second step should be rerun on the current table, so that it produces a metric",
         "The first step's code or environment differs; the second step's input changed after the run",
-        "Both steps are reproduced, because one gave a metric and the other stopped safely"
+        "Both steps passed, because one gave a metric and the other stopped safely"
       ],
       "correct": [
         2
@@ -1808,7 +1808,7 @@
         "Matching checksums rule out a data change; the gap comes from somewhere else",
         "Rerunning on the current table defeats the frozen input and produces a number on other data",
         "",
-        "A different metric and a rerun that cannot start are two findings, not a reproduction"
+        "A different metric and a rerun that cannot start are two findings, not a pass"
       ],
       "lo": [
         "LO6"
