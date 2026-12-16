@@ -53,6 +53,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Recompute a headline rate in SQL without an assistant
 - Reconcile two numbers by applying one difference at a time
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#two-stories-one-city] Two analyses of one city tell two stories
 
 *City C1, by quarter*
@@ -170,6 +172,8 @@ Run an assistant's code on seven parcels whose answer you know, then recompute i
 - Count rows before and after each join to find a fan-out
 - Find the rows a filter dropped with an anti-join
 - State the denominator of a rate in one sentence and test the code against it
+
+Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#reading-someone-elses-joins] You can write a safe join. Today you audit one you did not write
 
@@ -326,6 +330,8 @@ Find the seeded join and filter errors in an assisted analysis, and name the che
 - Split a written summary into claims and test each with a query
 - Check that a summary does not misstate one city or language group
 
+Course map: Day 2 of 3, session 3 of 4
+
 #### [day2#a-chart-is-three-encodings] Three encodings decide what a chart says
 
 *Reading a chart you did not draw*
@@ -436,6 +442,8 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 - Explain why one request yields different analyses between runs
 - Tabulate the analytic choices, numbers and conclusions of repeated runs
 - Separate the conclusions that held in every run from those that did not
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#one-request-five-answers] One request, one context file, the same settings, five answers
 

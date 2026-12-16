@@ -183,4 +183,4 @@ An individual assisted analysis of a new question about the courier company, bui
 
 SDAIA Academy · Data Science Track · Analysis with AI Assistants: Delegate, Verify, Reproduce
 
-Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit 32ba8da
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit 32ba8da

@@ -58,6 +58,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - List the assumptions in an assistant's code, line by line
 - Test an assumption by changing it and reading how far the number moves
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#it-ran-is-all-you-know] The code ran. That is all you know
 
 *The case*
@@ -163,6 +165,8 @@ Give an assistant a one-line request; list every assumption it made, then test t
 - Distinguish delegating a step, being assisted on it and keeping it
 - Sort the steps of an analysis plan with a reason for each
 - Plan the checking time that assisted drafts need against the time available
+
+Course map: Day 1 of 3, session 2 of 4
 
 #### [day1#three-modes] Every step of a plan is delegated, assisted or kept
 
@@ -291,6 +295,8 @@ Sort a ten-step plan into delegate, assist or keep, with reasons, and set the ch
 - Write acceptance checks that a reviewer can apply without asking the author
 - Turn a failed check into a precise follow-up request
 
+Course map: Day 1 of 3, session 3 of 4
+
 #### [day1#brief-five-parts] A brief has five parts, written before the assistant runs
 
 *The delegation brief*
@@ -411,6 +417,8 @@ Write a brief with acceptance checks for three steps and run it: one check fails
 - Decide what belongs in a project context file and what belongs in a brief
 - Write the definitions, checks and prohibitions of an analysis project as rules
 - Compare two runs of one brief on code, numbers and checks
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#context-file-is-a-readme-for-agents] A context file tells every request what the project already knows
 
@@ -573,6 +581,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Recompute a headline rate in SQL without an assistant
 - Reconcile two numbers by applying one difference at a time
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#two-stories-one-city] Two analyses of one city tell two stories
 
 *City C1, by quarter*
@@ -690,6 +700,8 @@ Run an assistant's code on seven parcels whose answer you know, then recompute i
 - Count rows before and after each join to find a fan-out
 - Find the rows a filter dropped with an anti-join
 - State the denominator of a rate in one sentence and test the code against it
+
+Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#reading-someone-elses-joins] You can write a safe join. Today you audit one you did not write
 
@@ -846,6 +858,8 @@ Find the seeded join and filter errors in an assisted analysis, and name the che
 - Split a written summary into claims and test each with a query
 - Check that a summary does not misstate one city or language group
 
+Course map: Day 2 of 3, session 3 of 4
+
 #### [day2#a-chart-is-three-encodings] Three encodings decide what a chart says
 
 *Reading a chart you did not draw*
@@ -956,6 +970,8 @@ Check an assistant's chart and complaint summary against the data, claim by clai
 - Explain why one request yields different analyses between runs
 - Tabulate the analytic choices, numbers and conclusions of repeated runs
 - Separate the conclusions that held in every run from those that did not
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#one-request-five-answers] One request, one context file, the same settings, five answers
 
@@ -1116,6 +1132,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Route each table, at the level its owner set, to an approved assistant or to none
 - Enforce the routing with a guard tested on requests whose verdict is known
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#approved-assistants] The owner sets the level. The register names the assistant that may take it
 
 *From FN-106 to one analysis*
@@ -1238,6 +1256,8 @@ Route ten tables and aggregates to an approved hosted assistant, an approved loc
 - List what a log record must hold for a step to be rerun
 - Freeze a step's inputs to files and reference each by its checksum
 - Rerun a logged step from the log line and the frozen files alone
+
+Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#what-a-rerun-needs] A rerun needs nine things from every assisted step
 
@@ -1369,6 +1389,8 @@ Freeze the inputs of one assisted step to files named by checksum, log its reque
 - Classify each headline number as matched, drifted from the README or without a step
 - Find the paths and undefined columns that stop a rerun on another computer
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#reproduced-means] Reproduced: a peer reaches the headline numbers from the package alone
 
 *A definition*
@@ -1498,6 +1520,8 @@ Rerun a supplied package from its logs, check that the numbers match its README,
 - Derive the assisted steps of an analysis from its log
 - Write a method and disclosure paragraph that the log supports
 - Choose a capstone question and route its tables before starting
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#why-a-report-says-so] A disclosure lets the reader decide how much to rely on each part
 

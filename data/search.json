@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T08:39:18Z",
     "version": "2027.3.0",
@@ -33,7 +33,7 @@
       "n": 3,
       "session": 1,
       "title": "What assistants get wrong in analysis",
-      "text": "Session 1 What assistants get wrong in analysis Name the five places where an assisted analysis goes wrong without an error List the assumptions in an assistant's code, line by line Test an assumption by changing it and reading how far the number moves 01",
+      "text": "Session 1 What assistants get wrong in analysis Name the five places where an assisted analysis goes wrong without an error List the assumptions in an assistant's code, line by line Test an assumption by changing it and reading how far the number moves 01 Day 1 Delegate with intent You are here Day 2 Verify Day 3 Reproduce and disclose Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -114,7 +114,7 @@
       "n": 12,
       "session": 2,
       "title": "Delegate, assist or keep",
-      "text": "Session 2 Delegate, assist or keep Distinguish delegating a step, being assisted on it and keeping it Sort the steps of an analysis plan with a reason for each Plan the checking time that assisted drafts need against the time available 02",
+      "text": "Session 2 Delegate, assist or keep Distinguish delegating a step, being assisted on it and keeping it Sort the steps of an analysis plan with a reason for each Plan the checking time that assisted drafts need against the time available 02 Day 1 Delegate with intent You are here Day 2 Verify Day 3 Reproduce and disclose Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -204,7 +204,7 @@
       "n": 22,
       "session": 3,
       "title": "The delegation brief",
-      "text": "Session 3 The delegation brief Write the five parts of a delegation brief Write acceptance checks that a reviewer can apply without asking the author Turn a failed check into a precise follow-up request 03",
+      "text": "Session 3 The delegation brief Write the five parts of a delegation brief Write acceptance checks that a reviewer can apply without asking the author Turn a failed check into a precise follow-up request 03 Day 1 Delegate with intent You are here Day 2 Verify Day 3 Reproduce and disclose Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -285,7 +285,7 @@
       "n": 31,
       "session": 4,
       "title": "Context files for a project",
-      "text": "Session 4 Context files for a project Decide what belongs in a project context file and what belongs in a brief Write the definitions, checks and prohibitions of an analysis project as rules Compare two runs of one brief on code, numbers and checks 04",
+      "text": "Session 4 Context files for a project Decide what belongs in a project context file and what belongs in a brief Write the definitions, checks and prohibitions of an analysis project as rules Compare two runs of one brief on code, numbers and checks 04 Day 1 Delegate with intent You are here Day 2 Verify Day 3 Reproduce and disclose Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -402,7 +402,7 @@
       "n": 4,
       "session": 1,
       "title": "Recompute it another way",
-      "text": "Session 1 Recompute it another way Test an assistant's code on a small case whose answer you worked out by hand Recompute a headline rate in SQL without an assistant Reconcile two numbers by applying one difference at a time 01",
+      "text": "Session 1 Recompute it another way Test an assistant's code on a small case whose answer you worked out by hand Recompute a headline rate in SQL without an assistant Reconcile two numbers by applying one difference at a time 01 Day 1 Delegate with intent Day 2 Verify You are here Day 3 Reproduce and disclose Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -483,7 +483,7 @@
       "n": 13,
       "session": 2,
       "title": "Joins, filters and denominators",
-      "text": "Session 2 Joins, filters and denominators Count rows before and after each join to find a fan-out Find the rows a filter dropped with an anti-join State the denominator of a rate in one sentence and test the code against it 02",
+      "text": "Session 2 Joins, filters and denominators Count rows before and after each join to find a fan-out Find the rows a filter dropped with an anti-join State the denominator of a rate in one sentence and test the code against it 02 Day 1 Delegate with intent Day 2 Verify You are here Day 3 Reproduce and disclose Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -573,7 +573,7 @@
       "n": 23,
       "session": 3,
       "title": "Charts and words",
-      "text": "Session 3 Charts and words Read a chart's axis, measure and time window against the table behind it Split a written summary into claims and test each with a query Check that a summary does not misstate one city or language group 03",
+      "text": "Session 3 Charts and words Read a chart's axis, measure and time window against the table behind it Split a written summary into claims and test each with a query Check that a summary does not misstate one city or language group 03 Day 1 Delegate with intent Day 2 Verify You are here Day 3 Reproduce and disclose Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -654,7 +654,7 @@
       "n": 32,
       "session": 4,
       "title": "Ask it twice",
-      "text": "Session 4 Ask it twice Explain why one request yields different analyses between runs Tabulate the analytic choices, numbers and conclusions of repeated runs Separate the conclusions that held in every run from those that did not 04",
+      "text": "Session 4 Ask it twice Explain why one request yields different analyses between runs Tabulate the analytic choices, numbers and conclusions of repeated runs Separate the conclusions that held in every run from those that did not 04 Day 1 Delegate with intent Day 2 Verify You are here Day 3 Reproduce and disclose Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -780,7 +780,7 @@
       "n": 4,
       "session": 1,
       "title": "Approved assistants for confidential data",
-      "text": "Session 1 Approved assistants for confidential data Check an assistant against the organisation's register before it receives anything Route each table, at the level its owner set, to an approved assistant or to none Enforce the routing with a guard tested on requests whose verdict is known 01",
+      "text": "Session 1 Approved assistants for confidential data Check an assistant against the organisation's register before it receives anything Route each table, at the level its owner set, to an approved assistant or to none Enforce the routing with a guard tested on requests whose verdict is known 01 Day 1 Delegate with intent Day 2 Verify Day 3 Reproduce and disclose You are here Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -852,7 +852,7 @@
       "n": 12,
       "session": 2,
       "title": "Frozen inputs and run logs",
-      "text": "Session 2 Frozen inputs and run logs List what a log record must hold for a step to be rerun Freeze a step's inputs to files and reference each by its checksum Rerun a logged step from the log line and the frozen files alone 02",
+      "text": "Session 2 Frozen inputs and run logs List what a log record must hold for a step to be rerun Freeze a step's inputs to files and reference each by its checksum Rerun a logged step from the log line and the frozen files alone 02 Day 1 Delegate with intent Day 2 Verify Day 3 Reproduce and disclose You are here Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -933,7 +933,7 @@
       "n": 21,
       "session": 3,
       "title": "The peer rerun",
-      "text": "Session 3 The peer rerun Rerun a package from its log without asking its author Classify each headline number as matched, drifted from the README or without a step Find the paths and undefined columns that stop a rerun on another computer 03",
+      "text": "Session 3 The peer rerun Rerun a package from its log without asking its author Classify each headline number as matched, drifted from the README or without a step Find the paths and undefined columns that stop a rerun on another computer 03 Day 1 Delegate with intent Day 2 Verify Day 3 Reproduce and disclose You are here Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1023,7 +1023,7 @@
       "n": 31,
       "session": 4,
       "title": "Disclosing assistance",
-      "text": "Session 4 Disclosing assistance Derive the assisted steps of an analysis from its log Write a method and disclosure paragraph that the log supports Choose a capstone question and route its tables before starting 04",
+      "text": "Session 4 Disclosing assistance Derive the assisted steps of an analysis from its log Write a method and disclosure paragraph that the log supports Choose a capstone question and route its tables before starting 04 Day 1 Delegate with intent Day 2 Verify Day 3 Reproduce and disclose You are here Capstone",
       "href": "../slides/day3.html#s4"
     },
     {

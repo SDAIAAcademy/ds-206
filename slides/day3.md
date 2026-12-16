@@ -53,6 +53,8 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Route each table, at the level its owner set, to an approved assistant or to none
 - Enforce the routing with a guard tested on requests whose verdict is known
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#approved-assistants] The owner sets the level. The register names the assistant that may take it
 
 *From FN-106 to one analysis*
@@ -175,6 +177,8 @@ Route ten tables and aggregates to an approved hosted assistant, an approved loc
 - List what a log record must hold for a step to be rerun
 - Freeze a step's inputs to files and reference each by its checksum
 - Rerun a logged step from the log line and the frozen files alone
+
+Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#what-a-rerun-needs] A rerun needs nine things from every assisted step
 
@@ -306,6 +310,8 @@ Freeze the inputs of one assisted step to files named by checksum, log its reque
 - Classify each headline number as matched, drifted from the README or without a step
 - Find the paths and undefined columns that stop a rerun on another computer
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#reproduced-means] Reproduced: a peer reaches the headline numbers from the package alone
 
 *A definition*
@@ -435,6 +441,8 @@ Rerun a supplied package from its logs, check that the numbers match its README,
 - Derive the assisted steps of an analysis from its log
 - Write a method and disclosure paragraph that the log supports
 - Choose a capstone question and route its tables before starting
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#why-a-report-says-so] A disclosure lets the reader decide how much to rely on each part
 
