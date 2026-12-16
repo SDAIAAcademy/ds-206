@@ -44,8 +44,8 @@
     <div class="card c-coral frag"><h4>Not independent</h4>
       <ul class="bullets small tight"><li>The same query, translated to another engine</li><li>The same joined table, aggregated differently</li><li>The assistant asked to "double-check" its own answer</li></ul></div>
   </div>
-  <div class="callout tip mt"><b>Share the question and the data. Share nothing else.</b></div>
-  <aside class="notes"><p>The rule shows first. Before press 1 ask: what would a second path have to start from? Press 1: the independent path. Before press 2 ask: what looks like a second path and is not? Press 2: the usual imitations. The usual mistake is to take the assistant's query, fix what looks wrong and call the result a recomputation. That inherits every choice you did not notice. In the lab the instruction is literal: close the reply, open definitions.md, start from deliveries. A second engine helps only because it forces a rewrite; the same wrong join in pandas and in SQL agree perfectly.</p><p>Five second paths, each catching something else: another starting table (deliveries only, no scans: fan-outs and dropped rows); another grain (daily counts summed to the quarter: period boundaries, averages of averages); another engine (type and time handling, silent NULL rules); another source (a finance or operations total: data missing upstream); twenty parcels judged by hand against the definition (a definition coded wrongly in both paths). Pick the one that shares least with the first path for the error you fear most. The stretch task of Lab 2.1 is the engine row.</p></aside>
+  <div class="callout tip mt frag"><b>Share the question and the data. Share nothing else.</b></div>
+  <aside class="notes"><p>The heading shows first. Before press 1 ask: what would a second path have to start from? Press 1: the independent path. Before press 2 ask: what looks like a second path and is not? Press 2: the usual imitations. Press 3: the rule in one line. The usual mistake is to take the assistant's query, fix what looks wrong and call the result a recomputation. That inherits every choice you did not notice. In the lab the instruction is literal: close the reply, open definitions.md, start from deliveries. A second engine helps only because it forces a rewrite; the same wrong join in pandas and in SQL agree perfectly.</p><p>Five second paths, each catching something else: another starting table (deliveries only, no scans: fan-outs and dropped rows); another grain (daily counts summed to the quarter: period boundaries, averages of averages); another engine (type and time handling, silent NULL rules); another source (a finance or operations total: data missing upstream); twenty parcels judged by hand against the definition (a definition coded wrongly in both paths). Pick the one that shares least with the first path for the error you fear most. The stretch task of Lab 2.1 is the engine row.</p></aside>
 </section>
 
 <section class="slide" id="known-case-first" data-lo="LO3" data-label="A known case">
@@ -129,7 +129,7 @@
       <div class="opt" data-why="Translating the same query keeps its join and its filters: both versions will agree, right or wrong">Rewriting the same query in pandas and comparing</div>
       <div class="opt" data-why="The assistant's review shares its own reading of the tables; agreement with itself is not evidence">Asking the assistant to review its query for mistakes</div>
       <div class="opt" data-ok>Counting failed and dispatched parcels from deliveries alone, by status</div>
-      <div class="opt" data-why="A different period answers a different question: a matching rate elsewhere says nothing about this number">Running the same query for City C4 and checking it is similar</div>
+      <div class="opt" data-why="A different city answers a different question: a matching rate elsewhere says nothing about this number">Running the same query for City C4 and checking it is similar</div>
     </div>
     <div class="callout tip why"><b>Why.</b> It starts from the base table and the definition and shares neither the join nor the filters of the first path.</div>
   </div>
@@ -152,7 +152,7 @@
     <div class="card c-teal frag"><h4>When an assistant writes it</h4>
       <ul class="bullets small tight"><li>The query arrives complete and fluent</li><li>You did not make its choices</li><li>It joins tables you would have left out</li><li>Its sentence describes the intent, not the code</li></ul></div>
   </div>
-  <aside class="notes"><p>The left card is the room's own practice. Before the press ask: what do you no longer have when the join arrives finished? Press: what changes with an assistant. The shift is from prevention to audit. When you write a join you know the grain because you chose it. When you receive one, the only evidence is what you measure: rows before, rows after, rows missing. Depth on writing joins safely is in FN-104; nothing of it is taught again here.</p></aside>
+  <aside class="notes"><p>The left card is the room's own practice. Before the press ask: what do you no longer have when the join arrives finished? Press: what changes with an assistant. The shift is from prevention to audit. When you write a join you know the grain because you chose it. When you receive one, the only evidence is what you measure: rows before, rows after, rows missing. Depth on writing joins safely is in FN-104.</p></aside>
 </section>
 
 <section class="slide" id="count-rows-around-each-join" data-lo="LO3" data-label="Row counts">
@@ -300,7 +300,7 @@ GROUP BY reason</code></pre>
     <div class="card c-cyan frag"><h4>The axis</h4><p class="small mb0">Where does it start? Is the scale the same for every series?</p></div>
     <div class="card c-purple frag"><h4>The window</h4><p class="small mb0">Which periods are shown, and is each one complete?</p></div>
   </div>
-  <p class="frag">How numbers become marks (measure and scale) is the chart's <dfn data-term="encoding|encodes">encoding</dfn>. The plot call states all three: read the code, not the picture.</p>
+  <p class="frag">How numbers become marks (measure and axis) is the chart's <dfn data-term="encoding|encodes">encoding</dfn>. The plot call states all three: read the code, not the picture.</p>
   <aside class="notes"><p>One choice per press: the measure shows first; press 1: the axis; press 2: the window. Press 3: the name for the first two, the encoding, and where to read all three. With an assisted chart you have something a chart in a slide deck never gives you: the code. The y column, the axis limits and the date filter are three lines. In the lab the reply sets a small chart specification next to its table, and the helper draws exactly what it says.</p></aside>
 </section>
 
@@ -429,7 +429,7 @@ GROUP BY reason</code></pre>
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>Random draws</h4><p class="small mb0">The reply is drawn at random, a word at a time. Its <dfn>temperature</dfn> setting widens or narrows the draw; a <dfn>seed</dfn> fixes it, where the service allows.</p></div>
     <div class="card c-cyan frag"><h4>Room in the request</h4><p class="small mb0">"Got worse" allows several measures and baselines. Each run picks one.</p></div>
-    <div class="card c-purple frag"><h4>A moving service</h4><p class="small mb0">A hosted model can change behind the same name: next month's run is another run.</p></div>
+    <div class="card c-purple frag"><h4>A moving service</h4><p class="small mb0">A provider's model can change behind the same name: next month's run is another run.</p></div>
   </div>
   <div class="callout tip mt frag"><b>You control the middle one:</b> a brief that fixes measure and baseline removes most of the spread.</div>
   <aside class="notes"><p>Ask the room for causes before the first press. Press 1: random draws, with the two settings that govern them. Even at temperature zero output is rarely identical, and whether a seed makes a hosted model repeatable depends on the provider and the model: participants check the documentation of the one they use, which is the lab's stretch task. Press 2: room left in the request. Press 3: a service that changes under the same name. Press 4: the one you control. Whatever model is used, an analysis request is rarely specified tightly enough to have one answer, for a model or for a person.</p></aside>
@@ -491,7 +491,7 @@ GROUP BY reason</code></pre>
     <div class="card c-teal frag"><h4>Record what was repeated</h4>
       <ul class="bullets small tight"><li>The request and context file, word for word</li><li>The model's name and version</li><li>Temperature, and a seed if supported</li><li>Every run, not the best one</li></ul></div>
   </div>
-  <aside class="notes"><p>What repetition shows comes first. Before press 1 ask: what can it never show? Press 1: an error all runs share. Press 2: what to record so the repetition itself can be repeated. Stability and correctness are separate properties, and the course treats them with separate tools: this session for the first, the morning's three sessions for the second. The right-hand card is tomorrow's logging session in miniature. A variability table without the settings cannot be repeated, and a later, different result cannot be explained.</p></aside>
+  <aside class="notes"><p>What repetition shows comes first. Before press 1 ask: how can five identical answers all be wrong? Press 1: an error all runs share, such as a column all five misread or a rule none was told. Press 2: what to record so the repetition itself can be repeated. Stability and correctness are separate properties, and the course treats them with separate tools: this session for the first, the morning's three sessions for the second. The right-hand card is tomorrow's logging session in miniature. A variability table without the settings cannot be repeated, and a later, different result cannot be explained.</p></aside>
 </section>
 
 <section class="slide" id="check-five-same" data-lo="LO4">

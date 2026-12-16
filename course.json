@@ -97,7 +97,8 @@
     "run log|run logs",
     "checksum|checksums|fingerprint|fingerprints",
     "reproduced|reproducible|reproducibility",
-    "drifted|drift",
+    "drifted|drift|README drift",
+    "absolute path|absolute paths",
     "relative path|relative paths",
     "data dictionary|data dictionaries",
     "disclosure|disclosures"

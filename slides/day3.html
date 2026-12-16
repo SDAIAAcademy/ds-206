@@ -278,7 +278,7 @@
     <tr><td><code>README.md</code></td><td>The question, the headline numbers, what the assistant did</td><td class="frag" data-frag="f">Today</td></tr>
     <tr><td><code>brief.md</code>, <code>AGENTS.md</code></td><td>What was delegated and under which rules</td><td class="frag" data-frag="f">Day 1</td></tr>
     <tr><td><code>run_log.jsonl</code>, <code>transcripts/</code></td><td>Every assisted step; the conversations</td><td class="frag" data-frag="f">Today</td></tr>
-    <tr><td><code>inputs/</code>, <code>config.json</code></td><td>Frozen inputs; paths relative to the package</td><td class="frag" data-frag="f">Today</td></tr>
+    <tr><td><code>inputs/</code>, <code>config.json</code></td><td>Frozen inputs and where each one is</td><td class="frag" data-frag="f">Today</td></tr>
     <tr><td><code>data_dictionary.md</code></td><td>Meaning and unit of each column the code reads</td><td class="frag" data-frag="f">Today</td></tr>
     <tr><td><code>headline.json</code></td><td>Each headline number with its step and key</td><td class="frag" data-frag="f">Today</td></tr>
     <tr><td><code>notes.md</code>, <code>variability.md</code></td><td>Verification notes; five runs of one request</td><td class="frag" data-frag="f">Day 2</td></tr>
@@ -292,10 +292,10 @@
   <h2>Every headline number ends in one of three states</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Matched</h4><p class="small mb0">A logged step produces it, and the rerun gives the same value.</p></div>
-    <div class="card c-amber frag"><h4><dfn data-term="drifted|drift">Drifted</dfn></h4><p class="small mb0">A logged step claims to produce it, and the rerun gives another value. The text and the code have parted.</p></div>
+    <div class="card c-amber frag"><h4><dfn data-term="drifted|drift|README drift">Drifted</dfn></h4><p class="small mb0">A logged step claims to produce it, and the rerun gives another value. The text and the code have parted.</p></div>
     <div class="card c-coral frag"><h4>No step</h4><p class="small mb0">Nothing in the log produces it: it was typed, copied or computed elsewhere.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>Trace backwards</b> from each number a reader will quote to the log line that made it.</div>
+  <div class="callout tip mt frag"><b>Trace each quoted number back</b> to the log line that made it.</div>
   <aside class="notes"><p>Matched shows first. Before press 1 ask: what else can happen to a number between the log and the README? Press 1: drifted. Press 2: no step. Press 3: the direction of the check. Rerunning forwards, step by step, answers "does the log run?". Tracing backwards from the README answers "does the report come from the log?". They are different questions, and the lab's package passes the first and fails the second.</p></aside>
 </section>
 
@@ -334,15 +334,15 @@
 <section class="slide" id="paths-relative-to-the-package" data-lo="LO6" data-label="Relative paths">
   <div class="kicker">Paths</div>
   <h2>A path must work on the peer's computer, not only on yours</h2>
-  <div class="callout recap"><b>Recap.</b> A <dfn data-term="relative path|relative paths">relative path</dfn> starts from the folder you are in, not from the root of a drive.</div>
   <table class="t small">
     <tr><th>Input</th><th>Path in the package</th><th>On the peer's computer</th></tr>
     <tr><td>deliveries</td><td><code>D:/ops-share/courier/exports/…</code></td><td class="frag"><em>fails: a drive on the author's machine</em></td></tr>
     <tr><td>customers</td><td><code>inputs/customers_2026-10-12.parquet</code></td><td class="frag">opens</td></tr>
     <tr><td>route_plans</td><td><code>../../shared/route_plans_….parquet</code></td><td class="frag"><em>fails: outside the package</em></td></tr>
   </table>
-  <div class="callout tip mt frag"><b>Every path is relative to the package and stays inside it.</b> Only a fresh copy finds this error.</div>
-  <aside class="notes"><p>The recap shows first; depth on paths is in FN-102. Before each press, read the path and ask whether it opens on a colleague's computer. Presses 1 to 3: one path each. Press 4: the rule. The peer's rerun in the lab read the course's tables, so it reached the logged numbers and never opened these files. On any other computer the first input fails at once, and the third reads whatever happens to sit two folders up, if anything does. The check in the lab is two rules: no drive letter, leading slash or home folder, and no part that climbs out with two dots. The capstone's package check applies the first to the log and any config file. The cheapest test is to copy the package to an empty folder and rerun it there.</p></aside>
+  <p class="small frag">A path from the root of a drive is an <dfn data-term="absolute path|absolute paths">absolute path</dfn>; a <dfn data-term="relative path|relative paths">relative path</dfn> starts from a folder, here the package's top folder.</p>
+  <div class="callout tip mt frag"><b>Every path is relative to the package and stays inside it.</b> Only a fresh copy finds it.</div>
+  <aside class="notes"><p>The three paths show first. Before each press, read the path and ask whether it opens on a colleague's computer. Presses 1 to 3: one path each. Press 4: the two names. The first path is absolute: it starts at the root of a drive, or at / or ~. The second is relative. A relative path is read from the folder the code runs in, so the package's code runs from its top folder. Press 5: the rule and the test. The peer's rerun in the lab read the course's tables, so it reached the logged numbers and never opened these files. On any other computer the first input fails at once, and the third reads whatever happens to sit two folders up, if anything does. The check in the lab is two rules: no drive letter, leading slash or home folder, and no part that climbs out with two dots. The capstone's package check applies the first to the log and any config file. The cheapest test is to copy the package to an empty folder and rerun it there. Depth on paths is in FN-102.</p></aside>
 </section>
 
 <section class="slide" id="a-dictionary-for-every-column" data-lo="LO6" data-label="Data dictionary">
