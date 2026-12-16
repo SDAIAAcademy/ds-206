@@ -79,7 +79,15 @@
     "verification capacity",
     "delegation brief|delegation briefs",
     "acceptance check|acceptance checks",
-    "context file|context files"
+    "context file|context files",
+    "known case|known cases",
+    "bridge|bridges",
+    "anti-join|anti join",
+    "scope",
+    "encoding|encodes",
+    "temperature",
+    "seed",
+    "variability table|variability tables"
   ],
   "case_study": {
     "name": "A fictional courier company",

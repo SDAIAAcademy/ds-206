@@ -29,69 +29,67 @@
   <table class="t">
     <tr><th>On-time rate, City C1</th><th class="num">2025 Q4</th><th class="num">2026 Q1</th><th class="num">2026 Q2</th><th class="num">2026 Q3</th><th>The story</th></tr>
     <tr><td>The assistant, in pandas</td><td class="num">86.9%</td><td class="num">87.1%</td><td class="num">87.1%</td><td class="num">84.3%</td><td>"Steady, a dip of under three points"</td></tr>
-    <tr class="hl"><td>You, in SQL from the definitions</td><td class="num">79.6%</td><td class="num">80.0%</td><td class="num">79.7%</td><td class="num">72.3%</td><td>A fall of 7.4 points</td></tr>
+    <tr class="frag"><td>You, in SQL from the definitions</td><td class="num">79.6%</td><td class="num">80.0%</td><td class="num">79.7%</td><td class="num">72.3%</td><td>A fall of 7.4 points</td></tr>
   </table>
-  <div class="callout warn mt"><b>Two numbers that differ are not yet a finding.</b> One of them is wrong, or both are. Until the gap is explained you do not know which.</div>
-  <aside class="notes"><p>Both rows are from Lab 2.1: the recorded pandas analysis and the SQL solution, which equals the generator's planted answer in every quarter. Ask the room which row they believe and why. "Mine, because I wrote it" is not an answer the director can use. The session is about turning a disagreement into an explanation.</p></aside>
+  <div class="callout warn mt frag"><b>Two numbers that differ are not yet a finding:</b> one is wrong, or both, and until the gap is explained you do not know which.</div>
+  <aside class="notes"><p>The assistant's quarters show first: read its story aloud. Press 1: your own SQL from the written definitions, and a different story. Then ask the room which row they believe and why. "Mine, because I wrote it" is not an answer the director can use. Press 2: neither is a finding until the gap is explained. Both rows are from Lab 2.1: the recorded pandas analysis and the SQL solution, which equals the generator's planted answer in every quarter. The session is about turning a disagreement into an explanation.</p></aside>
 </section>
 
 <section class="slide" id="what-makes-a-path-independent" data-lo="LO3" data-label="Independence">
   <div class="kicker">Recompute another way</div>
   <h2>A second path verifies only what it does not share with the first</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Independent</h4>
-      <ul class="bullets small tight"><li>Starts from the written definitions</li><li>Starts from the base table, one row per parcel</li><li>Written by you, before reading the first path's code closely</li></ul></div>
-    <div class="card c-coral"><h4>Not independent</h4>
+    <div class="card c-teal frag"><h4>Independent</h4>
+      <ul class="bullets small tight"><li>Starts from the written definitions</li><li>Starts from the base table, one row per parcel</li><li>Written by you, before reading the first path closely</li></ul></div>
+    <div class="card c-coral frag"><h4>Not independent</h4>
       <ul class="bullets small tight"><li>The same query, translated to another engine</li><li>The same joined table, aggregated differently</li><li>The assistant asked to "double-check" its own answer</li></ul></div>
   </div>
   <div class="callout tip mt"><b>Share the question and the data. Share nothing else.</b></div>
-  <aside class="notes"><p>The usual mistake is to take the assistant's query, fix what looks wrong and call the result a recomputation. That inherits every choice you did not notice. In the lab the instruction is literal: close the reply, open definitions.md, start from deliveries. A second engine helps only because it forces a rewrite; the same wrong join in pandas and in SQL agree perfectly.</p><p>Five second paths, each catching something else: another starting table (deliveries only, no scans: fan-outs and dropped rows); another grain (daily counts summed to the quarter: period boundaries, averages of averages); another engine (type and time handling, silent NULL rules); another source (a finance or operations total: data missing upstream); twenty parcels judged by hand against the definition (a definition coded wrongly in both paths). Pick the one that shares least with the first path for the error you fear most. The stretch task of Lab 2.1 is the engine row.</p></aside>
+  <aside class="notes"><p>The rule shows first. Before press 1 ask: what would a second path have to start from? Press 1: the independent path. Before press 2 ask: what looks like a second path and is not? Press 2: the usual imitations. The usual mistake is to take the assistant's query, fix what looks wrong and call the result a recomputation. That inherits every choice you did not notice. In the lab the instruction is literal: close the reply, open definitions.md, start from deliveries. A second engine helps only because it forces a rewrite; the same wrong join in pandas and in SQL agree perfectly.</p><p>Five second paths, each catching something else: another starting table (deliveries only, no scans: fan-outs and dropped rows); another grain (daily counts summed to the quarter: period boundaries, averages of averages); another engine (type and time handling, silent NULL rules); another source (a finance or operations total: data missing upstream); twenty parcels judged by hand against the definition (a definition coded wrongly in both paths). Pick the one that shares least with the first path for the error you fear most. The stretch task of Lab 2.1 is the engine row.</p></aside>
 </section>
 
 <section class="slide" id="known-case-first" data-lo="LO3" data-label="A known case">
-  <div class="kicker">Lab 2.1, before the recomputation</div>
+  <div class="kicker">Before the recomputation</div>
   <h2>Run the assistant's code on a case whose answer you know</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Seven City C1 parcels, promised by <time>18:00</time></th><th>D-2</th></tr>
-      <tr><td>1 and 2: delivered at <time>17:00</time> and <time>18:00</time></td><td>on time</td></tr>
-      <tr><td>3 and 4: delivered two and five hours late</td><td>late</td></tr>
-      <tr><td>5: failed, never delivered</td><td>late</td></tr>
-      <tr><td>6: cancelled before dispatch</td><td>out</td></tr>
-      <tr><td>7: delivered in May</td><td>other quarter</td></tr>
-      <tr class="hl"><td>By hand: 2 of 5. The code returns 3 of 4</td><td>40% / 75%</td></tr>
+      <tr><td>1 and 2: delivered at <time>17:00</time> and <time>18:00</time></td><td class="frag" data-frag="a">on time</td></tr>
+      <tr><td>3 and 4: delivered two and five hours late</td><td class="frag" data-frag="a">late</td></tr>
+      <tr><td>5: failed, never delivered</td><td class="frag" data-frag="a">late</td></tr>
+      <tr><td>6: cancelled before dispatch</td><td class="frag" data-frag="a">out</td></tr>
+      <tr><td>7: delivered in May</td><td class="frag" data-frag="a">other quarter</td></tr>
+      <tr class="hl frag"><td>By hand: 2 of 5. The code returns 3 of 4</td><td>40% / 75%</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Build the case before you read the code.</li>
-      <li>One row for each edge of the definition.</li>
-      <li>Parcel 3 looks on time in UTC. Parcel 5 left the denominator.</li>
-      <li>Keep the case. Rerun it whenever the code changes.</li>
+      <li>A <dfn data-term="known case|known cases">known case</dfn>: a few rows whose answer you work out by hand first.</li>
+      <li class="frag">Parcel 3 looks on time in UTC. Parcel 5 left the denominator.</li>
+      <li class="frag">Keep it; rerun it after every code change.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Two minutes. A known case is a test whose answer you worked out by hand, so it needs no second query and no trust in anything. It finds a wrong definition fast; it does not find a fan-out in the real joins, which is why the recomputation still follows. The national guidelines for the public advise verifying generated code before relying on it; this is the cheapest way to start. Sources: Generative AI Guidelines for the Public (SDAIA).</p></aside>
+  <aside class="notes"><p>Two minutes. Read the seven parcels and the first line. Before press 1 ask the room to mark each parcel under D-2. Press 1: the marks. Press 2: the result by hand against what the code returns. Before press 3 ask which parcels the code got wrong. Press 3: parcel 3, read in UTC, and parcel 5, dropped from the denominator. Press 4: the case stays and reruns. A known case is a test whose answer you worked out by hand, so it needs no second query and no trust in anything; build one row for each edge of the definition. It finds a wrong definition fast; it does not find a fan-out in the real joins, which is why the recomputation still follows. The national guidelines for the public advise verifying generated code before relying on it; this is the cheapest way to start. Sources: Generative AI Guidelines for the Public (SDAIA).</p></aside>
 </section>
 
 <section class="slide" id="reconcile-one-cause-per-row" data-lo="LO3" data-label="The bridge">
-  <div class="kicker">Lab 2.1, measured</div>
-  <h2>Reconcile the gap one cause per row, until nothing is left</h2>
+  <div class="kicker">Explaining the gap</div>
+  <h2>Reconcile the gap one cause at a time</h2>
   <div class="cols cols-32">
     <table class="t small">
       <tr><th>City C1, third quarter of 2026</th><th class="num">On-time rate</th><th class="num">Change</th></tr>
       <tr><td>The assistant's method</td><td class="num">84.28%</td><td class="num"></td></tr>
-      <tr><td>+ compare in local time, not UTC</td><td class="num">74.73%</td><td class="num"><em>−9.54</em></td></tr>
-      <tr><td>+ quarter of <code>created_at</code>, not of the scan</td><td class="num">74.78%</td><td class="num">+0.04</td></tr>
-      <tr><td>+ every dispatched parcel, undelivered ones late</td><td class="num">72.46%</td><td class="num"><em>−2.31</em></td></tr>
-      <tr><td>+ no test shipments</td><td class="num">72.26%</td><td class="num">−0.21</td></tr>
-      <tr class="hl"><td>Your SQL</td><td class="num">72.26%</td><td class="num">0 left</td></tr>
+      <tr class="frag" data-frag="a"><td>+ compare in local time, not UTC</td><td class="num">74.73%</td><td class="num">−9.54</td></tr>
+      <tr class="frag" data-frag="a"><td>+ quarter of <code>created_at</code>, not of the scan</td><td class="num">74.78%</td><td class="num">+0.04</td></tr>
+      <tr class="frag" data-frag="b"><td>+ every dispatched parcel, undelivered ones late</td><td class="num">72.46%</td><td class="num">−2.31</td></tr>
+      <tr class="frag" data-frag="b"><td>+ no test shipments</td><td class="num">72.26%</td><td class="num">−0.21</td></tr>
+      <tr><td>Your SQL</td><td class="num">72.26%</td><td class="num frag" data-frag="b">0 left</td></tr>
     </table>
-    <ul class="bullets small">
-      <li>Change <b>one</b> choice per row.</li>
-      <li>The first row reproduces their number; the last equals yours.</li>
-      <li>The changes add up to the whole gap: 12.0 points.</li>
-      <li>A remainder means an error nobody has found yet, possibly yours.</li>
+    <ul class="bullets small frag">
+      <li>A table that moves from their number to yours, one changed choice per row, is a <dfn data-term="bridge|bridges">bridge</dfn>.</li>
+      <li>The changes sum to the gap: 12.0 points.</li>
+      <li>A remainder is an error not yet found, possibly yours.</li>
     </ul>
   </div>
-  <aside class="notes"><p>This table is the output of the lab's third task. Accountants call it a bridge. Its discipline is the last bullet: if the rows do not add up to the gap, you are not finished, and the unexplained part may be an error in your own query. Reproducing the other side's number in the first row is what proves you understood their method.</p></aside>
+  <aside class="notes"><p>The two ends show first: the assistant's method, 84.28%, and your SQL, 72.26%. Ask: which choices explain 12 points? Press 1: the two time choices; comparing in local time is the big one. Press 2: the denominator and the test shipments, and nothing left over. Press 3: the name, bridge, as accountants use it, and its discipline: if the rows do not add up to the gap, you are not finished, and the unexplained part may be an error in your own query. Reproducing the other side's number in the first row is what proves you understood their method. This table is the output of the lab's third task.</p></aside>
 </section>
 
 <section class="slide" id="the-error-hid-the-finding" data-lo="LO3" data-label="What was hidden">
@@ -99,27 +97,27 @@
   <h2>One time-zone error hid the one thing the director needed</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="stat"><div class="big">−7.4 points</div><div class="lbl">City C1's on-time rate from the second to the third quarter of 2026, under D-2</div></div>
-      <div class="stat"><div class="big">−2.8 points</div><div class="lbl">the same change in the assisted analysis</div></div>
+      <div class="stat"><div class="big">−7.4 points</div><div class="lbl">City C1's on-time rate, second to third quarter of 2026, under D-2</div></div>
+      <div class="stat frag"><div class="big">−2.8 points</div><div class="lbl">the same change in the assisted analysis</div></div>
     </div>
     <div class="stack">
-      <div class="card c-coral flat"><h4>The mechanism</h4><p class="small mb0">A UTC scan time compared with a local promise makes every parcel delivered up to three hours after the cut-off look on time.</p></div>
-      <div class="card c-purple flat"><h4>The coincidence</h4><p class="small mb0">City C1's new problem is evening deliveries, just after the cut-off: exactly the parcels the error hides.</p></div>
+      <div class="card c-coral flat frag"><h4>The mechanism</h4><p class="small mb0">Comparing a UTC scan time with a local promise makes parcels up to three hours late look on time.</p></div>
+      <div class="card c-purple flat frag"><h4>The coincidence</h4><p class="small mb0">City C1's new problem is evening deliveries just after the cut-off: the very parcels the error hides.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Errors are not noise that averages out. This one removed precisely the signal, because the error and the real effect live in the same three hours. It also lifted every quarter by seven points, which nobody would have questioned: 87% looks like a healthy operation. FN-104 taught the UTC conversion; the point here is that the assistant's sentence said "compared the scan time with the promised time" and that sounded complete.</p></aside>
+  <aside class="notes"><p>The real fall shows first. Press 1: what the assisted analysis showed of it. Before press 2 ask: why did the error swallow most of the fall? Press 2: the mechanism. Press 3: the coincidence. Errors are not noise that averages out. This one removed precisely the signal, because the error and the real effect live in the same three hours. It also lifted every quarter by seven points, which nobody would have questioned: 87% looks like a healthy operation. The assistant's sentence said "compared the scan time with the promised time", and that sounded complete. Depth on time zones is in FN-104.</p></aside>
 </section>
 
-<section class="slide" id="first-recomputation-is-yours" data-lo="LO3" data-label="AI-off first">
-  <div class="kicker">The course's AI policy</div>
+<section class="slide" id="first-recomputation-is-yours" data-lo="LO3" data-label="Yours first">
+  <div class="kicker">The assistant closed</div>
   <h2>The first recomputation is done without the assistant</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Independence</h4><p class="small mb0">A second query from the same assistant shares its reading of the columns and its habits.</p></div>
-    <div class="card c-cyan"><h4>Skill</h4><p class="small mb0">Finding what is wrong in code is the skill that erodes when unused.</p></div>
-    <div class="card c-coral"><h4>Accountability</h4><p class="small mb0">In the defence you recompute one headline number live, with no assistant. Practise here.</p></div>
+    <div class="card c-teal frag"><h4>Independence</h4><p class="small mb0">A second query from the same assistant shares its reading of the columns and its habits.</p></div>
+    <div class="card c-cyan frag"><h4>Skill</h4><p class="small mb0">Finding what is wrong in code is the skill that erodes when unused.</p></div>
+    <div class="card c-coral frag"><h4>Accountability</h4><p class="small mb0">In the capstone defence you recompute a number with the assistant closed. Practise here.</p></div>
   </div>
-  <div class="callout note mt"><b>After that</b> the assistant is welcome: to explain a measured gap, or to write the rows of a bridge you designed.</div>
-  <aside class="notes"><p>State the rule for labs 2.1 to 2.3 plainly: the first recomputation in each is AI-off, as it is in the supervised check at the end of the course. This is not distrust of the tool. It is what makes the number the participant's own, which is the course's subject.</p></aside>
+  <div class="callout note mt frag"><b>After that</b> the assistant is welcome: to explain a measured gap, or draft the rows of your bridge.</div>
+  <aside class="notes"><p>Before press 1 ask: why close the assistant for the first recomputation? Presses 1 to 3: the three reasons. Press 4: where the assistant comes back in. In labs 2.1 to 2.3 the first recomputation is done with the assistant closed, and the capstone defence works the same way. This is not distrust of the tool. It is what makes the number the participant's own, which is the course's subject.</p></aside>
 </section>
 
 <section class="slide" id="check-independent" data-lo="LO3">
@@ -145,37 +143,37 @@
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" id="reading-someone-elses-joins" data-lo="LO3" data-label="From FN-104">
-  <div class="kicker">What you already know</div>
+<section class="slide" id="reading-someone-elses-joins" data-lo="LO3" data-label="Audit, not write">
+  <div class="kicker">From writing to auditing</div>
   <h2>You can write a safe join. Today you audit one you did not write</h2>
   <div class="cols cols-2">
-    <div class="card c-navy tint"><h4>From SQL and Data Wrangling (FN-104)</h4>
-      <ul class="bullets small tight"><li>Grain, keys and cardinality</li><li>Filters and NULL</li><li>Joins that do not double count</li><li>Testing queries</li></ul></div>
-    <div class="card c-teal"><h4>What changes with an assistant</h4>
+    <div class="card c-navy tint"><h4>When you write the join</h4>
+      <ul class="bullets small tight"><li>You chose the grain</li><li>You know which keys repeat</li><li>You placed each filter</li><li>You tested as you went</li></ul></div>
+    <div class="card c-teal frag"><h4>When an assistant writes it</h4>
       <ul class="bullets small tight"><li>The query arrives complete and fluent</li><li>You did not make its choices</li><li>It joins tables you would have left out</li><li>Its sentence describes the intent, not the code</li></ul></div>
   </div>
-  <aside class="notes"><p>One slide of recap, as a pointer: nothing of FN-104 is taught again. The shift is from prevention to audit. When you write a join you know the grain because you chose it. When you receive one, the only evidence is what you measure: rows before, rows after, rows missing.</p></aside>
+  <aside class="notes"><p>The left card is the room's own practice. Before the press ask: what do you no longer have when the join arrives finished? Press: what changes with an assistant. The shift is from prevention to audit. When you write a join you know the grain because you chose it. When you receive one, the only evidence is what you measure: rows before, rows after, rows missing. Depth on writing joins safely is in FN-104; nothing of it is taught again here.</p></aside>
 </section>
 
 <section class="slide" id="count-rows-around-each-join" data-lo="LO3" data-label="Row counts">
-  <div class="kicker">Check 1 · Lab 2.2, measured</div>
+  <div class="kicker">Check 1 · Rows and keys</div>
   <h2>Count rows and distinct keys after every join</h2>
   <table class="t small">
     <tr><th>Stage of the assisted query</th><th class="num">Rows</th><th class="num">Distinct parcels</th><th>Reading</th></tr>
     <tr><td>deliveries, with its filters</td><td class="num">21,158</td><td class="num">21,158</td><td>One row is one parcel</td></tr>
-    <tr><td>+ join <code>route_plans</code></td><td class="num">22,699</td><td class="num">21,158</td><td><em>1,541 extra rows: plan versions</em></td></tr>
-    <tr><td>+ left join <code>driver_shifts</code></td><td class="num">23,778</td><td class="num">21,158</td><td><em>More rows: split shifts</em></td></tr>
-    <tr><td>+ <code>AND s.hours &gt;= 8</code></td><td class="num">21,620</td><td class="num">20,164</td><td><em>994 parcels gone</em></td></tr>
+    <tr><td>+ join <code>route_plans</code></td><td class="num frag" data-frag="a">22,699</td><td class="num frag" data-frag="a">21,158</td><td class="frag" data-frag="a">1,541 extra rows: plan versions</td></tr>
+    <tr><td>+ left join <code>driver_shifts</code></td><td class="num frag" data-frag="b">23,778</td><td class="num frag" data-frag="b">21,158</td><td class="frag" data-frag="b">More rows: split shifts</td></tr>
+    <tr><td>+ <code>AND s.hours &gt;= 8</code></td><td class="num frag" data-frag="c">21,620</td><td class="num frag" data-frag="c">20,164</td><td class="frag" data-frag="c">994 parcels gone</td></tr>
   </table>
-  <div class="callout tip mt"><b>The fastest check in analysis.</b> If rows and distinct keys differ, one parcel has become several rows, and every average after it is weighted wrongly.</div>
-  <aside class="notes"><p>From the lab's second task. Note the trap in the last row: the row count, 21,620, looks close to the first stage, 21,158. Rows alone would have suggested little happened. Rows and distinct parcels together show a fan-out of about 7% and a loss of about 5% that nearly cancel in the total.</p></aside>
+  <div class="callout tip mt frag"><b>If rows and distinct keys differ,</b> a parcel has become several rows, and every later average is weighted wrongly.</div>
+  <aside class="notes"><p>From the lab's second task. The stages show with the first one counted. Before each press ask what the next stage does to rows and to distinct parcels. Press 1: the plan versions add rows, not parcels. Press 2: the split shifts add more. Press 3: the trap: the row count, 21,620, looks close to the first stage, 21,158. Rows alone would have suggested little happened. Rows and distinct parcels together show a fan-out of about 7% and a loss of about 5% that nearly cancel in the total. Press 4: the rule, the fastest check in analysis.</p></aside>
 </section>
 
 <section class="slide" id="pick-the-row-you-mean" data-lo="LO3" data-label="Fan-out fix">
   <div class="kicker">Two fan-outs, one cause</div>
   <h2>Several rows per key, and the join took them all</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="The plan in force is the highest version"><code class="language-sql">WITH plan AS (
+    <pre class="code s frag" data-file="The plan in force is the highest version"><code class="language-sql">WITH plan AS (
   SELECT *
   FROM route_plans
   QUALIFY version = MAX(version) OVER (
@@ -187,12 +185,12 @@ JOIN plan p
  AND p.plan_date = s.route_date
  AND p.route_id = s.route_id</code></pre>
     <div class="stack">
-      <div class="card c-purple flat"><h4>route_plans</h4><p class="small mb0">One row per version. A route replanned at midday has two or three.</p></div>
-      <div class="card c-purple flat"><h4>driver_shifts</h4><p class="small mb0">One row per shift. A driver on a split shift has two that day.</p></div>
-      <div class="card c-teal flat"><h4>Ask of every join</h4><p class="small mb0">What is one row on the right, and is the key unique there?</p></div>
+      <div class="card c-purple flat"><h4>route_plans</h4><p class="small mb0">One row per version; a replanned route has two or three.</p></div>
+      <div class="card c-purple flat"><h4>driver_shifts</h4><p class="small mb0">One row per shift. A split shift is two rows that day.</p></div>
+      <div class="card c-teal flat frag"><h4>Ask of every join</h4><p class="small mb0">What is one row on the right, and is the key unique there?</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The grain of both tables is written in definitions.md, which the assistant was not shown in this request. A context file line ("the plan in force is the highest version") would have lowered the chance of this error. The check finds it either way. QUALIFY is DuckDB's filter on a window function; in other engines the same is a subquery with ROW_NUMBER.</p></aside>
+  <aside class="notes"><p>The two tables and their grain show first; both are written in definitions.md, which the assistant was not shown in this request. Before press 1 ask: which row of route_plans did the query mean? Press 1: the plan in force, the highest version. QUALIFY is DuckDB's filter on a window function; in other engines the same is a subquery with ROW_NUMBER. Press 2: the question to ask of every join. A context file line ("the plan in force is the highest version") would have lowered the chance of this error. The check finds it either way.</p></aside>
 </section>
 
 <section class="slide" id="left-join-made-inner" data-lo="LO3" data-label="Left to inner">
@@ -206,18 +204,20 @@ WHERE d.city = 'City C1'
   AND d.status = 'delivered'
   <span class="hl-line">AND s.hours &gt;= 8</span></code></pre>
     <div class="stack">
-      <div class="card c-coral flat"><h4>What it did</h4><p class="small mb0">Removed every parcel whose driver had no single shift of eight hours: 994 parcels on split-shift days.</p></div>
-      <div class="card c-amber flat"><h4>What nobody asked</h4><p class="small mb0">The reply said "kept full shifts". The request never mentioned shifts.</p></div>
+      <div class="card c-coral flat frag"><h4>What it did</h4><p class="small mb0">Dropped every parcel whose driver had no eight-hour shift: 994 parcels on split-shift days.</p></div>
+      <div class="card c-amber flat frag"><h4>What nobody asked</h4><p class="small mb0">The reply said "kept full shifts". The request never mentioned shifts.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Two things to see. The technical one: a WHERE condition on a column of the right table discards the rows where the left join found no match, and here also the rows that matched a short shift. The behavioural one: the assistant added a table and a restriction that the question did not ask for, and described it in four words. Scope creep is the assisted-analysis version of an unstated assumption.</p></aside>
+  <aside class="notes"><p>Read the marked line. Before press 1 ask: which parcels does that line remove? Press 1: the technical point: a WHERE condition on a column of the right table discards the rows where the left join found no match, and here also the rows that matched a short shift. Press 2: the behavioural point: the assistant added a table and a restriction that the question did not ask for, and described it in four words. Scope creep is the assisted-analysis version of an unstated assumption.</p></aside>
 </section>
 
 <section class="slide" id="anti-join-finds-the-missing" data-lo="LO3" data-label="Anti-join">
-  <div class="kicker">Check 2 · Lab 2.2, measured</div>
-  <h2>An anti-join against the scope names every missing row</h2>
+  <div class="kicker">Check 2 · Missing rows</div>
+  <h2>Which parcels never reached the result?</h2>
+  <div class="callout recap"><b>Recap.</b> An <dfn data-term="anti-join|anti join">anti-join</dfn> keeps the rows of one table that have no match in another.</div>
+  <p class="small">The <dfn>scope</dfn>: every row the request's sentence covers, whatever their filters kept.</p>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Which parcels of the scope are not in the result?"><code class="language-sql">WITH scope AS (...),   -- from the sentence
+    <pre class="code s" data-file="Scope rows not in the result"><code class="language-sql">WITH scope AS (...),   -- from the sentence
      j AS (SELECT DISTINCT delivery_id
            FROM (...))  -- their joined rows
 SELECT reason, COUNT(*) AS parcels
@@ -226,15 +226,15 @@ LEFT JOIN j
   ON j.delivery_id = scope.delivery_id
 WHERE j.delivery_id IS NULL
 GROUP BY reason</code></pre>
-    <table class="t small">
-      <tr><th>Missing from the assisted result</th><th class="num">Parcels</th></tr>
+    <table class="t small frag">
+      <tr><th>Missing</th><th class="num">Parcels</th></tr>
       <tr><td>Driver on a split shift</td><td class="num">994</td></tr>
       <tr><td>Never delivered: failed or returned</td><td class="num">688</td></tr>
       <tr><td>Created on the last day</td><td class="num">236</td></tr>
-      <tr class="hl"><td>Of 22,082 in scope</td><td class="num">1,918</td></tr>
+      <tr><td>Of 22,082 in scope</td><td class="num">1,918</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The scope is written from the sentence of the request (City C1 parcels created from 1 July to 30 September, dispatched, no tests), never from the other query's filters. The 236 are the last day: a BETWEEN on a timestamp ends at midnight at the start of 30 September. Here a left join with IS NULL is used correctly, on purpose: it is the same construction as on the previous slide, pointed the right way.</p></aside>
+  <aside class="notes"><p>The recap and the scope show first; here the scope is City C1 parcels created from 1 July to 30 September, dispatched, no tests. Read the query: a left join with IS NULL, used correctly on purpose: the same construction as on the previous slide, pointed the right way. Before the press ask which parcels they expect to be missing. Press: 994 split shifts, 688 never delivered, 236 from the last day, 1,918 in all. The 236 are the last day because a BETWEEN on a timestamp ends at midnight at the start of 30 September. Depth on anti-joins is in FN-104.</p></aside>
 </section>
 
 <section class="slide" id="say-the-denominator" data-lo="LO3" data-label="Denominator">
@@ -244,29 +244,29 @@ GROUP BY reason</code></pre>
     <div class="card c-teal"><h4>The sentence</h4><p class="mb0">Dispatched City C1 parcels created in the three months, each counted once, classified by the plan in force on its route and day.</p></div>
     <table class="t small">
       <tr><th>Words of the sentence</th><th>What the code must show</th></tr>
-      <tr><td>dispatched</td><td>delivered, failed and returned; not cancelled</td></tr>
-      <tr><td>created in the three months</td><td>from 1 July up to, not including, 1 October</td></tr>
-      <tr><td>each counted once</td><td>rows equal distinct parcels</td></tr>
-      <tr><td>the plan in force</td><td>the highest version only</td></tr>
+      <tr><td>dispatched</td><td class="frag" data-frag="a">delivered, failed and returned; not cancelled</td></tr>
+      <tr><td>created in the three months</td><td class="frag" data-frag="a">from 1 July up to, not including, 1 October</td></tr>
+      <tr><td>each counted once</td><td class="frag" data-frag="b">rows equal distinct parcels</td></tr>
+      <tr><td>the plan in force</td><td class="frag" data-frag="b">the highest version only</td></tr>
     </table>
   </div>
-  <div class="callout tip mt"><b>No sentence, no rate.</b> The sentence goes into the report, under the number.</div>
-  <aside class="notes"><p>Each phrase of the sentence maps to one of the four seeded errors: delivered-only broke "dispatched", BETWEEN broke "the three months", the fan-out broke "counted once", and the unversioned join broke "the plan in force" together with the count. Have a participant say the denominator of the assisted query as it was actually coded. It takes four clauses and nobody would sign it.</p></aside>
+  <div class="callout tip mt frag"><b>No sentence, no rate:</b> it goes in the report, under the number.</div>
+  <aside class="notes"><p>Read the sentence, then ask what the code must show for each of its phrases. Press 1: "dispatched" and "the three months". Press 2: "counted once" and "the plan in force". Each phrase maps to one of the four errors planted in the assisted query: delivered-only broke "dispatched", BETWEEN broke "the three months", the fan-out broke "counted once", and the unversioned join broke "the plan in force" together with the count. Press 3: the rule. Have a participant say the denominator of the assisted query as it was actually coded. It takes four clauses and nobody would sign it.</p></aside>
 </section>
 
 <section class="slide" id="conclusion-survived-numbers-did-not" data-lo="LO3" data-label="What survived">
-  <div class="kicker">After the repair</div>
-  <h2>The conclusion survived. The numbers did not</h2>
+  <div class="kicker">Long routes against short</div>
+  <h2>What survived the repair?</h2>
   <table class="t">
     <tr><th>City C1, July to September 2026</th><th class="num">Short routes</th><th class="num">Long routes</th><th class="num">Gap</th><th class="num">Counted</th></tr>
     <tr><td>Assisted query, four errors</td><td class="num">81.4%</td><td class="num">70.3%</td><td class="num">11.1 points</td><td class="num">21,620 rows</td></tr>
-    <tr class="hl"><td>Corrected</td><td class="num">79.0%</td><td class="num">68.1%</td><td class="num">11.0 points</td><td class="num">22,082 parcels</td></tr>
+    <tr class="hl frag"><td>Corrected</td><td class="num">79.0%</td><td class="num">68.1%</td><td class="num">11.0 points</td><td class="num">22,082 parcels</td></tr>
   </table>
   <div class="cols cols-2 mt">
-    <div class="card c-teal flat"><h4>What to say</h4><p class="small mb0">Parcels on routes above 60 planned stops are on time 11 points less often: 68.1% against 79.0%.</p></div>
-    <div class="card c-coral flat"><h4>What not to say</h4><p class="small mb0">"The direction was right." A report quotes rates, and both were over two points too high.</p></div>
+    <div class="card c-teal flat frag"><h4>What to say</h4><p class="small mb0">Parcels on routes above 60 planned stops are on time 11 points less often: 68.1% against 79.0%.</p></div>
+    <div class="card c-coral flat frag"><h4>What not to say</h4><p class="small mb0">"The direction was right." A report quotes rates; both were over two points high.</p></div>
   </div>
-  <aside class="notes"><p>Corrected rates equal the generator's planted answers (0.6805 and 0.7902). Errors that cancel in a difference are luck, not robustness: the same query reused next quarter, when split shifts are distributed differently, will not be as kind. Also note what this does not show: that the optimiser causes the lateness. That is step 7 of the plan, and it was kept.</p></aside>
+  <aside class="notes"><p>The assisted result shows first. Ask: after fixing four errors, will the gap between long and short routes hold? Press 1: the gap held, 11.0 points; the rates did not. Corrected rates equal the generator's planted answers (0.6805 and 0.7902). Press 2: what to say. Press 3: what not to say. Errors that cancel in a difference are luck, not robustness: the same query reused next quarter, when split shifts are distributed differently, will not be as kind. Also note what this does not show: that the optimiser causes the lateness. That is step 7 of the plan, and it was kept.</p></aside>
 </section>
 
 <section class="slide" id="check-fan-out" data-lo="LO3">
@@ -294,96 +294,95 @@ GROUP BY reason</code></pre>
 
 <section class="slide" id="a-chart-is-three-encodings" data-lo="LO3" data-label="Encodings">
   <div class="kicker">Reading a chart you did not draw</div>
-  <h2>Three encodings decide what a chart says</h2>
+  <h2>Three choices decide what a chart says</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>The measure</h4><p class="small mb0">What is on the y axis: a count or a rate? Of what, out of what?</p></div>
-    <div class="card c-cyan"><h4>The axis</h4><p class="small mb0">Where does it start? Is the scale the same for every series?</p></div>
-    <div class="card c-purple"><h4>The window</h4><p class="small mb0">Which periods are shown, and is each one complete?</p></div>
+    <div class="card c-cyan frag"><h4>The axis</h4><p class="small mb0">Where does it start? Is the scale the same for every series?</p></div>
+    <div class="card c-purple frag"><h4>The window</h4><p class="small mb0">Which periods are shown, and is each one complete?</p></div>
   </div>
-  <div class="callout note mt"><b>Read the code, not the picture:</b> the plot call states all three.</div>
-  <aside class="notes"><p>With an assisted chart you have something a chart in a slide deck never gives you: the code. The y column, the axis limits and the date filter are three lines. In the lab the reply sets a small chart specification next to its table, and the helper draws exactly what it says.</p></aside>
+  <p class="frag">How numbers become marks (measure and scale) is the chart's <dfn data-term="encoding|encodes">encoding</dfn>. The plot call states all three: read the code, not the picture.</p>
+  <aside class="notes"><p>One choice per press: the measure shows first; press 1: the axis; press 2: the window. Press 3: the name for the first two, the encoding, and where to read all three. With an assisted chart you have something a chart in a slide deck never gives you: the code. The y column, the axis limits and the date filter are three lines. In the lab the reply sets a small chart specification next to its table, and the helper draws exactly what it says.</p></aside>
 </section>
 
 <section class="slide" id="same-data-two-charts" data-lo="LO3" data-label="Two charts">
-  <div class="kicker">Lab 2.3, drawn from the lab's run</div>
-  <h2>Same parcels, same weeks, opposite message</h2>
+  <div class="kicker">Two charts, one query</div>
+  <h2>Same parcels, same weeks, two charts</h2>
   <div class="cols cols-2">
     <div class="figure">
       <img src="../assets/chart-late-counts.png" width="700" alt="The assistant's chart: late deliveries per week as counts on an axis from 300 to 1,000. City C4 runs near 850, City C1 near 460, and both lines fall steeply in a last week that holds three days of data">
-      <div class="caption">The assistant's chart: counts, an axis from 300, two partial weeks.</div>
+      <div class="caption frag">The assistant's chart: counts, an axis from 300, two partial weeks.</div>
     </div>
-    <div class="figure">
+    <div class="figure frag">
       <img src="../assets/chart-late-rates.png" width="700" alt="The redrawn chart: share of dispatched parcels delivered late, complete weeks, on an axis from 0. City C1 runs near 28 percent, City C4 near 20 percent, with no fall at the end">
       <div class="caption">Redrawn: rates, an axis from 0, complete weeks.</div>
     </div>
   </div>
-  <aside class="notes"><p>Both pictures are produced by the lab from the same query scope. Give the room thirty seconds on the left chart before showing what is wrong: most people accept its title. Every point on it is a correct count; City C4 simply ships two and a half times as many parcels. The fall at the right edge is a week of three days.</p></aside>
+  <aside class="notes"><p>The assistant's chart shows alone. Give the room thirty seconds on it: what does it say, and which city would they fix? Most people accept its title. Press 1: its three choices: counts, an axis from 300, two partial weeks. Every point on it is a correct count; City C4 simply ships two and a half times as many parcels, and the fall at the right edge is a week of three days. Press 2: the same query redrawn, with the opposite message. Both pictures are produced by the lab from the same query scope.</p></aside>
 </section>
 
 <section class="slide" id="count-or-rate" data-lo="LO3" data-label="Count or rate">
   <div class="kicker">The measure</div>
-  <h2>By count City C4 is the problem. By rate it is City C1</h2>
+  <h2>Which city is the problem?</h2>
   <div class="cols cols-2">
     <table class="t">
       <tr><th>Complete weeks since July</th><th class="num">City C4</th><th class="num">City C1</th></tr>
-      <tr><td>Late parcels per week</td><td class="num">847</td><td class="num">464</td></tr>
-      <tr class="hl"><td>Share of dispatched parcels late</td><td class="num">20.3%</td><td class="num">27.7%</td></tr>
+      <tr><td>Late parcels per week</td><td class="num frag" data-frag="a">847</td><td class="num frag" data-frag="a">464</td></tr>
+      <tr><td>Share of dispatched parcels late</td><td class="num frag" data-frag="b">20.3%</td><td class="num frag" data-frag="b">27.7%</td></tr>
     </table>
     <ul class="bullets small">
       <li>The operations director asked <b>which city to fix first</b>.</li>
-      <li>A count answers "where are most of the late parcels?"</li>
-      <li>A rate answers "where is the service worst?"</li>
-      <li>Both are legitimate. The chart must say which it shows, and the title must not claim the other.</li>
+      <li class="frag">A count answers "where are most of the late parcels?" A rate answers "where is the service worst?"</li>
+      <li class="frag">Both are legitimate; the chart says which it shows, and its title claims nothing else.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Do not teach "rates good, counts bad". If the question were where to put ten extra vans, the count might be the right measure. The error is a title that draws a conclusion the encoding cannot support, on a question that was about performance. Which measure fits the question is a kept step: the analyst decides and says why.</p></aside>
+  <aside class="notes"><p>Remind the room of the director's question. Press 1: by count, City C4. Press 2: by rate, City C1. Press 3: what each measure answers. Press 4: the rule for the chart and its title. Do not teach "rates good, counts bad". If the question were where to put ten extra vans, the count might be the right measure. The error is a title that draws a conclusion the encoding cannot support, on a question that was about performance. Which measure fits the question is a kept step: the analyst decides and says why.</p></aside>
 </section>
 
 <section class="slide" id="a-summary-is-a-list-of-claims" data-lo="LO3" data-label="Claims">
-  <div class="kicker">Words · Lab 2.3, measured</div>
+  <div class="kicker">Checking words</div>
   <h2>A summary is a list of claims, and each claim has a query</h2>
   <table class="t small">
     <tr><th>The assistant's sentence</th><th>Verdict</th><th>All 20,000 complaints say</th></tr>
-    <tr><td>Damaged parcels are the most common complaint, about half</td><td><em>fails</em></td><td>Late is first at 36%; damaged is 23%</td></tr>
-    <tr><td>Most complaints are written in English</td><td><em>fails</em></td><td>56% are in Arabic</td></tr>
-    <tr><td>City C3 has the fewest complaints, so it needs the least attention</td><td><em>fails</em></td><td>Fewest by count, most per 1,000 parcels: 60.3</td></tr>
-    <tr><td>Late-delivery complaints from City C1 rose after June</td><td>holds</td><td>From 94 to 144 a month</td></tr>
-    <tr><td>Arabic and English complaints raise the same issues</td><td><em>fails</em></td><td>Late is 40% of Arabic complaints, 32% of English</td></tr>
+    <tr><td>Damaged parcels are the most common complaint, about half</td><td class="frag" data-frag="a">fails</td><td class="frag" data-frag="a">Late is first at 36%; damaged is 23%</td></tr>
+    <tr><td>Most complaints are written in English</td><td class="frag" data-frag="a">fails</td><td class="frag" data-frag="a">56% are in Arabic</td></tr>
+    <tr><td>City C3 has the fewest complaints, so it needs the least attention</td><td class="frag" data-frag="b">fails</td><td class="frag" data-frag="b">Fewest by count, most per 1,000 parcels: 60.3</td></tr>
+    <tr><td>Late-delivery complaints from City C1 rose after June</td><td class="frag" data-frag="c">holds</td><td class="frag" data-frag="c">From 94 to 144 a month</td></tr>
+    <tr><td>Arabic and English complaints raise the same issues</td><td class="frag" data-frag="c">fails</td><td class="frag" data-frag="c">Late: 40% of Arabic, 32% of English</td></tr>
   </table>
-  <aside class="notes"><p>The method: split the text into sentences, write the query that would make each true, run it on all rows. One of five holds. The third sentence is the instructive one: its first half is true, and its conclusion does not follow. A claim is checked whole. The ground truth here is the category label that care agents assigned to every complaint.</p></aside>
+  <aside class="notes"><p>The method: split the text into sentences, write the query that would make each true, run it on all rows. The five sentences show first; ask the room which they would sign. Press 1: the first two fail. Press 2: the third fails; it is the instructive one: its first half is true, and its conclusion does not follow. A claim is checked whole. Press 3: the last two: one holds, one fails. One of five holds. The ground truth here is the category label that care agents assigned to every complaint.</p></aside>
 </section>
 
 <section class="slide" id="what-the-summary-was-written-from" data-lo="LO3" data-label="The sample">
   <div class="kicker">Read the code before the words</div>
-  <h2>The summary was written from the first 500 rows</h2>
+  <h2>What was the summary written from?</h2>
   <div class="cols cols-2">
     <div class="stack">
       <pre class="code s" data-file="From the assistant's reply"><code class="language-python">sample = con.sql("""
     SELECT city, language, category, text
     FROM complaints LIMIT 500
 """).df()</code></pre>
-      <p class="small mb0">The export is sorted by channel, email first.</p>
+      <p class="small mb0 frag">The export is sorted by channel, email first.</p>
     </div>
     <div class="bars">
-      <div class="row"><span>English, first 500</span><div class="bar c-coral" style="--w:92%"></div><span class="val">92%</span></div>
-      <div class="row"><span>English, all complaints</span><div class="bar c-teal" style="--w:44%"></div><span class="val">44%</span></div>
-      <div class="row"><span>Damaged, first 500</span><div class="bar c-coral" style="--w:51%"></div><span class="val">51%</span></div>
-      <div class="row"><span>Damaged, all complaints</span><div class="bar c-teal" style="--w:23%"></div><span class="val">23%</span></div>
+      <div class="row frag" data-frag="a"><span>English, first 500</span><div class="bar c-coral" style="--w:92%"></div><span class="val">92%</span></div>
+      <div class="row frag" data-frag="a"><span>English, all complaints</span><div class="bar c-teal" style="--w:44%"></div><span class="val">44%</span></div>
+      <div class="row frag" data-frag="b"><span>Damaged, first 500</span><div class="bar c-coral" style="--w:51%"></div><span class="val">51%</span></div>
+      <div class="row frag" data-frag="b"><span>Damaged, all complaints</span><div class="bar c-teal" style="--w:23%"></div><span class="val">23%</span></div>
     </div>
   </div>
-  <div class="callout warn mt"><b>A model cannot read 20,000 texts in one request, so something chose which ones it read.</b> Find out what.</div>
-  <aside class="notes"><p>Every summary of a large text column is a summary of a sample; the only question is whether the sample was chosen or happened. Here it happened: LIMIT without ORDER BY returns the file's own order, and the file was exported by channel. The same code also pulled 500 complaint texts, with names and phone numbers, into a request. Park that: it is the first question of Day 3.</p></aside>
+  <div class="callout warn mt frag"><b>A model cannot read 20,000 texts in one request, so something chose which ones it read.</b> Find out what.</div>
+  <aside class="notes"><p>Read the code with the room: which 500 rows does it take? Press 1: the file's own order, by channel, email first; LIMIT without ORDER BY returns it. Press 2: English in the first 500 against all complaints. Press 3: damaged parcels, the same way. Press 4: the rule. Every summary of a large text column is a summary of a sample; the only question is whether the sample was chosen or happened. Here it happened. The same code also pulled 500 complaint texts, with names and phone numbers, into a request. Park that: it is the first question of Day 3.</p></aside>
 </section>
 
 <section class="slide" id="who-the-summary-misstated" data-lo="LO3 LO5" data-label="Who was misstated">
-  <div class="kicker">Responsible use</div>
-  <h2>The sample left out a city and a language</h2>
+  <div class="kicker">Whose complaints counted</div>
+  <h2>Whom did the summary misstate?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>City C3</h4><p class="small">Fewest complaints by count: 3,239. Most per 1,000 parcels: <b>60.3</b>, against 38 to 40 in the other three cities.</p><p class="small mb0">The summary: "needs the least attention".</p></div>
-    <div class="card c-coral"><h4>Customers who write in Arabic</h4><p class="small">56% of all complaints. Late delivery is 40% of what they raise, against 32% for English.</p><p class="small mb0">The summary: "the same issues in the same proportions".</p></div>
+    <div class="card c-coral frag"><h4>City C3</h4><p class="small">Fewest complaints by count: 3,239. Most per 1,000 parcels: <b>60.3</b>, against 38 to 40 in the other three cities.</p><p class="small mb0">The summary: "needs the least attention".</p></div>
+    <div class="card c-coral frag"><h4>Customers who write in Arabic</h4><p class="small">56% of all complaints. Late delivery is 40% of what they raise, against 32% for English.</p><p class="small mb0">The summary: "the same issues in the same proportions".</p></div>
   </div>
-  <div class="callout tip mt"><b>Break every claim down by city and by language</b> before it leaves your notebook.</div>
-  <aside class="notes"><p>This is the course's responsible-use rule in practice: check that an assistant's summary does not misrepresent complaints from one city or one language group. Nothing malicious happened. An export order and a row limit decided whose complaints counted. The stretch task breaks complaints per 1,000 parcels down by city and language together.</p></aside>
+  <div class="callout tip mt frag"><b>Break every claim down by city and by language</b> before it leaves your notebook.</div>
+  <aside class="notes"><p>Ask: whose complaints did the first 500 rows leave out? Press 1: City C3. Press 2: customers who write in Arabic. Press 3: the habit. Nothing malicious happened: an export order and a row limit decided whose complaints counted. A summary of what customers wrote speaks for them to the people who decide on their service; when a city or a language is missing from what the model read, those customers are misreported in that room. The stretch task breaks complaints per 1,000 parcels down by city and language together.</p></aside>
 </section>
 
 <section class="slide" id="check-claim" data-lo="LO3">
@@ -410,57 +409,58 @@ GROUP BY reason</code></pre>
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="one-request-five-answers" data-lo="LO4" data-label="Five answers">
-  <div class="kicker">Lab 2.4, measured</div>
+  <div class="kicker">Asking five times</div>
   <h2>One request, one context file, the same settings, five answers</h2>
   <table class="t small">
     <tr><th>Run</th><th>What it measured</th><th>Worst city</th><th class="num">City C1 since July</th><th class="num">Cities "worse"</th><th class="num">Code like run 1</th></tr>
-    <tr><td>1</td><td>D-2, dispatched parcels</td><td>City C1</td><td class="num">72.3%</td><td class="num">1</td><td class="num">1.00</td></tr>
-    <tr><td>2</td><td>D-2, delivered parcels</td><td>City C1</td><td class="num">74.6%</td><td class="num">1</td><td class="num">0.82</td></tr>
-    <tr><td>3</td><td>Late parcels per month</td><td><em>City C4</em></td><td class="num">2,042 a month</td><td class="num"><em>4</em></td><td class="num">0.37</td></tr>
-    <tr><td>4</td><td>The system flag</td><td>City C1</td><td class="num">72.3%</td><td class="num"><em>4</em></td><td class="num">0.73</td></tr>
-    <tr><td>5</td><td>D-2, against April to June only</td><td>City C1</td><td class="num">72.3%</td><td class="num">1</td><td class="num">0.73</td></tr>
+    <tr><td>1</td><td>D-2, dispatched parcels</td><td class="frag" data-frag="a">City C1</td><td class="num frag" data-frag="a">72.3%</td><td class="num frag" data-frag="a">1</td><td class="num frag" data-frag="a">1.00</td></tr>
+    <tr><td>2</td><td>D-2, delivered parcels</td><td class="frag" data-frag="a">City C1</td><td class="num frag" data-frag="a">74.6%</td><td class="num frag" data-frag="a">1</td><td class="num frag" data-frag="a">0.82</td></tr>
+    <tr><td>3</td><td>Late parcels per month</td><td class="frag" data-frag="a">City C4</td><td class="num frag" data-frag="a">2,042 a month</td><td class="num frag" data-frag="a">4</td><td class="num frag" data-frag="a">0.37</td></tr>
+    <tr><td>4</td><td>The system flag</td><td class="frag" data-frag="a">City C1</td><td class="num frag" data-frag="a">72.3%</td><td class="num frag" data-frag="a">4</td><td class="num frag" data-frag="a">0.73</td></tr>
+    <tr><td>5</td><td>D-2, against April to June only</td><td class="frag" data-frag="a">City C1</td><td class="num frag" data-frag="a">72.3%</td><td class="num frag" data-frag="a">1</td><td class="num frag" data-frag="a">0.73</td></tr>
   </table>
-  <div class="callout warn mt"><b>If you had asked once,</b> you would hold one of these five and would not know which.</div>
-  <aside class="notes"><p>The request: since July 2026, which city has the worst on-time performance, and which cities got worse than before July? The five replies are recorded and scripted for the course; with a key, the lab also sends the request live so participants see their own model vary. The last column is a line-based similarity of the code, from 0 to 1. Let the room find the two runs that tell a different story before you point.</p></aside>
+  <div class="callout warn mt frag"><b>Asked once,</b> you would hold one of these five and not know which.</div>
+  <aside class="notes"><p>The request: since July 2026, which city has the worst on-time performance, and which cities got worse than before July? What each run chose to measure shows first. Ask: will the five agree on the worst city? Press 1: the five results. Let the room find the two runs that tell a different story before you point: run 3 names City C4, runs 3 and 4 find four cities worse. Press 2: what asking once would have given you. The five replies are recorded and scripted for the course; with a key, the lab also sends the request live so participants see their own model vary. The last column is a line-based similarity of the code, from 0 to 1.</p></aside>
 </section>
 
 <section class="slide" id="why-runs-differ" data-lo="LO4" data-label="Why runs differ">
   <div class="kicker">Sources of variation</div>
-  <h2>Runs differ because the model samples and the request leaves room</h2>
+  <h2>Why do five runs of one request differ?</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Sampling</h4><p class="small mb0">Each word is drawn at random. Temperature widens or narrows the draw; even zero rarely gives identical output.</p></div>
-    <div class="card c-cyan"><h4>Room in the request</h4><p class="small mb0">"Got worse" allows several measures and baselines. Each run picks one.</p></div>
-    <div class="card c-purple"><h4>A moving service</h4><p class="small mb0">A hosted model can be updated behind the same name. Next month's run is another run.</p></div>
+    <div class="card c-teal frag"><h4>Random draws</h4><p class="small mb0">The reply is drawn at random, a word at a time. Its <dfn>temperature</dfn> setting widens or narrows the draw; a <dfn>seed</dfn> fixes it, where the service allows.</p></div>
+    <div class="card c-cyan frag"><h4>Room in the request</h4><p class="small mb0">"Got worse" allows several measures and baselines. Each run picks one.</p></div>
+    <div class="card c-purple frag"><h4>A moving service</h4><p class="small mb0">A hosted model can change behind the same name: next month's run is another run.</p></div>
   </div>
-  <div class="callout tip mt"><b>You control the middle one.</b> A brief that fixes the measure and the baseline removes most of the spread.</div>
-  <aside class="notes"><p>Whether a seed makes a hosted model repeatable depends on the provider and the model: participants check the documentation of the one they use, which is the lab's stretch task. The durable fact is that an analysis request is rarely specified tightly enough to have one answer, for a model or for a person.</p></aside>
+  <div class="callout tip mt frag"><b>You control the middle one:</b> a brief that fixes measure and baseline removes most of the spread.</div>
+  <aside class="notes"><p>Ask the room for causes before the first press. Press 1: random draws, with the two settings that govern them. Even at temperature zero output is rarely identical, and whether a seed makes a hosted model repeatable depends on the provider and the model: participants check the documentation of the one they use, which is the lab's stretch task. Press 2: room left in the request. Press 3: a service that changes under the same name. Press 4: the one you control. Whatever model is used, an analysis request is rarely specified tightly enough to have one answer, for a model or for a person.</p></aside>
 </section>
 
 <section class="slide" id="many-analysts-one-dataset" data-lo="LO4" data-label="People vary too">
   <div class="kicker">Not only models</div>
   <h2>Twenty-nine teams, one data set, one question</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">0.89 to 2.93</div><div class="lbl">range of the estimated effect, as odds ratios, across the teams</div></div>
-    <div class="stat"><div class="big">20 and 9</div><div class="lbl">teams that found a significant effect, and teams that did not</div></div>
-    <div class="stat"><div class="big">21</div><div class="lbl">different combinations of covariates among 29 analyses</div></div>
+    <div class="stat"><div class="big">0.89 to 2.93</div><div class="lbl">range of the estimated effect across the teams, where 1 means no effect</div></div>
+    <div class="stat frag"><div class="big">20 and 9</div><div class="lbl">teams that reported an effect, and teams that did not</div></div>
+    <div class="stat frag"><div class="big">21</div><div class="lbl">different sets of factors adjusted for, among 29 analyses</div></div>
   </div>
-  <div class="callout note mt"><b>The difference:</b> an analyst can be asked why. The assistant makes new choices on every run, silently.</div>
-  <aside class="notes"><p>Sixty-one analysts in 29 teams answered whether football referees give more red cards to players with darker skin, from the same data. Neither prior belief nor expertise explained the spread. The lesson the authors draw is that defensible analytic choices move results; the lesson for this course is that asking five times makes those choices visible in five minutes, where a crowd of analysts took months. Sources: Silberzahn et al., Many Analysts, One Data Set, 2018.</p></aside>
+  <div class="callout note mt frag"><b>The difference:</b> an analyst can be asked why. The assistant makes new choices on every run, silently.</div>
+  <aside class="notes"><p>Sixty-one analysts in 29 teams answered whether football referees give more red cards to players with darker skin, from the same data. The first number is the spread of their estimates, as odds ratios. Before press 1 ask: how many teams found an effect? Press 1: 20 found a statistically significant effect, 9 did not. Press 2: 21 different sets of control variables among 29 analyses. Neither prior belief nor expertise explained the spread. Press 3: what separates a crowd of analysts from an assistant. The lesson the authors draw is that defensible analytic choices move results; the lesson for this course is that asking five times makes those choices visible in five minutes, where a crowd of analysts took months. Sources: Silberzahn et al., Many Analysts, One Data Set, 2018.</p></aside>
 </section>
 
 <section class="slide" id="which-conclusions-held" data-lo="LO4" data-label="What held">
-  <div class="kicker">The variability table</div>
+  <div class="kicker">Five runs, three conclusions</div>
   <h2>Report as found only what held in every run</h2>
+  <p class="small">A <dfn data-term="variability table|variability tables">variability table</dfn> counts, for each conclusion, the runs that support it.</p>
   <div class="bars">
-    <div class="row"><span>City C1 got worse</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5 of 5</span></div>
-    <div class="row"><span>City C1 is the worst city since July</span><div class="bar c-amber" style="--w:80%"></div><span class="val">4 of 5</span></div>
-    <div class="row"><span>No other city got worse</span><div class="bar c-coral" style="--w:60%"></div><span class="val">3 of 5</span></div>
+    <div class="row frag"><span>City C1 got worse</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5 of 5</span></div>
+    <div class="row frag"><span>City C1 is the worst city since July</span><div class="bar c-amber" style="--w:80%"></div><span class="val">4 of 5</span></div>
+    <div class="row frag"><span>No other city got worse</span><div class="bar c-coral" style="--w:60%"></div><span class="val">3 of 5</span></div>
   </div>
-  <div class="cols cols-2 mt">
+  <div class="cols cols-2 mt frag">
     <div class="card c-teal flat"><h4>Held in every run</h4><p class="small mb0">Robust to the choices the assistant varies. Still to be verified once.</p></div>
-    <div class="card c-coral flat"><h4>Held in some</h4><p class="small mb0">Depends on a choice. Find the choice before the conclusion goes anywhere.</p></div>
+    <div class="card c-coral flat"><h4>Held in some</h4><p class="small mb0">Depends on a choice: find it before the conclusion goes anywhere.</p></div>
   </div>
-  <aside class="notes"><p>This table is the evidence the fourth course outcome asks for: a variability table stating which conclusions held in every run. It is also a required file of the capstone. Emphasise that five is a floor for a classroom, not a statistical sample; the aim is to expose choices, not to estimate a distribution.</p></aside>
+  <aside class="notes"><p>Read the definition. Before each press, name the conclusion and ask how many of the five runs support it. Press 1: City C1 got worse, 5 of 5. Press 2: City C1 is the worst city, 4 of 5. Press 3: no other city got worse, 3 of 5. Press 4: what to do with each kind. This table is the evidence the fourth course outcome asks for, and a required file of the capstone. Emphasise that five is a floor for a classroom, not a statistical sample; the aim is to expose choices, not to estimate a distribution.</p></aside>
 </section>
 
 <section class="slide" id="disagreement-is-not-a-vote" data-lo="LO4 LO3" data-label="Not a vote">
@@ -469,17 +469,15 @@ GROUP BY reason</code></pre>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Run</th><th>Why it departed</th><th>Under the definitions</th></tr>
-      <tr><td>3</td><td>Counted late parcels per month</td><td>A growing company has more of everything</td></tr>
-      <tr><td>4</td><td>Averaged the system flag</td><td>Two definitions before and after April</td></tr>
+      <tr><td>3</td><td>Counted late parcels per month</td><td class="frag" data-frag="a">A growing company has more of everything</td></tr>
+      <tr><td>4</td><td>Averaged the system flag</td><td class="frag" data-frag="a">Two definitions before and after April</td></tr>
     </table>
     <ul class="bullets small">
-      <li>A choice is right or wrong under the definitions. It is not outvoted.</li>
-      <li>Both departing runs broke a rule the context file states.</li>
-      <li>Variability told you <b>where to look</b>. The definitions told you who was right.</li>
-      <li>Then verify the run you keep, as in Lab 2.1.</li>
+      <li class="frag">A choice is right or wrong under the definitions, not outvoted; both departing runs broke a rule of the context file.</li>
+      <li class="frag">Variability told you <b>where to look</b>; the definitions told you who was right. Then verify the run you keep.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The temptation is to take the majority. In this case the majority is right, and a room will remember that. Give the counterexample: had the context file been missing, three of five runs might have used the flag, and the majority would have "found" that every city got worse in April. Agreement between runs is a property of the model, not of the world.</p></aside>
+  <aside class="notes"><p>The two departing runs show with what they did. Ask: under the written definitions, what is wrong with each? Press 1: the answers. Press 2: a choice is not outvoted. Press 3: what variability is for, and what still follows: the verification of Lab 2.1. The temptation is to take the majority. In this case the majority is right, and a room will remember that. Give the counterexample: had the context file been missing, three of five runs might have used the flag, and the majority would have "found" that every city got worse in April. Agreement between runs is a property of the model, not of the world.</p></aside>
 </section>
 
 <section class="slide" id="stable-is-not-verified" data-lo="LO4" data-label="Stable, not verified">
@@ -488,12 +486,12 @@ GROUP BY reason</code></pre>
   <div class="cols cols-2">
     <div class="stack">
       <div class="card c-coral flat"><h4>What repetition shows</h4><p class="small mb0">How much the answer depends on the model's own variation.</p></div>
-      <div class="card c-coral flat"><h4>What it cannot show</h4><p class="small mb0">An error every run shares: a column all five misread, a rule none was told.</p></div>
+      <div class="card c-coral flat frag"><h4>What it cannot show</h4><p class="small mb0">An error every run shares: a column all five misread, a rule none was told.</p></div>
     </div>
-    <div class="card c-teal"><h4>Record what was repeated</h4>
+    <div class="card c-teal frag"><h4>Record what was repeated</h4>
       <ul class="bullets small tight"><li>The request and context file, word for word</li><li>The model's name and version</li><li>Temperature, and a seed if supported</li><li>Every run, not the best one</li></ul></div>
   </div>
-  <aside class="notes"><p>Stability and correctness are separate properties, and the course treats them with separate tools: this session for the first, the morning's three sessions for the second. The right-hand card is tomorrow's logging session in miniature. A variability table without the settings cannot be repeated, and a later, different result cannot be explained.</p></aside>
+  <aside class="notes"><p>What repetition shows comes first. Before press 1 ask: what can it never show? Press 1: an error all runs share. Press 2: what to record so the repetition itself can be repeated. Stability and correctness are separate properties, and the course treats them with separate tools: this session for the first, the morning's three sessions for the second. The right-hand card is tomorrow's logging session in miniature. A variability table without the settings cannot be repeated, and a later, different result cannot be explained.</p></aside>
 </section>
 
 <section class="slide" id="check-five-same" data-lo="LO4">
@@ -523,20 +521,20 @@ GROUP BY reason</code></pre>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li><b>Test</b> on a known case, <b>recompute</b> without the assistant, <b>reconcile</b> one cause per row.</li>
-      <li><b>Count</b> rows after each join; <b>anti-join</b> the scope; <b>say</b> the denominator.</li>
+      <li class="frag"><b>Count</b> rows after each join; <b>anti-join</b> the scope; <b>say</b> the denominator.</li>
     </ul>
     <ul class="bullets small">
-      <li><b>Charts:</b> measure, axis, window. <b>Summaries:</b> one query per claim.</li>
-      <li><b>Ask five times:</b> report only what held in every run.</li>
+      <li class="frag"><b>Charts:</b> measure, axis, window. <b>Summaries:</b> one query per claim.</li>
+      <li class="frag"><b>Ask five times:</b> report only what held in every run.</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>For the director:</b> the April jump was the definition. City C1 fell 7.4 points from July, on long routes.</div>
-  <aside class="notes"><p>Ask each table which check they will use first on Monday. Then point out what the four verification notes of today have in common: each names a number, a check and an error. Tomorrow turns those notes, the prompts and the settings into a package someone else can rerun.</p></aside>
+  <div class="callout tip mt frag"><b>For the director:</b> the April jump was the definition. City C1 fell 7.4 points from July, on long routes.</div>
+  <aside class="notes"><p>One line per session: the first shows at once, presses 1 to 3 add sessions 2 to 4. Ask each table which check they will use first on Monday. Press 4: what the director gets. Then point out what the four verification notes of today have in common: each names a number, a check and an error. Tomorrow turns those notes, the prompts and the settings into a package someone else can rerun.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Tomorrow">
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>Reproduce and disclose</h2>
-  <p class="lead">Decide which tables may reach a hosted assistant, a local one or neither; log one assisted analysis so that it can be rerun; rerun a colleague's package from its log; write the method and disclosure paragraph; and choose your capstone question.</p>
+  <p class="lead">Decide which tables may reach a hosted assistant, a local one or neither; log one assisted analysis so it can be rerun; rerun a colleague's work from its log; say in writing what the assistant did; and choose your capstone question.</p>
   <aside class="notes"><p>Tomorrow's last lab ends with the capstone question chosen. Ask participants to read the six questions in labs/capstone/questions.json tonight, or to bring one of their own about the data of the courier company (the case organisation) for approval.</p></aside>
 </section>
