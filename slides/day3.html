@@ -78,11 +78,11 @@
     </div>
     <ul class="bullets small">
       <li class="frag">A pattern finds numbers. <b>No pattern lists every name.</b></li>
-      <li class="frag">Hiding the numbers lowers the harm of a leak, not the table's level.</li>
+      <li class="frag"><dfn data-term="masking|mask|masks|masked">Masking</dfn>, hiding a value behind a placeholder, lowers the harm of a leak, not the table's level.</li>
       <li class="frag">Texts written by customers stay with <b>A-2</b>, or are read by people.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the room to guess the share before press 1. Press 1: 31.5%. Press 2: 155 of them went into Lab 2.3's request. Press 3: what a pattern can and cannot find. Press 4: hiding the numbers. Press 5: where customers' texts may go. The share is computed in the lab with one regular expression and without printing a text; 155 is the same expression applied to the first 500 rows of the export, the rows Lab 2.3's summary pulled into its request. What a customer wrote about a parcel is personal data, whatever is hidden in it, so it stays on the local assistant. The labels in category can be counted without reading a text. Be plain about the classroom: no lab downloads or runs a local model. The course teaches the routing decision and enforces it in code; pointing the helper at a model served on your own machine is documented in the labs README for those whose organisation has one.</p></aside>
+  <aside class="notes"><p>Ask the room to guess the share before press 1. Press 1: 31.5%. Press 2: 155 of them went into Lab 2.3's request. Press 3: what a pattern can and cannot find. Press 4: masking, hiding a value such as a phone number behind a placeholder like [mobile]. Press 5: where customers' texts may go. The share is computed in the lab with one regular expression and without printing a text; 155 is the same expression applied to the first 500 rows of the export, the rows Lab 2.3's summary pulled into its request. What a customer wrote about a parcel is personal data, whatever is hidden in it, so it stays on the local assistant. The labels in category can be counted without reading a text. Be plain about the classroom: no lab downloads or runs a local model. The course teaches the routing decision and enforces it in code; pointing the helper at a model served on your own machine is documented in the labs README for those whose organisation has one.</p></aside>
 </section>
 
 <section class="slide" id="a-guard-before-every-request" data-lo="LO5" data-label="The guard">
@@ -178,7 +178,7 @@
         out[t] = {"file": f"inputs/{t}.parquet",
                   "sha256": sha256(path.read_bytes())[:16]}
     return out</code></pre>
-      <p class="small mb0">A <dfn data-term="checksum|checksums">checksum</dfn> is a short code computed from a file's bytes: change one byte and it changes.</p>
+      <p class="small mb0">A <dfn data-term="checksum|checksums|fingerprint|fingerprints">checksum</dfn>, or fingerprint, is a short code computed from the data: change one value and it changes.</p>
     </div>
     <table class="t small">
       <tr><th>The peer's rerun</th><th>Checksum</th><th>So</th></tr>
@@ -203,7 +203,7 @@
           "customers": {"file": "inputs/customers.parquet", "rows": 3005, "sha256": "bd32d5424335cb71"}},
  "headline": {"on_time_rate": 0.7942},
  "verified_by": "three acceptance checks passed (3 of 3): total, months, rates"}</code></pre>
-  <aside class="notes"><p>Point at each of the nine fields in the line; context_sha is the checksum of the context file's text. The model line shows what a live run records; with the recorded replies of the lab it reads recorded-assistant-1, the name the course gives its scripted replies, so that nobody mistakes them for a product's output. The free model named here was available when the course was written; before class, check the labs README for how to choose a current one. The settings are also what makes yesterday's variability table repeatable.</p></aside>
+  <aside class="notes"><p>Point at each of the nine fields in the line; context_sha is the fingerprint of the context file's text. The model line shows what a live run records; with the recorded replies of the lab it reads recorded-assistant-1, the name the course gives its scripted replies, so that nobody mistakes them for a product's output. The free model named here was available when the course was written; before class, check the labs README for how to choose a current one. The settings are also what makes yesterday's variability table repeatable.</p></aside>
 </section>
 
 <section class="slide" id="rerun-from-the-line-alone" data-lo="LO6" data-label="Proving the log">
@@ -229,7 +229,7 @@
     <div class="card c-teal"><h4>In the log</h4>
       <ul class="bullets small tight"><li>Requests and replies, as sent</li><li>Code</li><li>Input checksums and metrics</li><li>What was sent: "schema only"</li></ul></div>
     <div class="card c-coral frag"><h4>Never in the log</h4>
-      <ul class="bullets small tight"><li>Rows or example values of Restricted data</li><li>Keys and passwords</li><li>A transcript in which a row was pasted</li><li>Outputs that print personal data</li></ul></div>
+      <ul class="bullets small tight"><li>Rows or example values of Restricted data</li><li>Keys and tokens</li><li>A transcript in which a row was pasted</li><li>Outputs that print personal data</li></ul></div>
   </div>
   <div class="callout note mt frag"><b>The capstone repository is public,</b> transcripts included.</div>
   <aside class="notes"><p>What goes in shows first. Before press 1 ask: what must never be in it? Press 1: the list. Press 2: why it matters here: the capstone repository is public, and the agent transcripts go into it with the peer's rerun log and the commit history. That makes the data-handling decision of the first session concrete: a transcript that contains a pasted complaint text cannot be published, so the row must never have been pasted. All course data is synthetic; the habit is what is assessed.</p></aside>
@@ -252,7 +252,7 @@
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>AI-full. The step that is logged is the corrected monthly rate of Lab 1.3, supplied as a recorded reply, so the lab needs nothing from Day 1. Expected: the three old records lack thirteen fields between them; the new record lacks none; the rerun from the line gives 0.7942 with matching checksums. The log is written to artifacts/lab_3_2. Common problem: forgetting that context_sha is the hash of the context text, not the text.</p></aside>
+  <aside class="notes"><p>AI-full. The step that is logged is the corrected monthly rate of Lab 1.3, supplied as a recorded reply, so the lab needs nothing from Day 1. Expected: the three old records lack thirteen fields between them; the new record lacks none; the rerun from the line gives 0.7942 with matching fingerprints. The log is written to artifacts/lab_3_2. Common problem: forgetting that context_sha is the hash of the context text, not the text.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -266,7 +266,7 @@
     <div class="card c-cyan frag"><h4>The headline numbers</h4><p class="small mb0">Those in the README and report: what a reader will quote.</p></div>
     <div class="card c-purple frag"><h4>From the package alone</h4><p class="small mb0">The log, the code and the data. No question to the author, no "run cell 14 first".</p></div>
   </div>
-  <div class="callout note mt frag"><b>Reproduced is not correct.</b> A rerun shows where the numbers come from; the verification notes argue that they are right.</div>
+  <div class="callout note mt frag"><b>Reproduced is not correct.</b> A rerun shows where the numbers come from; verification notes argue they are right.</div>
   <aside class="notes"><p>Read the definition, then one press per phrase. Press 1: who counts as a peer. Press 2: which numbers. Press 3: what "alone" excludes. Press 4: reproduced is not correct. Keep the two words apart all session. Day 2 was about correct. This session is about reproduced: can someone else get from the package to the same numbers. A package can be reproduced and wrong, or right and impossible to reproduce; the capstone asks for both and scores them on different rubric lines.</p></aside>
 </section>
 
@@ -309,7 +309,7 @@
     <tr><td>On-time rate on long routes, July to September</td><td class="num">68.41%</td><td class="num frag" data-frag="b">68.05%</td><td class="frag" data-frag="b"><em>drifted</em></td></tr>
     <tr><td>Late complaints from City C1 per month since July</td><td class="num">144</td><td class="num"></td><td class="frag" data-frag="c"><em>no step</em></td></tr>
   </table>
-  <div class="callout warn mt frag"><b>All three logged steps reran to their logged values, on matching checksums.</b> Still not reproduced: readers quote the README.</div>
+  <div class="callout warn mt frag"><b>All three logged steps reran to their logged values, on matching fingerprints.</b> Still not reproduced: readers quote the README.</div>
   <aside class="notes"><p>The four numbers the README claims show first. Before each press, ask what the trace will find. Press 1: the two City C1 rates match. Press 2: the long-route rate drifted. Press 3: the complaints number has no step. Press 4: every step reran, and the package is still not reproduced. The package is built by the course from real runs, with two things planted in its README: a long-route rate typed from an earlier version of the query (0.6841 against the log's 0.6805) and a complaints number that no logged step produces. A third finding is in the log itself: the chart step has no verification recorded, which the next session's disclosure has to deal with. The room will want to pass the 144: Lab 2.3 found the same value. It still fails, because a peer can confirm only what can be rerun, and next quarter it will silently stay 144. No step, no pass; the stretch writes the step.</p></aside>
 </section>
 
@@ -382,7 +382,7 @@
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>AI-off: a rerun follows the log and asks nothing of an assistant. The package is supplied in data/packages/c1_q3, built by the course from real runs. Expected: three steps rerun with matching checksums; statuses matched, matched, drifted, no step. If a participant's checksums do not match, their tables were built by an older generator: delete labs/artifacts and rerun the first cell. The note of this lab is the peer's rerun log.</p></aside>
+  <aside class="notes"><p>AI-off: a rerun follows the log and asks nothing of an assistant. The package is supplied in data/packages/c1_q3, built by the course from real runs. Expected: three steps rerun with matching fingerprints; statuses matched, matched, drifted, no step. If a participant's fingerprints do not match, their tables were built by an older generator: delete labs/artifacts and rerun the first cell. The note of this lab is the peer's rerun log.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -395,7 +395,7 @@
     <ul class="bullets">
       <li class="frag" data-frag="q">Which numbers did an assistant touch? What was it shown?</li>
       <li class="frag" data-frag="q">How was each one checked, and which were not? Who answers for them?</li>
-      <li class="frag">The report's <dfn data-term="disclosure|disclosures">disclosure</dfn> answers these, so readers know how far to rely on each part.</li>
+      <li class="frag">The report's <dfn data-term="disclosure|disclosures">disclosure</dfn> answers these, so readers know how far to trust each part.</li>
     </ul>
     <div class="stack">
       <div class="card c-purple flat frag" data-frag="g"><h4>For government entities</h4><p class="small mb0">National guidelines ask them to be open about content made with generative AI.</p></div>
@@ -416,7 +416,7 @@
     <tr><td><b>Verification</b></td><td>How was each step checked? Which was not?</td><td class="frag" data-frag="f">The verification notes</td></tr>
     <tr><td><b>Accountability</b></td><td>Who decided, and who signs?</td><td class="frag" data-frag="f">You</td></tr>
   </table>
-  <div class="callout tip mt frag" data-frag="f"><b>Four of the five come from files you already have.</b></div>
+  <div class="callout tip mt frag" data-frag="f"><b>Four of the five come from files you have.</b></div>
   <aside class="notes"><p>The five parts and their questions show first. Ask: where would you find each answer? One press shows the sources: four are files the room already has; the fifth is the analyst. The lab's checker looks for the five parts and compares the paragraph with the log. It is a lint, not a judge: it finds a missing part and an unsupported claim, and it cannot tell a well-written paragraph from a clumsy one.</p></aside>
 </section>
 
@@ -510,7 +510,7 @@
   <h2>Leave behind what a colleague needs to stand where you stood</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li><b>Route first:</b> the owner sets the level, the register the assistant, a guard enforces both.</li>
+      <li><b>Route first:</b> the owner sets the level, the register names the assistant, a guard enforces both.</li>
       <li class="frag"><b>Freeze and log:</b> inputs by checksum; request, model, parameters, code, metrics, check.</li>
     </ul>
     <ul class="bullets small">

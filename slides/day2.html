@@ -215,7 +215,7 @@ WHERE d.city = 'City C1'
   <div class="kicker">Check 2 · Missing rows</div>
   <h2>Which parcels never reached the result?</h2>
   <div class="callout recap"><b>Recap.</b> An <dfn data-term="anti-join|anti join">anti-join</dfn> keeps the rows of one table that have no match in another.</div>
-  <p class="small">The <dfn>scope</dfn>: every row the request's sentence covers, whatever their filters kept.</p>
+  <p class="small">The <dfn>scope</dfn>: every row the request's sentence covers, whatever the query's filters kept.</p>
   <div class="cols cols-2">
     <pre class="code s" data-file="Scope rows not in the result"><code class="language-sql">WITH scope AS (...),   -- from the sentence
      j AS (SELECT DISTINCT delivery_id
@@ -330,7 +330,7 @@ GROUP BY reason</code></pre>
       <tr><td>Share of dispatched parcels late</td><td class="num frag" data-frag="b">20.3%</td><td class="num frag" data-frag="b">27.7%</td></tr>
     </table>
     <ul class="bullets small">
-      <li>The operations director asked <b>which city to fix first</b>.</li>
+      <li>The director asked <b>which city to fix first</b>.</li>
       <li class="frag">A count answers "where are most of the late parcels?" A rate answers "where is the service worst?"</li>
       <li class="frag">Both are legitimate; the chart says which it shows, and its title claims nothing else.</li>
     </ul>
@@ -364,10 +364,10 @@ GROUP BY reason</code></pre>
       <p class="small mb0 frag">The export is sorted by channel, email first.</p>
     </div>
     <div class="bars">
-      <div class="row frag" data-frag="a"><span>English, first 500</span><div class="bar c-coral" style="--w:92%"></div><span class="val">92%</span></div>
-      <div class="row frag" data-frag="a"><span>English, all complaints</span><div class="bar c-teal" style="--w:44%"></div><span class="val">44%</span></div>
-      <div class="row frag" data-frag="b"><span>Damaged, first 500</span><div class="bar c-coral" style="--w:51%"></div><span class="val">51%</span></div>
-      <div class="row frag" data-frag="b"><span>Damaged, all complaints</span><div class="bar c-teal" style="--w:23%"></div><span class="val">23%</span></div>
+      <div class="row"><span>English, first 500</span><div class="bar c-coral frag" data-frag="a" style="--w:92%"></div><span class="val frag" data-frag="a">92%</span></div>
+      <div class="row"><span>English, all complaints</span><div class="bar c-teal frag" data-frag="a" style="--w:44%"></div><span class="val frag" data-frag="a">44%</span></div>
+      <div class="row"><span>Damaged, first 500</span><div class="bar c-coral frag" data-frag="b" style="--w:51%"></div><span class="val frag" data-frag="b">51%</span></div>
+      <div class="row"><span>Damaged, all complaints</span><div class="bar c-teal frag" data-frag="b" style="--w:23%"></div><span class="val frag" data-frag="b">23%</span></div>
     </div>
   </div>
   <div class="callout warn mt frag"><b>A model cannot read 20,000 texts in one request, so something chose which ones it read.</b> Find out what.</div>
@@ -408,9 +408,9 @@ GROUP BY reason</code></pre>
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="one-request-five-answers" data-lo="LO4" data-label="Five answers">
+<section class="slide" id="one-request-five-answers" data-lo="LO4" data-label="Five runs">
   <div class="kicker">Asking five times</div>
-  <h2>One request, one context file, the same settings, five answers</h2>
+  <h2>One request, one context file, the same settings, five runs</h2>
   <table class="t small">
     <tr><th>Run</th><th>What it measured</th><th>Worst city</th><th class="num">City C1 since July</th><th class="num">Cities "worse"</th><th class="num">Code like run 1</th></tr>
     <tr><td>1</td><td>D-2, dispatched parcels</td><td class="frag" data-frag="a">City C1</td><td class="num frag" data-frag="a">72.3%</td><td class="num frag" data-frag="a">1</td><td class="num frag" data-frag="a">1.00</td></tr>
@@ -439,8 +439,8 @@ GROUP BY reason</code></pre>
   <div class="kicker">Not only models</div>
   <h2>Twenty-nine teams, one data set, one question</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">0.89 to 2.93</div><div class="lbl">range of the estimated effect across the teams, where 1 means no effect</div></div>
-    <div class="stat frag"><div class="big">20 and 9</div><div class="lbl">teams that reported an effect, and teams that did not</div></div>
+    <div class="stat"><div class="big">0.89 to 2.93</div><div class="lbl">range of the teams' estimated effects, where 1 means no effect</div></div>
+    <div class="stat frag"><div class="big">20 and 9</div><div class="lbl">teams that found an effect beyond chance, and teams that did not</div></div>
     <div class="stat frag"><div class="big">21</div><div class="lbl">different sets of factors adjusted for, among 29 analyses</div></div>
   </div>
   <div class="callout note mt frag"><b>The difference:</b> an analyst can be asked why. The assistant makes new choices on every run, silently.</div>
@@ -452,9 +452,9 @@ GROUP BY reason</code></pre>
   <h2>Report as found only what held in every run</h2>
   <p class="small">A <dfn data-term="variability table|variability tables">variability table</dfn> counts, for each conclusion, the runs that support it.</p>
   <div class="bars">
-    <div class="row frag"><span>City C1 got worse</span><div class="bar c-teal" style="--w:100%"></div><span class="val">5 of 5</span></div>
-    <div class="row frag"><span>City C1 is the worst city since July</span><div class="bar c-amber" style="--w:80%"></div><span class="val">4 of 5</span></div>
-    <div class="row frag"><span>No other city got worse</span><div class="bar c-coral" style="--w:60%"></div><span class="val">3 of 5</span></div>
+    <div class="row"><span>City C1 got worse</span><div class="bar c-teal frag" data-frag="r1" style="--w:100%"></div><span class="val frag" data-frag="r1">5 of 5</span></div>
+    <div class="row"><span>City C1 is the worst city since July</span><div class="bar c-amber frag" data-frag="r2" style="--w:80%"></div><span class="val frag" data-frag="r2">4 of 5</span></div>
+    <div class="row"><span>No other city got worse</span><div class="bar c-coral frag" data-frag="r3" style="--w:60%"></div><span class="val frag" data-frag="r3">3 of 5</span></div>
   </div>
   <div class="cols cols-2 mt frag">
     <div class="card c-teal flat"><h4>Held in every run</h4><p class="small mb0">Robust to the choices the assistant varies. Still to be verified once.</p></div>
