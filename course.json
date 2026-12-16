@@ -68,6 +68,19 @@
       "evidence": "a repository that a peer reruns to the same headline numbers, defended live"
     }
   ],
+  "terms": [
+    "grain",
+    "fan-out|fans out",
+    "UTC|Coordinated Universal Time",
+    "agent|agents",
+    "delegate|delegated",
+    "assist|assisted",
+    "keep|kept",
+    "verification capacity",
+    "delegation brief|delegation briefs",
+    "acceptance check|acceptance checks",
+    "context file|context files"
+  ],
   "case_study": {
     "name": "A fictional courier company",
     "summary": "The case organisation is a fictional courier company in four Saudi cities (City C1 to City C4) whose operations director asks why late deliveries jumped in April and which city to fix first. Participants answer with a coding assistant in the notebook, on 500,000 synthetic deliveries over a year with attempt scans, driver shifts, route plans and 20,000 complaint texts in Arabic and English. The data is generated with a fixed seed and carries planted traps: a changed on-time definition, duplicated scans, UTC scan times, test shipments, plan versions that fan out a join, and a complaint export sorted so that a sample misstates one city and one language."
